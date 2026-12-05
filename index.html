@@ -798,14 +798,75 @@
       <div class="subtitle">THE GOLDEN VIP DICE TABLE</div>
     </header>
 
-    <!-- 画面切り替えタブ -->
+    <!-- 画面切り替えタブ（1. ゲーム説明 / 2. ゲーム開始） -->
     <nav class="tab-bar" aria-label="画面切り替え">
-      <button class="tab-btn active" id="tabGameBtn" data-tab="game">🎲 ゲーム画面</button>
-      <button class="tab-btn" id="tabRulesBtn" data-tab="rules">🎬 ルール説明（動画・解説）</button>
+      <button class="tab-btn active" id="tabRulesBtn" data-tab="rules">🎬 ゲーム説明</button>
+      <button class="tab-btn" id="tabGameBtn" data-tab="game">🎲 ゲーム開始</button>
     </nav>
 
-    <!-- TAB 1: ゲーム画面 -->
-    <div id="tab-game" class="tab-panel active">
+    <!-- TAB 1: ゲーム説明（動画・解説） -->
+    <div id="tab-rules" class="tab-panel active">
+      <section class="panel">
+        <div class="panel-title">
+          <span>RULES MOVIE / ゲーム説明ムービー</span>
+          <span id="voiceStatusBadge" style="font-size: 0.75rem; color: var(--gold-bright);">音声案内：対応ブラウザで再生</span>
+        </div>
+
+        <div class="chapter-pills" id="chapterPills">
+          <button class="chapter-pill active" data-chapter="0">① 基本の流れ・最大3回</button>
+          <button class="chapter-pill" data-chapter="1">② 役目と倍率（強い順）</button>
+          <button class="chapter-pill" data-chapter="2">③ 勝敗とポイント精算</button>
+        </div>
+
+        <div class="video-stage-box">
+          <canvas id="ruleVideoCanvas" width="960" height="540"></canvas>
+          <div class="video-scrubber-wrap">
+            <div class="video-progress-bar" id="videoProgressBar">
+              <div class="video-progress-fill" id="videoProgressFill"></div>
+            </div>
+            <div class="video-meta-row">
+              <span id="videoChapterLabel">第1章：基本の流れ（1/3）</span>
+              <span id="videoTimeLabel">00:00 / 00:24</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="playRuleVideoBtn" class="btn-emerald">▶ 動画を再生</button>
+          <button id="pauseRuleVideoBtn" class="btn-dark" disabled>⏸ 一時停止</button>
+          <button id="replayRuleVideoBtn" class="btn-dark">↺ 最初から</button>
+          <button id="voiceToggleBtn" class="btn-gold">🔊 音声案内：ON</button>
+        </div>
+
+        <p class="helper-note">
+          ※ 音声が聞こえない場合は、端末の消音モード解除やブラウザの音量設定をご確認ください。
+        </p>
+
+        <div class="rule-notes-grid">
+          <div class="rule-note-card">
+            <h3>1. 親と子の順番</h3>
+            <p>
+              「親（DEALER）」と「子（CHALLENGER）」に分かれ、3つのサイコロを器に振ります。各プレイヤーは役が出るまで最大3回まで振り直しが可能です。
+            </p>
+          </div>
+          <div class="rule-note-card">
+            <h3>2. 役目の強さと倍率</h3>
+            <p>
+              ピンゾロ（1-1-1 / 3倍）＞ ゾロ目（6〜2 / 2倍）＞ シゴロ（4-5-6 / 2倍）＞ 通常の目（ペア以外の数字 / 1倍）＞ 目なし ＞ ヒフミ（1-2-3 / -2倍）の順です。
+            </p>
+          </div>
+          <div class="rule-note-card">
+            <h3>3. 勝敗と精算</h3>
+            <p>
+              強い役を出した側が、基本掛けポイント×倍率を獲得します。同点の場合は「親」の勝ちとなり、ヒフミを出した場合は相手へ2倍のポイントを支払います。
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: ゲーム開始 -->
+    <div id="tab-game" class="tab-panel">
       <!-- 上段：参加者設定 -->
       <section class="panel settings-panel">
         <div class="panel-title">
@@ -942,68 +1003,6 @@
             </div>
             <div class="yaku-ex">出目：【 1 ・ 2 ・ 3 】</div>
             <div class="yaku-desc">最弱の役。即負けとなり、2倍払いのペナルティ。</div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- TAB 2: ルール説明（動画・解説） -->
-    <div id="tab-rules" class="tab-panel">
-      <section class="panel">
-        <div class="panel-title">
-          <span>RULES MOVIE / 動画でわかるチンチロルール</span>
-          <span id="recStatusBadge" style="font-size: 0.75rem; color: var(--gold-bright);">READY TO PLAY</span>
-        </div>
-
-        <div class="chapter-pills" id="chapterPills">
-          <button class="chapter-pill active" data-chapter="0">① 基本の流れ・最大3回</button>
-          <button class="chapter-pill" data-chapter="1">② 役目と倍率（強い順）</button>
-          <button class="chapter-pill" data-chapter="2">③ 勝敗とポイント精算</button>
-        </div>
-
-        <div class="video-stage-box">
-          <canvas id="ruleVideoCanvas" width="960" height="540"></canvas>
-          <div class="video-scrubber-wrap">
-            <div class="video-progress-bar" id="videoProgressBar">
-              <div class="video-progress-fill" id="videoProgressFill"></div>
-            </div>
-            <div class="video-meta-row">
-              <span id="videoChapterLabel">第1章：基本の流れ（1/3）</span>
-              <span id="videoTimeLabel">00:00 / 00:24</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="action-row">
-          <button id="playRuleVideoBtn" class="btn-emerald">▶ 動画を再生</button>
-          <button id="pauseRuleVideoBtn" class="btn-dark" disabled>⏸ 一時停止</button>
-          <button id="replayRuleVideoBtn" class="btn-dark">↺ 最初から</button>
-          <button id="voiceToggleBtn" class="btn-dark">🔊 音声案内：ON</button>
-          <button id="downloadVideoBtn" class="btn-gold">⬇ 動画ファイル（.webm）を保存</button>
-        </div>
-
-        <p class="helper-note">
-          ※ ブラウザ上でリアルタイム描画されるルール説明ムービーです。「動画ファイル（.webm）を保存」を押すと1周分の説明動画をダウンロードできます。
-        </p>
-
-        <div class="rule-notes-grid">
-          <div class="rule-note-card">
-            <h3>1. 親と子の順番</h3>
-            <p>
-              「親（DEALER）」と「子（CHALLENGER）」に分かれ、3つのサイコロを器に振ります。各プレイヤーは役が出るまで最大3回まで振り直しが可能です。
-            </p>
-          </div>
-          <div class="rule-note-card">
-            <h3>2. 役目の強さと倍率</h3>
-            <p>
-              ピンゾロ（1-1-1 / 3倍）＞ ゾロ目（6〜2 / 2倍）＞ シゴロ（4-5-6 / 2倍）＞ 通常の目（ペア以外の数字 / 1倍）＞ 目なし ＞ ヒフミ（1-2-3 / -2倍）の順です。
-            </p>
-          </div>
-          <div class="rule-note-card">
-            <h3>3. 勝敗と精算</h3>
-            <p>
-              強い役を出した側が、基本掛けポイント×倍率を獲得します。同点の場合は「親」の勝ちとなり、ヒフミを出した場合は相手へ2倍のポイントを支払います。
-            </p>
           </div>
         </div>
       </section>
@@ -1501,25 +1500,35 @@
     });
 
     // =========================================
-    // ルール説明ムービー（Canvas動画＋音声案内＋録画保存）
+    // ゲーム説明ムービー＆音声案内
     // =========================================
     const CHAPTERS = [
       {
         title: "第1章：基本の流れ（最大3回）",
         startSec: 0,
         endSec: 8,
+        subtitleLines: [
+          "親と子が3つのサイコロを器に振り、役が出るまで最大3回振れます。"
+        ],
         narration: "チンチロロワイヤルでは、親と子が3つのサイコロを器に振ります。役が出るまで最大3回まで振り直しができます。"
       },
       {
         title: "第2章：役目と倍率（強い順）",
         startSec: 8,
         endSec: 16,
+        subtitleLines: [
+          "ピンゾロ3倍・ゾロ目/シゴロ2倍・通常の目1倍。",
+          "1・2・3のヒフミはマイナス2倍のペナルティです。"
+        ],
         narration: "ピンゾロは3倍、ゾロ目とシゴロは2倍、通常の目は1倍です。1・2・3のヒフミはマイナス2倍のペナルティとなります。"
       },
       {
         title: "第3章：勝敗とポイント精算",
         startSec: 16,
         endSec: 24,
+        subtitleLines: [
+          "基本掛けポイント×倍率で精算。同点は親勝ち、ヒフミは2倍払い。"
+        ],
         narration: "強い役を出した側が、基本掛けポイントに倍率を掛けたポイントを獲得します。同点の場合は親の勝ちです。"
       }
     ];
@@ -1531,8 +1540,7 @@
       elapsed: 0,
       lastTimestamp: null,
       lastSpokenChapter: -1,
-      recorder: null,
-      chunks: []
+      availableVoices: []
     };
 
     const rEl = {
@@ -1541,26 +1549,67 @@
       pauseBtn: document.getElementById("pauseRuleVideoBtn"),
       replayBtn: document.getElementById("replayRuleVideoBtn"),
       voiceBtn: document.getElementById("voiceToggleBtn"),
-      downloadBtn: document.getElementById("downloadVideoBtn"),
+      voiceStatusBadge: document.getElementById("voiceStatusBadge"),
       progressBar: document.getElementById("videoProgressBar"),
       progressFill: document.getElementById("videoProgressFill"),
       chapterLabel: document.getElementById("videoChapterLabel"),
       timeLabel: document.getElementById("videoTimeLabel"),
-      recStatusBadge: document.getElementById("recStatusBadge"),
       chapterPills: document.querySelectorAll(".chapter-pill")
     };
 
     const rCtx = rEl.canvas.getContext("2d");
 
-    function speakNarration(text) {
-      if (!ruleVideo.voiceEnabled || !("speechSynthesis" in window)) return;
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        ruleVideo.availableVoices = window.speechSynthesis.getVoices() || [];
+      } catch (_) {}
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakNarration(text, forceTest = false) {
+      if (!("speechSynthesis" in window)) {
+        rEl.voiceStatusBadge.textContent = "音声非対応ブラウザ";
+        return;
+      }
+      if (!ruleVideo.voiceEnabled && !forceTest) return;
+
       try {
         window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "ja-JP";
         utter.rate = 1.02;
-        window.speechSynthesis.speak(utter);
-      } catch (_) {}
+        utter.pitch = 1.0;
+        utter.volume = 1.0;
+
+        const jaVoice = ruleVideo.availableVoices.find((v) => /ja/i.test(v.lang));
+        if (jaVoice) {
+          utter.voice = jaVoice;
+        }
+
+        utter.onstart = () => {
+          rEl.voiceStatusBadge.textContent = "🔊 音声再生中";
+        };
+        utter.onend = () => {
+          rEl.voiceStatusBadge.textContent = ruleVideo.voiceEnabled ? "🔊 音声案内：ON" : "🔇 音声案内：OFF";
+        };
+        utter.onerror = () => {
+          rEl.voiceStatusBadge.textContent = "※ 音声再生できません（端末音量を確認）";
+        };
+
+        setTimeout(() => {
+          window.speechSynthesis.speak(utter);
+        }, 40);
+      } catch (_) {
+        rEl.voiceStatusBadge.textContent = "※ 音声再生エラー";
+      }
     }
 
     function formatTime(sec) {
@@ -1575,13 +1624,11 @@
       const r = 14;
       rCtx.save();
 
-      // 影
       rCtx.fillStyle = "rgba(0, 0, 0, 0.48)";
       rCtx.beginPath();
       rCtx.ellipse(cx, cy + size * 0.56, size * 0.45, 9, 0, 0, Math.PI * 2);
       rCtx.fill();
 
-      // サイコロ本体
       const grad = rCtx.createLinearGradient(cx - size / 2, y - size / 2, cx + size / 2, y + size / 2);
       grad.addColorStop(0, "#ffffff");
       grad.addColorStop(1, "#dfd3be");
@@ -1596,7 +1643,6 @@
       rCtx.fill();
       rCtx.stroke();
 
-      // 目
       const cols = [-0.26, 0, 0.26];
       const rows = [-0.26, 0, 0.26];
       const active = new Set(PIP_PATTERNS[value] || []);
@@ -1616,7 +1662,6 @@
       const w = rEl.canvas.width;
       const h = rEl.canvas.height;
 
-      // 背景ラシャ
       const bgGrad = rCtx.createRadialGradient(w * 0.5, h * 0.45, 60, w * 0.5, h * 0.5, w * 0.65);
       bgGrad.addColorStop(0, "#1c5e40");
       bgGrad.addColorStop(0.65, "#0e3b27");
@@ -1624,40 +1669,36 @@
       rCtx.fillStyle = bgGrad;
       rCtx.fillRect(0, 0, w, h);
 
-      // 外枠ゴールドライン
       rCtx.strokeStyle = "rgba(255, 240, 173, 0.45)";
       rCtx.lineWidth = 3;
       rCtx.strokeRect(20, 20, w - 40, h - 40);
 
-      // ヘッダー帯
       rCtx.fillStyle = "#fff0ad";
-      rCtx.font = "bold 20px 'Cinzel', serif";
+      rCtx.font = "bold 19px 'Cinzel', serif";
       rCtx.textAlign = "center";
-      rCtx.fillText("CHINCHIRO ROYALE — OFFICIAL RULES MOVIE", w / 2, 62);
+      rCtx.fillText("CHINCHIRO ROYALE — OFFICIAL RULES MOVIE", w / 2, 58, w - 80);
 
       const chIdx = t < 8 ? 0 : t < 16 ? 1 : 2;
       const ch = CHAPTERS[chIdx];
 
       rCtx.fillStyle = "#ffffff";
-      rCtx.font = "bold 32px 'Noto Serif JP', serif";
-      rCtx.fillText(ch.title, w / 2, 112);
+      rCtx.font = "bold 30px 'Noto Serif JP', serif";
+      rCtx.fillText(ch.title, w / 2, 104, w - 80);
 
       if (chIdx === 0) {
-        // 第1章：3投までのアニメーション
         const cycle = (t % 4) / 4;
         const bounce = Math.sin(cycle * Math.PI * 3) * 18 * (1 - cycle);
         const rollNum = Math.min(3, Math.floor((t % 8) / 2.6) + 1);
         const sampleFaces = rollNum === 1 ? [2, 5, 1] : rollNum === 2 ? [3, 6, 2] : [4, 5, 6];
 
-        drawCanvasDie(w / 2 - 125, 255, 86, sampleFaces[0], bounce);
-        drawCanvasDie(w / 2,       255, 86, sampleFaces[1], -bounce * 0.7);
-        drawCanvasDie(w / 2 + 125, 255, 86, sampleFaces[2], bounce * 0.85);
+        drawCanvasDie(w / 2 - 125, 245, 84, sampleFaces[0], bounce);
+        drawCanvasDie(w / 2,       245, 84, sampleFaces[1], -bounce * 0.7);
+        drawCanvasDie(w / 2 + 125, 245, 84, sampleFaces[2], bounce * 0.85);
 
         rCtx.fillStyle = "#fff0ad";
-        rCtx.font = "bold 24px 'Noto Serif JP', serif";
-        rCtx.fillText(`ROLL ${rollNum} / 3 ： 役が出るまで最大3回振れる！`, w / 2, 378);
+        rCtx.font = "bold 23px 'Noto Serif JP', serif";
+        rCtx.fillText(`ROLL ${rollNum} / 3 ： 役が出るまで最大3回振れる！`, w / 2, 362, w - 80);
       } else if (chIdx === 1) {
-        // 第2章：主な役目と倍率
         const items = [
           { name: "ピンゾロ (1-1-1)", mult: "3倍", color: "#fff0ad" },
           { name: "ゾロ目 / シゴロ (4-5-6)", mult: "2倍", color: "#fde047" },
@@ -1665,47 +1706,53 @@
           { name: "ヒフミ (1-2-3)", mult: "-2倍", color: "#fca5a5" }
         ];
         items.forEach((it, idx) => {
-          const y = 175 + idx * 54;
+          const y = 165 + idx * 50;
           rCtx.fillStyle = "rgba(0, 0, 0, 0.45)";
           rCtx.beginPath();
-          rCtx.roundRect(w / 2 - 260, y - 28, 520, 42, 8);
+          rCtx.roundRect(w / 2 - 270, y - 26, 540, 40, 8);
           rCtx.fill();
 
           rCtx.fillStyle = it.color;
-          rCtx.font = "bold 21px 'Noto Serif JP', serif";
+          rCtx.font = "bold 20px 'Noto Serif JP', serif";
           rCtx.textAlign = "left";
-          rCtx.fillText(it.name, w / 2 - 236, y);
+          rCtx.fillText(it.name, w / 2 - 246, y + 1, 410);
 
           rCtx.textAlign = "right";
-          rCtx.fillText(it.mult, w / 2 + 236, y);
+          rCtx.fillText(it.mult, w / 2 + 246, y + 1, 110);
         });
         rCtx.textAlign = "center";
       } else {
-        // 第3章：精算ルール
         rCtx.fillStyle = "rgba(0, 0, 0, 0.48)";
         rCtx.beginPath();
-        rCtx.roundRect(w / 2 - 340, 165, 680, 210, 14);
+        rCtx.roundRect(w / 2 - 340, 155, 680, 200, 14);
         rCtx.fill();
 
         rCtx.fillStyle = "#fff0ad";
-        rCtx.font = "bold 24px 'Noto Serif JP', serif";
-        rCtx.fillText("精算計算式：基本掛けポイント × 倍率", w / 2, 222);
+        rCtx.font = "bold 23px 'Noto Serif JP', serif";
+        rCtx.fillText("精算計算式：基本掛けポイント × 倍率", w / 2, 206, 630);
 
         rCtx.fillStyle = "#f8f5ec";
-        rCtx.font = "20px 'Noto Serif JP', serif";
-        rCtx.fillText("・役の強さが高いプレイヤーがポイントを獲得", w / 2, 270);
-        rCtx.fillText("・同点の場合は「親」の勝利となります", w / 2, 308);
-        rCtx.fillText("・ヒフミを出した場合は相手へ2倍支払い", w / 2, 346);
+        rCtx.font = "19px 'Noto Serif JP', serif";
+        rCtx.fillText("・役の強さが高いプレイヤーがポイントを獲得", w / 2, 250, 630);
+        rCtx.fillText("・同点の場合は「親」の勝利となります", w / 2, 286, 630);
+        rCtx.fillText("・ヒフミを出した場合は相手へ2倍支払い", w / 2, 322, 630);
       }
 
-      // 下部字幕バー
-      rCtx.fillStyle = "rgba(7, 6, 5, 0.82)";
-      rCtx.fillRect(22, h - 78, w - 44, 56);
-      rCtx.fillStyle = "#f8f5ec";
-      rCtx.font = "18px 'Noto Serif JP', serif";
-      rCtx.fillText(ch.narration, w / 2, h - 44);
+      // はみ出し防止のため最大幅と行数を制限した下部字幕
+      const barH = ch.subtitleLines.length > 1 ? 74 : 56;
+      const barY = h - 22 - barH;
+      rCtx.fillStyle = "rgba(7, 6, 5, 0.86)";
+      rCtx.fillRect(22, barY, w - 44, barH);
 
-      // UI同期
+      rCtx.fillStyle = "#f8f5ec";
+      rCtx.font = "17px 'Noto Serif JP', serif";
+      if (ch.subtitleLines.length === 1) {
+        rCtx.fillText(ch.subtitleLines[0], w / 2, barY + 35, w - 88);
+      } else {
+        rCtx.fillText(ch.subtitleLines[0], w / 2, barY + 28, w - 88);
+        rCtx.fillText(ch.subtitleLines[1], w / 2, barY + 56, w - 88);
+      }
+
       const pct = Math.min(100, (t / TOTAL_DURATION) * 100);
       rEl.progressFill.style.width = `${pct}%`;
       rEl.chapterLabel.textContent = `${ch.title}（${chIdx + 1}/3）`;
@@ -1731,7 +1778,6 @@
       if (ruleVideo.elapsed >= TOTAL_DURATION) {
         ruleVideo.elapsed = TOTAL_DURATION;
         renderRuleMovieFrame(ruleVideo.elapsed);
-        stopRecordingIfNeeded();
         pauseRuleVideo();
         return;
       }
@@ -1749,6 +1795,13 @@
       ruleVideo.lastTimestamp = null;
       rEl.playBtn.disabled = true;
       rEl.pauseBtn.disabled = false;
+
+      const chIdx = ruleVideo.elapsed < 8 ? 0 : ruleVideo.elapsed < 16 ? 1 : 2;
+      if (ruleVideo.lastSpokenChapter !== chIdx) {
+        ruleVideo.lastSpokenChapter = chIdx;
+        speakNarration(CHAPTERS[chIdx].narration);
+      }
+
       requestAnimationFrame(stepRuleVideo);
     }
 
@@ -1759,12 +1812,6 @@
       rEl.pauseBtn.disabled = true;
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (_) {}
-      }
-    }
-
-    function stopRecordingIfNeeded() {
-      if (ruleVideo.recorder && ruleVideo.recorder.state === "recording") {
-        ruleVideo.recorder.stop();
       }
     }
 
@@ -1781,8 +1828,13 @@
     rEl.voiceBtn.addEventListener("click", () => {
       ruleVideo.voiceEnabled = !ruleVideo.voiceEnabled;
       rEl.voiceBtn.textContent = ruleVideo.voiceEnabled ? "🔊 音声案内：ON" : "🔇 音声案内：OFF";
-      if (!ruleVideo.voiceEnabled && "speechSynthesis" in window) {
+      if (ruleVideo.voiceEnabled) {
+        const chIdx = ruleVideo.elapsed < 8 ? 0 : ruleVideo.elapsed < 16 ? 1 : 2;
+        ruleVideo.lastSpokenChapter = chIdx;
+        speakNarration(CHAPTERS[chIdx].narration, true);
+      } else if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (_) {}
+        rEl.voiceStatusBadge.textContent = "🔇 音声案内：OFF";
       }
     });
 
@@ -1806,47 +1858,6 @@
       ruleVideo.lastSpokenChapter = ruleVideo.elapsed < 8 ? 0 : ruleVideo.elapsed < 16 ? 1 : 2;
       renderRuleMovieFrame(ruleVideo.elapsed);
       if (wasPlaying) playRuleVideo();
-    });
-
-    rEl.downloadBtn.addEventListener("click", () => {
-      if (!rEl.canvas.captureStream || typeof MediaRecorder === "undefined") {
-        alert("お使いのブラウザは動画録画（MediaRecorder）に非対応です。画面上の再生プレイヤーでお楽しみください。");
-        return;
-      }
-      if (ruleVideo.recorder && ruleVideo.recorder.state === "recording") return;
-
-      const stream = rEl.canvas.captureStream(30);
-      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
-        ? "video/webm;codecs=vp9"
-        : "video/webm";
-
-      ruleVideo.chunks = [];
-      const recorder = new MediaRecorder(stream, { mimeType });
-      ruleVideo.recorder = recorder;
-
-      recorder.ondataavailable = (ev) => {
-        if (ev.data && ev.data.size > 0) ruleVideo.chunks.push(ev.data);
-      };
-
-      recorder.onstop = () => {
-        const blob = new Blob(ruleVideo.chunks, { type: "video/webm" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "chinchiro-royale-rules.webm";
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        rEl.recStatusBadge.textContent = "SAVED (.WEBM)";
-        rEl.downloadBtn.disabled = false;
-      };
-
-      pauseRuleVideo();
-      ruleVideo.elapsed = 0;
-      ruleVideo.lastSpokenChapter = -1;
-      rEl.recStatusBadge.textContent = "RECORDING...";
-      rEl.downloadBtn.disabled = true;
-      recorder.start();
-      playRuleVideo();
     });
 
     // 初期化
