@@ -205,6 +205,12 @@
       box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
     }
 
+    .field input[readonly] {
+      opacity: 0.75;
+      background: rgba(20, 18, 15, 0.75);
+      cursor: default;
+    }
+
     .action-row {
       display: flex;
       flex-wrap: wrap;
@@ -1008,9 +1014,9 @@
             </p>
           </div>
           <div class="rule-note-card">
-            <h3>3. ラウンド数と最終勝敗</h3>
+            <h3>3. 1ラウンド勝負と最終勝敗</h3>
             <p>
-              設定した総ラウンド数を消化するとゲーム終了となり、その時点の持ち点（PT）によって順位と勝敗が確定します。
+              1ラウンド制で勝負し、ラウンド終了時の持ち点（PT）によって順位と勝敗が確定します。
             </p>
           </div>
         </div>
@@ -1022,13 +1028,13 @@
       <!-- 上段：参加者・ラウンド設定 -->
       <section class="panel settings-panel">
         <div class="panel-title">
-          <span>TABLE SETTINGS / 参加者・ラウンド設定</span>
-          <span class="round-pill" id="roundProgressBadge">ROUND 1 / 3</span>
+          <span>TABLE SETTINGS / 参加者設定</span>
+          <span class="round-pill" id="roundProgressBadge">ROUND 1 / 1</span>
         </div>
         <div class="settings-grid">
           <div class="field">
             <label for="playerNameInput">プレイヤー名</label>
-            <input id="playerNameInput" type="text" placeholder="例：PLAYER 3" maxlength="16" />
+            <input id="playerNameInput" type="text" placeholder="例：PLAYER 2" maxlength="16" />
           </div>
           <div class="field">
             <label for="initialPointsInput">初期ポイント</label>
@@ -1039,31 +1045,31 @@
             <input id="baseBetInput" type="number" value="100" min="10" step="10" />
           </div>
           <div class="field">
-            <label for="maxRoundsInput">総ラウンド数</label>
-            <input id="maxRoundsInput" type="number" value="3" min="1" max="30" step="1" />
+            <label for="maxRoundsInput">ラウンド数（1固定）</label>
+            <input id="maxRoundsInput" type="number" value="1" min="1" max="1" readonly />
           </div>
         </div>
 
         <div class="action-row">
           <button id="addPlayerBtn" class="btn-dark">+ プレイヤーを追加</button>
-          <button id="startRoundBtn" class="btn-gold">▶ ゲーム開始 / 1ラウンド目から</button>
+          <button id="startRoundBtn" class="btn-gold">▶ ゲーム開始</button>
           <button id="resetAllBtn" class="btn-dark">全データリセット</button>
         </div>
 
         <div id="statusStrip" class="status-strip"></div>
         <p class="helper-note">
-          設定した「総ラウンド数」が終わると最終持ち点で勝敗・順位が確定します。ポイントはアプリ内のゲーム仮想ポイントです。
+          1ラウンド固定で勝負します。「+ プレイヤーを追加」で対戦相手を追加すると親と子のポイント精算も行えます。ポイントはアプリ内のゲーム仮想ポイントです。
         </p>
       </section>
 
-      <!-- 最終ラウンド終了時の勝敗・順位パネル -->
+      <!-- ラウンド終了時の勝敗・順位パネル -->
       <section class="panel final-result-panel" id="finalResultPanel">
         <div class="panel-title">
           <span>FINAL STANDINGS / 最終結果・勝敗発表</span>
-          <span id="finalRoundCaption" style="font-size: 0.78rem; color: var(--gold-bright);">全ラウンド終了</span>
+          <span id="finalRoundCaption" style="font-size: 0.78rem; color: var(--gold-bright);">1ラウンド終了</span>
         </div>
         <div class="winner-banner">
-          <div class="winner-label">CHAMPION / 優勝</div>
+          <div class="winner-label">WINNER / 勝者</div>
           <div class="winner-name" id="winnerNameText">---</div>
         </div>
         <div class="rank-list" id="finalRankList"></div>
@@ -1085,7 +1091,7 @@
             <div class="felt-stage">
               <div class="stage-content">
                 <div id="turnRoleText" class="turn-role">DEALER READY</div>
-                <div id="turnActorText" class="turn-actor">Ruki（親）</div>
+                <div id="turnActorText" class="turn-actor">零生（親）</div>
 
                 <div class="gold-bowl-wrap" id="goldBowl">
                   <div class="dice-row" id="diceRow"></div>
@@ -1096,7 +1102,7 @@
 
                 <div class="outcome-ribbon">
                   <div id="outcomeTitle" class="outcome-title">勝負開始</div>
-                  <div id="outcomeSub" class="outcome-sub">「ゲーム開始 / 1ラウンド目から」または「ダイスを振る」で開始できます</div>
+                  <div id="outcomeSub" class="outcome-sub">「ゲーム開始」または「ダイスを振る」を押してください</div>
                 </div>
 
                 <div id="rollCounter" class="roll-counter">ROLL 0 / 3</div>
@@ -1114,7 +1120,7 @@
         <section class="panel">
           <div class="panel-title">
             <span>PLAYER STANDINGS / スコア</span>
-            <span id="standingsRoundInfo" style="font-size: 0.74rem; color: var(--text-muted);">ROUND 1 / 3</span>
+            <span id="standingsRoundInfo" style="font-size: 0.74rem; color: var(--text-muted);">ROUND 1 / 1</span>
           </div>
           <div id="standingsList" class="standings-list"></div>
           <button id="rotateDealerBtn" class="btn-dark" style="width: 100%;">親を次の人に交代</button>
@@ -1207,7 +1213,7 @@
       });
 
       // =========================================
-      // チンチロゲームロジック（ラウンド制・最終勝敗判定）
+      // チンチロゲームロジック（1ラウンド固定・零生のみ初期配置）
       // =========================================
       const PIP_PATTERNS = {
         1: [4],
@@ -1227,17 +1233,18 @@
         6: { x: -8,  y: 184, z: 0 }
       };
 
+      const MAX_ROUNDS = 1;
+
       const state = {
         players: [
-          { id: 1, name: "Ruki", points: 1000, startPoints: 1000, hand: null, statusText: "待機中" },
-          { id: 2, name: "零生", points: 1000, startPoints: 1000, hand: null, statusText: "待機中" }
+          { id: 1, name: "零生", points: 1000, startPoints: 1000, hand: null, statusText: "待機中" }
         ],
         currentRound: 1,
-        maxRounds: 3,
+        maxRounds: MAX_ROUNDS,
         dealerIndex: 0,
         turnIndex: 0,
         rollsUsed: 0,
-        phase: "idle",
+        phase: "idle", // "idle" | "rolling" | "decided" | "finished"
         isAnimating: false,
         dice: [4, 5, 6],
         rotations: [
@@ -1280,11 +1287,6 @@
         finalRankList: document.getElementById("finalRankList"),
         playAgainBtn: document.getElementById("playAgainBtn")
       };
-
-      function getConfiguredMaxRounds() {
-        const n = Math.floor(Number(el.maxRoundsInput.value) || 3);
-        return Math.min(30, Math.max(1, n));
-      }
 
       function renderDiceReadout() {
         el.diceReadoutStrip.innerHTML = "";
@@ -1424,8 +1426,12 @@
         const topScore = sorted[0] ? sorted[0].points : 0;
         const champions = sorted.filter((p) => p.points === topScore);
 
-        el.finalRoundCaption.textContent = `全 ${state.maxRounds} ラウンド終了`;
-        if (champions.length > 1) {
+        el.finalRoundCaption.textContent = "1ラウンド終了";
+        if (sorted.length === 1) {
+          const p = sorted[0];
+          const handLabel = p.hand ? p.hand.label : "目なし";
+          el.winnerNameText.textContent = `${p.name}（役目：${handLabel} / ${p.points.toLocaleString()} PT）`;
+        } else if (champions.length > 1) {
           el.winnerNameText.textContent = `🏆 ${champions.map((c) => c.name).join(" ＆ ")}（同点1位・${topScore.toLocaleString()} PT）`;
         } else if (champions.length === 1) {
           el.winnerNameText.textContent = `🏆 ${champions[0].name}（${topScore.toLocaleString()} PT）`;
@@ -1444,10 +1450,11 @@
           const row = document.createElement("div");
           row.className = `rank-row ${currentRank === 1 ? "rank-1" : ""}`;
           row.innerHTML = `
-            <div style="display:flex; align-items:center; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
               <span class="rank-badge">${currentRank}位</span>
               <strong>${escapeHtml(p.name)}</strong>
-              ${p.origIdx === state.dealerIndex ? `<span class="badge-dealer">最終親</span>` : ""}
+              <span style="font-size:0.78rem; color:var(--gold-bright);">役目：${escapeHtml(p.hand ? p.hand.label : p.statusText)}</span>
+              ${p.origIdx === state.dealerIndex ? `<span class="badge-dealer">親</span>` : ""}
             </div>
             <div style="display:flex; align-items:center; gap:14px;">
               <span class="${diffClass}">(${diffText})</span>
@@ -1467,6 +1474,14 @@
         const dHand = dealer.hand || { type: "none", rank: -1, multiplier: 0, label: "目なし" };
         const bet = Math.max(10, Number(el.baseBetInput.value) || state.baseBet);
         state.baseBet = bet;
+
+        if (state.players.length === 1) {
+          state.resultSummary = `1ラウンド終了：${dealer.name}【${dHand.label}】 持ち点 ${dealer.points.toLocaleString()} PT`;
+          state.phase = "finished";
+          highlightYakuCard(null);
+          renderFinalStandings();
+          return;
+        }
 
         const logs = [];
         state.players.forEach((child, idx) => {
@@ -1503,21 +1518,16 @@
         });
 
         highlightYakuCard(null);
-        state.resultSummary = `第${state.currentRound}ラウンド精算：親 ${dealer.name}【${dHand.label}】 対 ${logs.join(" ・ ")}`;
-
-        if (state.currentRound >= state.maxRounds) {
-          state.phase = "finished";
-          renderFinalStandings();
-        } else {
-          state.phase = "result";
-        }
+        state.resultSummary = `1ラウンド精算：親 ${dealer.name}【${dHand.label}】 対 ${logs.join(" ・ ")}`;
+        state.phase = "finished";
+        renderFinalStandings();
       }
 
       function render() {
-        const displayMax = state.phase === "idle" ? getConfiguredMaxRounds() : state.maxRounds;
-        const roundLabel = `ROUND ${state.currentRound} / ${displayMax}`;
+        const roundLabel = `ROUND 1 / ${MAX_ROUNDS}`;
         el.roundProgressBadge.textContent = roundLabel;
         el.standingsRoundInfo.textContent = roundLabel;
+        if (el.maxRoundsInput) el.maxRoundsInput.value = String(MAX_ROUNDS);
 
         el.statusStrip.innerHTML = "";
         state.players.forEach((p, idx) => {
@@ -1543,29 +1553,21 @@
           el.turnRoleText.textContent = dealer ? "DEALER READY" : "READY";
           el.turnActorText.textContent = dealer ? `${dealer.name}（親）` : "参加者を追加してください";
           el.outcomeTitle.textContent = "勝負開始";
-          el.outcomeSub.textContent = `全${displayMax}ラウンドで勝負します。「ゲーム開始 / 1ラウンド目から」または「ダイスを振る」を押してください`;
-          el.rollDiceBtn.disabled = state.players.length < 2 || state.isAnimating;
+          el.outcomeSub.textContent = "1ラウンド勝負です。「ゲーム開始」または「ダイスを振る」を押してください";
+          el.rollDiceBtn.disabled = state.players.length < 1 || state.isAnimating;
           el.nextPlayerBtn.disabled = true;
           el.nextPlayerBtn.textContent = "次のプレイヤー";
         } else if (state.phase === "rolling" || state.phase === "decided") {
-          const isDealerTurn = current && current.id === dealer.id;
+          const isDealerTurn = current && dealer && current.id === dealer.id;
           el.turnRoleText.textContent = isDealerTurn ? "DEALER'S TURN" : "CHALLENGER'S TURN";
           el.turnActorText.textContent = current ? current.name : "";
           el.rollDiceBtn.disabled = state.phase !== "rolling" || state.isAnimating;
           el.nextPlayerBtn.disabled = state.phase !== "decided" || state.isAnimating;
-          el.nextPlayerBtn.textContent = "次のプレイヤー";
-        } else if (state.phase === "result") {
-          el.turnRoleText.textContent = `ROUND ${state.currentRound} COMPLETE`;
-          el.turnActorText.textContent = "精算完了";
-          el.outcomeTitle.textContent = `第${state.currentRound}ラウンド結果`;
-          el.outcomeSub.textContent = state.resultSummary;
-          el.rollDiceBtn.disabled = true;
-          el.nextPlayerBtn.disabled = false;
-          el.nextPlayerBtn.textContent = `第${state.currentRound + 1}ラウンドへ`;
+          el.nextPlayerBtn.textContent = state.players.length === 1 ? "ラウンド精算・結果へ" : "次のプレイヤー";
         } else if (state.phase === "finished") {
-          el.turnRoleText.textContent = "ALL ROUNDS FINISHED";
-          el.turnActorText.textContent = "ゲーム終了";
-          el.outcomeTitle.textContent = `全${state.maxRounds}ラウンド終了！`;
+          el.turnRoleText.textContent = "ROUND 1 FINISHED";
+          el.turnActorText.textContent = "ラウンド終了";
+          el.outcomeTitle.textContent = "1ラウンド終了！";
           el.outcomeSub.textContent = state.resultSummary;
           el.rollDiceBtn.disabled = true;
           el.nextPlayerBtn.disabled = true;
@@ -1589,7 +1591,7 @@
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <div class="player-pts">${p.points.toLocaleString()} PT</div>
-              ${state.players.length > 2 && state.phase === "idle" ? `<button class="remove-btn" data-id="${p.id}">削除</button>` : ""}
+              ${state.players.length > 1 && state.phase === "idle" ? `<button class="remove-btn" data-id="${p.id}">削除</button>` : ""}
             </div>
           `;
           el.standingsList.appendChild(card);
@@ -1598,7 +1600,7 @@
         el.standingsList.querySelectorAll(".remove-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const id = Number(btn.dataset.id);
-            if (state.players.length <= 2) return;
+            if (state.players.length <= 1) return;
             state.players = state.players.filter((p) => p.id !== id);
             state.dealerIndex = state.dealerIndex % state.players.length;
             render();
@@ -1614,32 +1616,14 @@
           .replace(/"/g, "&quot;");
       }
 
-      function beginRoundTurnState() {
-        state.players.forEach((p) => {
-          p.hand = null;
-          p.statusText = "待機中";
-        });
-        state.turnIndex = 0;
-        state.rollsUsed = 0;
-        state.phase = "rolling";
-        state.isAnimating = false;
-        state.resultSummary = "";
-        highlightYakuCard(null);
-
-        const current = getCurrentPlayer();
-        el.outcomeTitle.textContent = `第${state.currentRound}ラウンド開始`;
-        el.outcomeSub.textContent = `${current.name} の番です。役が出るまで振れます（最大3回）`;
-        render();
-      }
-
-      function startFullMatch() {
-        if (state.players.length < 2) {
-          alert("2人以上のプレイヤーが必要です。");
+      function startSingleRoundMatch() {
+        if (state.players.length < 1) {
+          alert("プレイヤーが必要です。");
           return;
         }
         const initPts = Math.max(0, Number(el.initialPointsInput.value) || 1000);
-        state.maxRounds = getConfiguredMaxRounds();
         state.currentRound = 1;
+        state.maxRounds = MAX_ROUNDS;
         state.dealerIndex = 0;
         el.finalResultPanel.classList.remove("visible");
 
@@ -1650,15 +1634,18 @@
           p.statusText = "待機中";
         });
 
-        beginRoundTurnState();
-      }
+        state.turnIndex = 0;
+        state.rollsUsed = 0;
+        state.phase = "rolling";
+        state.isAnimating = false;
+        state.resultSummary = "";
+        highlightYakuCard(null);
 
-      el.maxRoundsInput.addEventListener("change", () => {
-        if (state.phase === "idle") {
-          state.maxRounds = getConfiguredMaxRounds();
-          render();
-        }
-      });
+        const current = getCurrentPlayer();
+        el.outcomeTitle.textContent = "1ラウンド勝負開始";
+        el.outcomeSub.textContent = `${current.name} の番です。役が出るまで振れます（最大3回）`;
+        render();
+      }
 
       el.addPlayerBtn.addEventListener("click", () => {
         const name = el.playerNameInput.value.trim() || `PLAYER ${state.players.length + 1}`;
@@ -1676,16 +1663,15 @@
         render();
       });
 
-      el.startRoundBtn.addEventListener("click", startFullMatch);
-      el.playAgainBtn.addEventListener("click", startFullMatch);
+      el.startRoundBtn.addEventListener("click", startSingleRoundMatch);
+      el.playAgainBtn.addEventListener("click", startSingleRoundMatch);
 
       el.resetAllBtn.addEventListener("click", () => {
         const initPts = Math.max(100, Number(el.initialPointsInput.value) || 1000);
-        state.maxRounds = getConfiguredMaxRounds();
         state.currentRound = 1;
+        state.maxRounds = MAX_ROUNDS;
         state.players = [
-          { id: 1, name: "Ruki", points: initPts, startPoints: initPts, hand: null, statusText: "待機中" },
-          { id: 2, name: "零生", points: initPts, startPoints: initPts, hand: null, statusText: "待機中" }
+          { id: 1, name: "零生", points: initPts, startPoints: initPts, hand: null, statusText: "待機中" }
         ];
         state.dealerIndex = 0;
         state.turnIndex = 0;
@@ -1701,7 +1687,7 @@
       el.rollDiceBtn.addEventListener("click", () => {
         if (state.isAnimating || state.phase === "finished") return;
         if (state.phase === "idle") {
-          startFullMatch();
+          startSingleRoundMatch();
         }
         if (state.phase !== "rolling") return;
         const current = getCurrentPlayer();
@@ -1758,7 +1744,7 @@
             current.statusText = "目なし（3回終了）";
             state.phase = "decided";
             el.outcomeTitle.textContent = "役目：目なし（3回終了）";
-            el.outcomeSub.textContent = "3回振って役が出ませんでした。「次のプレイヤー」へ進んでください。";
+            el.outcomeSub.textContent = "3回振って役が出ませんでした。次のステップへ進んでください。";
           } else {
             current.statusText = `振る中（${state.rollsUsed}/3回）`;
             el.outcomeTitle.textContent = "役目：目なし";
@@ -1770,22 +1756,7 @@
       });
 
       el.nextPlayerBtn.addEventListener("click", () => {
-        if (state.isAnimating) return;
-
-        if (state.phase === "result") {
-          if (state.currentRound < state.maxRounds) {
-            state.currentRound += 1;
-            state.dealerIndex = (state.dealerIndex + 1) % state.players.length;
-            beginRoundTurnState();
-          } else {
-            state.phase = "finished";
-            renderFinalStandings();
-            render();
-          }
-          return;
-        }
-
-        if (state.phase !== "decided") return;
+        if (state.isAnimating || state.phase !== "decided") return;
 
         const order = getTurnOrder();
         if (state.turnIndex + 1 < order.length) {
@@ -1818,9 +1789,9 @@
           startSec: 0,
           endSec: 8,
           subtitleLines: [
-            "親と子が3つのサイコロを器に振り、役が出るまで最大3回振れます。"
+            "3つのサイコロを器に振り、役が出るまで最大3回振れます。"
           ],
-          narration: "チンチロロワイヤルでは、親と子が3つのサイコロを器に振ります。役が出るまで最大3回まで振り直しができます。"
+          narration: "チンチロロワイヤルでは、3つのサイコロを器に振ります。役が出るまで最大3回まで振り直しができます。"
         },
         {
           title: "第2章：役目と倍率（強い順）",
@@ -1833,13 +1804,13 @@
           narration: "ピンゾロは3倍、ゾロ目とシゴロは2倍、通常の目は1倍です。1・2・3のヒフミはマイナス2倍のペナルティとなります。"
         },
         {
-          title: "第3章：ラウンド数と最終勝敗",
+          title: "第3章：1ラウンド勝負と最終勝敗",
           startSec: 16,
           endSec: 24,
           subtitleLines: [
-            "設定した総ラウンド終了時の持ち点で勝敗と順位が確定します。"
+            "1ラウンド終了時の持ち点で順位と勝敗が確定します。"
           ],
-          narration: "設定した総ラウンド数が終わるとゲーム終了となり、その時点の持ち点で勝敗と順位が明確になります。"
+          narration: "1ラウンド勝負となり、ラウンド終了時の持ち点で順位と勝敗が確定します。"
         }
       ];
       const TOTAL_DURATION = 24;
@@ -2053,12 +2024,12 @@
 
           rCtx.fillStyle = "#fff0ad";
           rCtx.font = "bold 23px 'Noto Serif JP', serif";
-          rCtx.fillText("最終ラウンド終了時の持ち点で勝敗決定", w / 2, 206, 630);
+          rCtx.fillText("1ラウンド終了時の持ち点で勝敗決定", w / 2, 206, 630);
 
           rCtx.fillStyle = "#f8f5ec";
           rCtx.font = "19px 'Noto Serif JP', serif";
-          rCtx.fillText("・基本掛けポイント × 倍率 で毎ラウンド精算", w / 2, 250, 630);
-          rCtx.fillText("・設定した総ラウンド数終了時点で最多ポイントが優勝", w / 2, 286, 630);
+          rCtx.fillText("・基本掛けポイント × 倍率 で精算", w / 2, 250, 630);
+          rCtx.fillText("・1ラウンド終了時点で最多ポイントが1位", w / 2, 286, 630);
           rCtx.fillText("・終了後は順位・増減ポイント・再戦ボタンを表示", w / 2, 322, 630);
         }
 
