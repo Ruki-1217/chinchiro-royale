@@ -1187,983 +1187,1013 @@
   </div>
 
   <script>
-    // =========================================
-    // タブ切り替え
-    // =========================================
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const tabPanels = document.querySelectorAll(".tab-panel");
+    (function () {
+      // =========================================
+      // タブ切り替え
+      // =========================================
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
 
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      function switchTab(target) {
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
         tabPanels.forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
-
-        if (target !== "rules" && ruleVideo.playing) {
+        if (target !== "rules" && typeof pauseRuleVideo === "function") {
           pauseRuleVideo();
         }
-      });
-    });
-
-    // =========================================
-    // チンチロゲームロジック（ラウンド制・最終勝敗判定）
-    // =========================================
-    const PIP_PATTERNS = {
-      1: [4],
-      2: [2, 6],
-      3: [2, 4, 6],
-      4: [0, 2, 6, 8],
-      5: [0, 2, 4, 6, 8],
-      6: [0, 2, 3, 5, 6, 8]
-    };
-
-    const FACE_BASE_ANGLES = {
-      1: { x: -8,  y: 4,   z: 0 },
-      2: { x: 82,  y: 0,   z: 4 },
-      3: { x: -8,  y: -86, z: 0 },
-      4: { x: -8,  y: 94,  z: 0 },
-      5: { x: -98, y: 0,   z: -4 },
-      6: { x: -8,  y: 184, z: 0 }
-    };
-
-    const state = {
-      players: [
-        { id: 1, name: "Ruki", points: 1000, startPoints: 1000, hand: null, statusText: "待機中" },
-        { id: 2, name: "零生", points: 1000, startPoints: 1000, hand: null, statusText: "待機中" }
-      ],
-      currentRound: 1,
-      maxRounds: 3,
-      dealerIndex: 0,
-      turnIndex: 0,
-      rollsUsed: 0,
-      phase: "idle", // "idle" | "rolling" | "decided" | "result" | "finished"
-      isAnimating: false,
-      dice: [4, 5, 6],
-      rotations: [
-        FACE_BASE_ANGLES[4],
-        FACE_BASE_ANGLES[5],
-        FACE_BASE_ANGLES[6]
-      ],
-      baseBet: 100,
-      resultSummary: ""
-    };
-
-    const el = {
-      playerNameInput: document.getElementById("playerNameInput"),
-      initialPointsInput: document.getElementById("initialPointsInput"),
-      baseBetInput: document.getElementById("baseBetInput"),
-      maxRoundsInput: document.getElementById("maxRoundsInput"),
-      addPlayerBtn: document.getElementById("addPlayerBtn"),
-      startRoundBtn: document.getElementById("startRoundBtn"),
-      resetAllBtn: document.getElementById("resetAllBtn"),
-      statusStrip: document.getElementById("statusStrip"),
-      roundProgressBadge: document.getElementById("roundProgressBadge"),
-      standingsRoundInfo: document.getElementById("standingsRoundInfo"),
-      roundBadge: document.getElementById("roundBadge"),
-      turnRoleText: document.getElementById("turnRoleText"),
-      turnActorText: document.getElementById("turnActorText"),
-      goldBowl: document.getElementById("goldBowl"),
-      diceRow: document.getElementById("diceRow"),
-      diceReadoutStrip: document.getElementById("diceReadoutStrip"),
-      outcomeTitle: document.getElementById("outcomeTitle"),
-      outcomeSub: document.getElementById("outcomeSub"),
-      rollDiceBtn: document.getElementById("rollDiceBtn"),
-      nextPlayerBtn: document.getElementById("nextPlayerBtn"),
-      rollCounter: document.getElementById("rollCounter"),
-      standingsList: document.getElementById("standingsList"),
-      rotateDealerBtn: document.getElementById("rotateDealerBtn"),
-      yakuGrid: document.getElementById("yakuGrid"),
-      finalResultPanel: document.getElementById("finalResultPanel"),
-      finalRoundCaption: document.getElementById("finalRoundCaption"),
-      winnerNameText: document.getElementById("winnerNameText"),
-      finalRankList: document.getElementById("finalRankList"),
-      playAgainBtn: document.getElementById("playAgainBtn")
-    };
-
-    function getConfiguredMaxRounds() {
-      const n = Math.floor(Number(el.maxRoundsInput.value) || 3);
-      return Math.min(30, Math.max(1, n));
-    }
-
-    function renderDiceReadout() {
-      el.diceReadoutStrip.innerHTML = "";
-      state.dice.forEach((val, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "die-num-chip";
-        const oneClass = val === 1 ? "is-one" : "";
-        chip.innerHTML = `
-          <span>ダイス${idx + 1}</span>
-          <span class="die-num-val ${oneClass}">${val}</span>
-        `;
-        el.diceReadoutStrip.appendChild(chip);
-      });
-    }
-
-    function createFaceElement(faceValue) {
-      const face = document.createElement("div");
-      face.className = `die-face face-${faceValue}`;
-      const activeSet = new Set(PIP_PATTERNS[faceValue] || []);
-      for (let i = 0; i < 9; i++) {
-        const pip = document.createElement("span");
-        pip.className = "pip";
-        if (activeSet.has(i)) {
-          pip.classList.add("active");
-          if (faceValue === 1) pip.classList.add("red");
-        }
-        face.appendChild(pip);
       }
-      return face;
-    }
 
-    function initDiceDOM() {
-      el.diceRow.innerHTML = "";
-      for (let d = 0; d < 3; d++) {
-        const slot = document.createElement("div");
-        slot.className = "die-slot";
-        slot.id = `die-slot-${d}`;
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
 
-        const shadow = document.createElement("div");
-        shadow.className = "die-shadow";
+      // =========================================
+      // チンチロゲームロジック（ラウンド制・最終勝敗判定）
+      // =========================================
+      const PIP_PATTERNS = {
+        1: [4],
+        2: [2, 6],
+        3: [2, 4, 6],
+        4: [0, 2, 6, 8],
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8]
+      };
 
-        const bounce = document.createElement("div");
-        bounce.className = "die-bounce";
+      const FACE_BASE_ANGLES = {
+        1: { x: -8,  y: 4,   z: 0 },
+        2: { x: 82,  y: 0,   z: 4 },
+        3: { x: -8,  y: -86, z: 0 },
+        4: { x: -8,  y: 94,  z: 0 },
+        5: { x: -98, y: 0,   z: -4 },
+        6: { x: -8,  y: 184, z: 0 }
+      };
 
-        const cube = document.createElement("div");
-        cube.className = "die-cube";
-        cube.id = `die-cube-${d}`;
+      const state = {
+        players: [
+          { id: 1, name: "Ruki", points: 1000, startPoints: 1000, hand: null, statusText: "待機中" },
+          { id: 2, name: "零生", points: 1000, startPoints: 1000, hand: null, statusText: "待機中" }
+        ],
+        currentRound: 1,
+        maxRounds: 3,
+        dealerIndex: 0,
+        turnIndex: 0,
+        rollsUsed: 0,
+        phase: "idle",
+        isAnimating: false,
+        dice: [4, 5, 6],
+        rotations: [
+          Object.assign({}, FACE_BASE_ANGLES[4]),
+          Object.assign({}, FACE_BASE_ANGLES[5]),
+          Object.assign({}, FACE_BASE_ANGLES[6])
+        ],
+        baseBet: 100,
+        resultSummary: ""
+      };
 
-        [1, 2, 3, 4, 5, 6].forEach((val) => {
-          cube.appendChild(createFaceElement(val));
+      const el = {
+        playerNameInput: document.getElementById("playerNameInput"),
+        initialPointsInput: document.getElementById("initialPointsInput"),
+        baseBetInput: document.getElementById("baseBetInput"),
+        maxRoundsInput: document.getElementById("maxRoundsInput"),
+        addPlayerBtn: document.getElementById("addPlayerBtn"),
+        startRoundBtn: document.getElementById("startRoundBtn"),
+        resetAllBtn: document.getElementById("resetAllBtn"),
+        statusStrip: document.getElementById("statusStrip"),
+        roundProgressBadge: document.getElementById("roundProgressBadge"),
+        standingsRoundInfo: document.getElementById("standingsRoundInfo"),
+        roundBadge: document.getElementById("roundBadge"),
+        turnRoleText: document.getElementById("turnRoleText"),
+        turnActorText: document.getElementById("turnActorText"),
+        goldBowl: document.getElementById("goldBowl"),
+        diceRow: document.getElementById("diceRow"),
+        diceReadoutStrip: document.getElementById("diceReadoutStrip"),
+        outcomeTitle: document.getElementById("outcomeTitle"),
+        outcomeSub: document.getElementById("outcomeSub"),
+        rollDiceBtn: document.getElementById("rollDiceBtn"),
+        nextPlayerBtn: document.getElementById("nextPlayerBtn"),
+        rollCounter: document.getElementById("rollCounter"),
+        standingsList: document.getElementById("standingsList"),
+        rotateDealerBtn: document.getElementById("rotateDealerBtn"),
+        yakuGrid: document.getElementById("yakuGrid"),
+        finalResultPanel: document.getElementById("finalResultPanel"),
+        finalRoundCaption: document.getElementById("finalRoundCaption"),
+        winnerNameText: document.getElementById("winnerNameText"),
+        finalRankList: document.getElementById("finalRankList"),
+        playAgainBtn: document.getElementById("playAgainBtn")
+      };
+
+      function getConfiguredMaxRounds() {
+        const n = Math.floor(Number(el.maxRoundsInput.value) || 3);
+        return Math.min(30, Math.max(1, n));
+      }
+
+      function renderDiceReadout() {
+        el.diceReadoutStrip.innerHTML = "";
+        state.dice.forEach((val, idx) => {
+          const chip = document.createElement("div");
+          chip.className = "die-num-chip";
+          const oneClass = val === 1 ? "is-one" : "";
+          chip.innerHTML = `
+            <span>ダイス${idx + 1}</span>
+            <span class="die-num-val ${oneClass}">${val}</span>
+          `;
+          el.diceReadoutStrip.appendChild(chip);
         });
-
-        bounce.appendChild(cube);
-        slot.appendChild(shadow);
-        slot.appendChild(bounce);
-        el.diceRow.appendChild(slot);
-      }
-      applyDiceTransforms(false);
-      renderDiceReadout();
-    }
-
-    function applyDiceTransforms(animate = true) {
-      state.rotations.forEach((rot, idx) => {
-        const cube = document.getElementById(`die-cube-${idx}`);
-        if (!cube) return;
-        cube.style.transition = animate
-          ? `transform ${0.68 + idx * 0.08}s cubic-bezier(0.14, 0.92, 0.28, 1)`
-          : "none";
-        cube.style.transform = `rotateX(${rot.x}deg) rotateY(${rot.y}deg) rotateZ(${rot.z}deg)`;
-      });
-    }
-
-    function computeNextRotation(prevRot, targetValue, dieIndex) {
-      const base = FACE_BASE_ANGLES[targetValue];
-      const spinsX = (Math.floor(Math.random() * 2) + 2) * 360;
-      const spinsY = (Math.floor(Math.random() * 2) + 2) * 360 * (dieIndex % 2 === 0 ? 1 : -1);
-
-      const nextX = prevRot.x + spinsX + (((base.x - prevRot.x) % 360 + 360) % 360);
-      const nextY = prevRot.y + spinsY + (((base.y - prevRot.y) % 360 + 360) % 360);
-      const nextZ = base.z;
-
-      return { x: nextX, y: nextY, z: nextZ };
-    }
-
-    function highlightYakuCard(type) {
-      el.yakuGrid.querySelectorAll(".yaku-card").forEach((card) => {
-        card.classList.toggle("highlighted", card.dataset.yaku === type);
-      });
-    }
-
-    function evaluateHand(dice) {
-      const sorted = [...dice].sort((a, b) => a - b);
-      const [a, b, c] = sorted;
-      const key = sorted.join("-");
-
-      if (a === 1 && b === 1 && c === 1) {
-        return { type: "pinzoro", rank: 100, multiplier: 3, label: "ピンゾロ（3倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 最強の役！` };
-      }
-      if (a === b && b === c) {
-        return { type: "zorome", rank: 80 + a, multiplier: 2, label: `${a}のゾロ目（2倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— ゾロ目確定！` };
-      }
-      if (key === "4-5-6") {
-        return { type: "shigoro", rank: 70, multiplier: 2, label: "シゴロ（2倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 順目確定！` };
-      }
-      if (key === "1-2-3") {
-        return { type: "hifumi", rank: 0, multiplier: -2, label: "ヒフミ（-2倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 2倍払いペナルティ` };
-      }
-      if (a === b) {
-        return { type: "point", rank: 10 + c, multiplier: 1, label: `${c}の目（1倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— 役確定` };
-      }
-      if (b === c) {
-        return { type: "point", rank: 10 + a, multiplier: 1, label: `${a}の目（1倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— 役確定` };
-      }
-      return { type: "none", rank: -1, multiplier: 0, label: "目なし", detail: `出目【 ${dice.join(" ・ ")} 】— 役なし` };
-    }
-
-    function getTurnOrder() {
-      const n = state.players.length;
-      const order = [];
-      for (let i = 0; i < n; i++) {
-        order.push((state.dealerIndex + i) % n);
-      }
-      return order;
-    }
-
-    function getCurrentPlayer() {
-      const order = getTurnOrder();
-      const idx = order[state.turnIndex];
-      return state.players[idx] || null;
-    }
-
-    function renderFinalStandings() {
-      const sorted = [...state.players]
-        .map((p, origIdx) => ({ ...p, origIdx }))
-        .sort((a, b) => b.points - a.points);
-
-      const topScore = sorted[0] ? sorted[0].points : 0;
-      const champions = sorted.filter((p) => p.points === topScore);
-
-      el.finalRoundCaption.textContent = `全 ${state.maxRounds} ラウンド終了`;
-      if (champions.length > 1) {
-        el.winnerNameText.textContent = `🏆 ${champions.map((c) => c.name).join(" ＆ ")}（同点1位・${topScore.toLocaleString()} PT）`;
-      } else if (champions.length === 1) {
-        el.winnerNameText.textContent = `🏆 ${champions[0].name}（${topScore.toLocaleString()} PT）`;
       }
 
-      el.finalRankList.innerHTML = "";
-      let currentRank = 1;
-      sorted.forEach((p, idx) => {
-        if (idx > 0 && p.points < sorted[idx - 1].points) {
-          currentRank = idx + 1;
+      function createFaceElement(faceValue) {
+        const face = document.createElement("div");
+        face.className = `die-face face-${faceValue}`;
+        const activeSet = new Set(PIP_PATTERNS[faceValue] || []);
+        for (let i = 0; i < 9; i++) {
+          const pip = document.createElement("span");
+          pip.className = "pip";
+          if (activeSet.has(i)) {
+            pip.classList.add("active");
+            if (faceValue === 1) pip.classList.add("red");
+          }
+          face.appendChild(pip);
         }
-        const diff = p.points - p.startPoints;
-        const diffClass = diff > 0 ? "delta-pos" : diff < 0 ? "delta-neg" : "delta-zero";
-        const diffText = diff > 0 ? `+${diff.toLocaleString()} PT` : `${diff.toLocaleString()} PT`;
+        return face;
+      }
 
-        const row = document.createElement("div");
-        row.className = `rank-row ${currentRank === 1 ? "rank-1" : ""}`;
-        row.innerHTML = `
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="rank-badge">${currentRank}位</span>
-            <strong>${escapeHtml(p.name)}</strong>
-            ${p.origIdx === state.dealerIndex ? `<span class="badge-dealer">最終親</span>` : ""}
-          </div>
-          <div style="display:flex; align-items:center; gap:14px;">
-            <span class="${diffClass}">(${diffText})</span>
-            <span class="player-pts">${p.points.toLocaleString()} PT</span>
-          </div>
-        `;
-        el.finalRankList.appendChild(row);
-      });
+      function initDiceDOM() {
+        el.diceRow.innerHTML = "";
+        for (let d = 0; d < 3; d++) {
+          const slot = document.createElement("div");
+          slot.className = "die-slot";
+          slot.id = `die-slot-${d}`;
 
-      el.finalResultPanel.classList.add("visible");
-    }
+          const shadow = document.createElement("div");
+          shadow.className = "die-shadow";
 
-    function settleRound() {
-      const dealer = state.players[state.dealerIndex];
-      if (!dealer) return;
+          const bounce = document.createElement("div");
+          bounce.className = "die-bounce";
 
-      const dHand = dealer.hand || { type: "none", rank: -1, multiplier: 0, label: "目なし" };
-      const bet = Math.max(10, Number(el.baseBetInput.value) || state.baseBet);
-      state.baseBet = bet;
+          const cube = document.createElement("div");
+          cube.className = "die-cube";
+          cube.id = `die-cube-${d}`;
 
-      const logs = [];
-      state.players.forEach((child, idx) => {
-        if (idx === state.dealerIndex) return;
-        const cHand = child.hand || { type: "none", rank: -1, multiplier: 0, label: "目なし" };
+          [1, 2, 3, 4, 5, 6].forEach((val) => {
+            cube.appendChild(createFaceElement(val));
+          });
 
-        let childDelta = 0;
-        let multLabel = "1倍";
-
-        if (cHand.type === "hifumi" && dHand.type !== "hifumi") {
-          childDelta = -bet * 2;
-          multLabel = "2倍";
-        } else if (dHand.type === "hifumi" && cHand.type !== "hifumi") {
-          childDelta = bet * 2;
-          multLabel = "2倍";
-        } else if (cHand.rank > dHand.rank) {
-          const mult = Math.max(1, Math.abs(cHand.multiplier));
-          childDelta = bet * mult;
-          multLabel = `${mult}倍`;
-        } else if (cHand.rank < dHand.rank) {
-          const mult = Math.max(1, Math.abs(dHand.multiplier));
-          childDelta = -bet * mult;
-          multLabel = `${mult}倍`;
-        } else {
-          childDelta = -bet;
-          multLabel = "1倍";
+          bounce.appendChild(cube);
+          slot.appendChild(shadow);
+          slot.appendChild(bounce);
+          el.diceRow.appendChild(slot);
         }
-
-        child.points += childDelta;
-        dealer.points -= childDelta;
-
-        const sign = childDelta >= 0 ? "+" : "";
-        logs.push(`${child.name}（${cHand.label}：${sign}${childDelta}pt / ${multLabel}）`);
-      });
-
-      highlightYakuCard(null);
-      state.resultSummary = `第${state.currentRound}ラウンド精算：親 ${dealer.name}【${dHand.label}】 対 ${logs.join(" ・ ")}`;
-
-      if (state.currentRound >= state.maxRounds) {
-        state.phase = "finished";
-        renderFinalStandings();
-      } else {
-        state.phase = "result";
-      }
-    }
-
-    function render() {
-      const roundLabel = `ROUND ${state.currentRound} / ${state.maxRounds}`;
-      el.roundProgressBadge.textContent = roundLabel;
-      el.standingsRoundInfo.textContent = roundLabel;
-
-      el.statusStrip.innerHTML = "";
-      state.players.forEach((p, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "status-chip";
-        chip.innerHTML = `
-          <span>${escapeHtml(p.name)}</span>
-          ${idx === state.dealerIndex ? `<span class="badge-dealer">DEALER</span>` : ""}
-          <strong style="color: var(--gold-bright);">${p.points.toLocaleString()} pt</strong>
-        `;
-        el.statusStrip.appendChild(chip);
-      });
-
-      const dealer = state.players[state.dealerIndex];
-      const current = getCurrentPlayer();
-
-      el.roundBadge.textContent =
-        state.phase === "idle" ? "STANDBY" :
-        state.phase === "finished" ? "FINAL" :
-        state.phase.toUpperCase();
-
-      if (state.phase === "idle") {
-        el.turnRoleText.textContent = dealer ? "DEALER READY" : "READY";
-        el.turnActorText.textContent = dealer ? `${dealer.name}（親）` : "参加者を追加してください";
-        el.outcomeTitle.textContent = "勝負開始";
-        el.outcomeSub.textContent = `全${state.maxRounds}ラウンドで勝負します。「ゲーム開始 / 1ラウンド目から」または「ダイスを振る」を押してください`;
-        el.rollDiceBtn.disabled = state.players.length < 2 || state.isAnimating;
-        el.nextPlayerBtn.disabled = true;
-        el.nextPlayerBtn.textContent = "次のプレイヤー";
-      } else if (state.phase === "rolling" || state.phase === "decided") {
-        const isDealerTurn = current && current.id === dealer.id;
-        el.turnRoleText.textContent = isDealerTurn ? "DEALER'S TURN" : "CHALLENGER'S TURN";
-        el.turnActorText.textContent = current ? current.name : "";
-        el.rollDiceBtn.disabled = state.phase !== "rolling" || state.isAnimating;
-        el.nextPlayerBtn.disabled = state.phase !== "decided" || state.isAnimating;
-        el.nextPlayerBtn.textContent = "次のプレイヤー";
-      } else if (state.phase === "result") {
-        el.turnRoleText.textContent = `ROUND ${state.currentRound} COMPLETE`;
-        el.turnActorText.textContent = "精算完了";
-        el.outcomeTitle.textContent = `第${state.currentRound}ラウンド結果`;
-        el.outcomeSub.textContent = state.resultSummary;
-        el.rollDiceBtn.disabled = true;
-        el.nextPlayerBtn.disabled = false;
-        el.nextPlayerBtn.textContent = `第${state.currentRound + 1}ラウンドへ`;
-      } else if (state.phase === "finished") {
-        el.turnRoleText.textContent = "ALL ROUNDS FINISHED";
-        el.turnActorText.textContent = "ゲーム終了";
-        el.outcomeTitle.textContent = `全${state.maxRounds}ラウンド終了！`;
-        el.outcomeSub.textContent = state.resultSummary;
-        el.rollDiceBtn.disabled = true;
-        el.nextPlayerBtn.disabled = true;
-        el.nextPlayerBtn.textContent = "ラウンド終了";
-      }
-
-      el.rollCounter.textContent = `ROLL ${state.rollsUsed} / 3`;
-
-      el.standingsList.innerHTML = "";
-      state.players.forEach((p, idx) => {
-        const isCurrent = current && p.id === current.id && (state.phase === "rolling" || state.phase === "decided");
-        const card = document.createElement("div");
-        card.className = `player-card ${isCurrent ? "active-turn" : ""}`;
-        card.innerHTML = `
-          <div>
-            <div class="player-name-row">
-              <span>${escapeHtml(p.name)}</span>
-              ${idx === state.dealerIndex ? `<span class="badge-dealer">親</span>` : ""}
-            </div>
-            <div class="player-sub">役目：${escapeHtml(p.statusText)}</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <div class="player-pts">${p.points.toLocaleString()} PT</div>
-            ${state.players.length > 2 && state.phase === "idle" ? `<button class="remove-btn" data-id="${p.id}">削除</button>` : ""}
-          </div>
-        `;
-        el.standingsList.appendChild(card);
-      });
-
-      el.standingsList.querySelectorAll(".remove-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.id);
-          if (state.players.length <= 2) return;
-          state.players = state.players.filter((p) => p.id !== id);
-          state.dealerIndex = state.dealerIndex % state.players.length;
-          render();
-        });
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function startFullMatch() {
-      if (state.players.length < 2) {
-        alert("2人以上のプレイヤーが必要です。");
-        return;
-      }
-      const initPts = Math.max(0, Number(el.initialPointsInput.value) || 1000);
-      state.maxRounds = getConfiguredMaxRounds();
-      state.currentRound = 1;
-      state.dealerIndex = 0;
-      state.finalResultPanel.classList.remove("visible");
-
-      state.players.forEach((p) => {
-        p.startPoints = initPts;
-        p.points = initPts;
-        p.hand = null;
-        p.statusText = "待機中";
-      });
-
-      beginRoundTurnState();
-    }
-
-    function beginRoundTurnState() {
-      state.players.forEach((p) => {
-        p.hand = null;
-        p.statusText = "待機中";
-      });
-      state.turnIndex = 0;
-      state.rollsUsed = 0;
-      state.phase = "rolling";
-      state.isAnimating = false;
-      state.resultSummary = "";
-      highlightYakuCard(null);
-
-      const current = getCurrentPlayer();
-      el.outcomeTitle.textContent = `第${state.currentRound}ラウンド開始`;
-      el.outcomeSub.textContent = `${current.name} の番です。役が出るまで振れます（最大3回）`;
-      render();
-    }
-
-    el.addPlayerBtn.addEventListener("click", () => {
-      const name = el.playerNameInput.value.trim() || `PLAYER ${state.players.length + 1}`;
-      const initPts = Math.max(0, Number(el.initialPointsInput.value) || 1000);
-      const nextId = state.players.reduce((m, p) => Math.max(m, p.id), 0) + 1;
-      state.players.push({
-        id: nextId,
-        name,
-        points: initPts,
-        startPoints: initPts,
-        hand: null,
-        statusText: "待機中"
-      });
-      el.playerNameInput.value = "";
-      render();
-    });
-
-    el.startRoundBtn.addEventListener("click", startFullMatch);
-    el.playAgainBtn.addEventListener("click", startFullMatch);
-
-    el.resetAllBtn.addEventListener("click", () => {
-      const initPts = Math.max(100, Number(el.initialPointsInput.value) || 1000);
-      state.maxRounds = getConfiguredMaxRounds();
-      state.currentRound = 1;
-      state.players = [
-        { id: 1, name: "Ruki", points: initPts, startPoints: initPts, hand: null, statusText: "待機中" },
-        { id: 2, name: "零生", points: initPts, startPoints: initPts, hand: null, statusText: "待機中" }
-      ];
-      state.dealerIndex = 0;
-      state.turnIndex = 0;
-      state.rollsUsed = 0;
-      state.phase = "idle";
-      state.isAnimating = false;
-      state.resultSummary = "";
-      el.finalResultPanel.classList.remove("visible");
-      highlightYakuCard(null);
-      render();
-    });
-
-    el.rollDiceBtn.addEventListener("click", () => {
-      if (state.isAnimating || state.phase === "finished") return;
-      if (state.phase === "idle") {
-        startFullMatch();
-      }
-      if (state.phase !== "rolling") return;
-      const current = getCurrentPlayer();
-      if (!current) return;
-
-      state.isAnimating = true;
-      state.rollsUsed += 1;
-
-      const newDice = [
-        Math.floor(Math.random() * 6) + 1,
-        Math.floor(Math.random() * 6) + 1,
-        Math.floor(Math.random() * 6) + 1
-      ];
-      state.dice = newDice;
-
-      el.outcomeTitle.textContent = "ROLLING...";
-      el.outcomeSub.textContent = "ダイス回転中...";
-      render();
-
-      const jumpOffsets = [-11, 0, 11];
-      newDice.forEach((val, idx) => {
-        const slot = document.getElementById(`die-slot-${idx}`);
-        if (slot) {
-          slot.style.setProperty("--jx", `${jumpOffsets[idx]}px`);
-          slot.classList.remove("is-rolling");
-          void slot.offsetWidth;
-          slot.classList.add("is-rolling");
-        }
-        state.rotations[idx] = computeNextRotation(state.rotations[idx], val, idx);
-      });
-
-      applyDiceTransforms(true);
-
-      setTimeout(() => {
-        el.goldBowl.classList.remove("bowl-shake");
-        void el.goldBowl.offsetWidth;
-        el.goldBowl.classList.add("bowl-shake");
-      }, 420);
-
-      setTimeout(() => {
-        state.isAnimating = false;
+        applyDiceTransforms(false);
         renderDiceReadout();
-        const hand = evaluateHand(state.dice);
-        highlightYakuCard(hand.type);
+      }
 
-        if (hand.type !== "none") {
-          current.hand = hand;
-          current.statusText = hand.label;
-          state.phase = "decided";
-          el.outcomeTitle.textContent = `役目：${hand.label}`;
-          el.outcomeSub.textContent = hand.detail;
-        } else if (state.rollsUsed >= 3) {
-          current.hand = hand;
-          current.statusText = "目なし（3回終了）";
-          state.phase = "decided";
-          el.outcomeTitle.textContent = "役目：目なし（3回終了）";
-          el.outcomeSub.textContent = "3回振って役が出ませんでした。「次のプレイヤー」へ進んでください。";
-        } else {
-          current.statusText = `振る中（${state.rollsUsed}/3回）`;
-          el.outcomeTitle.textContent = "役目：目なし";
-          el.outcomeSub.textContent = `残り ${3 - state.rollsUsed} 回振れます`;
+      function applyDiceTransforms(animate = true) {
+        state.rotations.forEach((rot, idx) => {
+          const cube = document.getElementById(`die-cube-${idx}`);
+          if (!cube) return;
+          cube.style.transition = animate
+            ? `transform ${0.68 + idx * 0.08}s cubic-bezier(0.14, 0.92, 0.28, 1)`
+            : "none";
+          cube.style.transform = `rotateX(${rot.x}deg) rotateY(${rot.y}deg) rotateZ(${rot.z}deg)`;
+        });
+      }
+
+      function computeNextRotation(prevRot, targetValue, dieIndex) {
+        const base = FACE_BASE_ANGLES[targetValue];
+        const spinsX = (Math.floor(Math.random() * 2) + 2) * 360;
+        const spinsY = (Math.floor(Math.random() * 2) + 2) * 360 * (dieIndex % 2 === 0 ? 1 : -1);
+
+        const nextX = prevRot.x + spinsX + (((base.x - prevRot.x) % 360 + 360) % 360);
+        const nextY = prevRot.y + spinsY + (((base.y - prevRot.y) % 360 + 360) % 360);
+        const nextZ = base.z;
+
+        return { x: nextX, y: nextY, z: nextZ };
+      }
+
+      function highlightYakuCard(type) {
+        el.yakuGrid.querySelectorAll(".yaku-card").forEach((card) => {
+          card.classList.toggle("highlighted", card.dataset.yaku === type);
+        });
+      }
+
+      function evaluateHand(dice) {
+        const sorted = [...dice].sort((a, b) => a - b);
+        const [a, b, c] = sorted;
+        const key = sorted.join("-");
+
+        if (a === 1 && b === 1 && c === 1) {
+          return { type: "pinzoro", rank: 100, multiplier: 3, label: "ピンゾロ（3倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 最強の役！` };
+        }
+        if (a === b && b === c) {
+          return { type: "zorome", rank: 80 + a, multiplier: 2, label: `${a}のゾロ目（2倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— ゾロ目確定！` };
+        }
+        if (key === "4-5-6") {
+          return { type: "shigoro", rank: 70, multiplier: 2, label: "シゴロ（2倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 順目確定！` };
+        }
+        if (key === "1-2-3") {
+          return { type: "hifumi", rank: 0, multiplier: -2, label: "ヒフミ（-2倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 2倍払いペナルティ` };
+        }
+        if (a === b) {
+          return { type: "point", rank: 10 + c, multiplier: 1, label: `${c}の目（1倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— 役確定` };
+        }
+        if (b === c) {
+          return { type: "point", rank: 10 + a, multiplier: 1, label: `${a}の目（1倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— 役確定` };
+        }
+        return { type: "none", rank: -1, multiplier: 0, label: "目なし", detail: `出目【 ${dice.join(" ・ ")} 】— 役なし` };
+      }
+
+      function getTurnOrder() {
+        const n = state.players.length;
+        const order = [];
+        for (let i = 0; i < n; i++) {
+          order.push((state.dealerIndex + i) % n);
+        }
+        return order;
+      }
+
+      function getCurrentPlayer() {
+        const order = getTurnOrder();
+        const idx = order[state.turnIndex];
+        return state.players[idx] || null;
+      }
+
+      function renderFinalStandings() {
+        const sorted = [...state.players]
+          .map((p, origIdx) => Object.assign({}, p, { origIdx }))
+          .sort((a, b) => b.points - a.points);
+
+        const topScore = sorted[0] ? sorted[0].points : 0;
+        const champions = sorted.filter((p) => p.points === topScore);
+
+        el.finalRoundCaption.textContent = `全 ${state.maxRounds} ラウンド終了`;
+        if (champions.length > 1) {
+          el.winnerNameText.textContent = `🏆 ${champions.map((c) => c.name).join(" ＆ ")}（同点1位・${topScore.toLocaleString()} PT）`;
+        } else if (champions.length === 1) {
+          el.winnerNameText.textContent = `🏆 ${champions[0].name}（${topScore.toLocaleString()} PT）`;
         }
 
-        render();
-      }, 800);
-    });
+        el.finalRankList.innerHTML = "";
+        let currentRank = 1;
+        sorted.forEach((p, idx) => {
+          if (idx > 0 && p.points < sorted[idx - 1].points) {
+            currentRank = idx + 1;
+          }
+          const diff = p.points - p.startPoints;
+          const diffClass = diff > 0 ? "delta-pos" : diff < 0 ? "delta-neg" : "delta-zero";
+          const diffText = diff > 0 ? `+${diff.toLocaleString()} PT` : `${diff.toLocaleString()} PT`;
 
-    el.nextPlayerBtn.addEventListener("click", () => {
-      if (state.isAnimating) return;
+          const row = document.createElement("div");
+          row.className = `rank-row ${currentRank === 1 ? "rank-1" : ""}`;
+          row.innerHTML = `
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="rank-badge">${currentRank}位</span>
+              <strong>${escapeHtml(p.name)}</strong>
+              ${p.origIdx === state.dealerIndex ? `<span class="badge-dealer">最終親</span>` : ""}
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <span class="${diffClass}">(${diffText})</span>
+              <span class="player-pts">${p.points.toLocaleString()} PT</span>
+            </div>
+          `;
+          el.finalRankList.appendChild(row);
+        });
 
-      if (state.phase === "result") {
-        if (state.currentRound < state.maxRounds) {
-          state.currentRound += 1;
-          state.dealerIndex = (state.dealerIndex + 1) % state.players.length;
-          beginRoundTurnState();
-        } else {
+        el.finalResultPanel.classList.add("visible");
+      }
+
+      function settleRound() {
+        const dealer = state.players[state.dealerIndex];
+        if (!dealer) return;
+
+        const dHand = dealer.hand || { type: "none", rank: -1, multiplier: 0, label: "目なし" };
+        const bet = Math.max(10, Number(el.baseBetInput.value) || state.baseBet);
+        state.baseBet = bet;
+
+        const logs = [];
+        state.players.forEach((child, idx) => {
+          if (idx === state.dealerIndex) return;
+          const cHand = child.hand || { type: "none", rank: -1, multiplier: 0, label: "目なし" };
+
+          let childDelta = 0;
+          let multLabel = "1倍";
+
+          if (cHand.type === "hifumi" && dHand.type !== "hifumi") {
+            childDelta = -bet * 2;
+            multLabel = "2倍";
+          } else if (dHand.type === "hifumi" && cHand.type !== "hifumi") {
+            childDelta = bet * 2;
+            multLabel = "2倍";
+          } else if (cHand.rank > dHand.rank) {
+            const mult = Math.max(1, Math.abs(cHand.multiplier));
+            childDelta = bet * mult;
+            multLabel = `${mult}倍`;
+          } else if (cHand.rank < dHand.rank) {
+            const mult = Math.max(1, Math.abs(dHand.multiplier));
+            childDelta = -bet * mult;
+            multLabel = `${mult}倍`;
+          } else {
+            childDelta = -bet;
+            multLabel = "1倍";
+          }
+
+          child.points += childDelta;
+          dealer.points -= childDelta;
+
+          const sign = childDelta >= 0 ? "+" : "";
+          logs.push(`${child.name}（${cHand.label}：${sign}${childDelta}pt / ${multLabel}）`);
+        });
+
+        highlightYakuCard(null);
+        state.resultSummary = `第${state.currentRound}ラウンド精算：親 ${dealer.name}【${dHand.label}】 対 ${logs.join(" ・ ")}`;
+
+        if (state.currentRound >= state.maxRounds) {
           state.phase = "finished";
           renderFinalStandings();
-          render();
+        } else {
+          state.phase = "result";
         }
-        return;
       }
 
-      if (state.phase !== "decided") return;
+      function render() {
+        const displayMax = state.phase === "idle" ? getConfiguredMaxRounds() : state.maxRounds;
+        const roundLabel = `ROUND ${state.currentRound} / ${displayMax}`;
+        el.roundProgressBadge.textContent = roundLabel;
+        el.standingsRoundInfo.textContent = roundLabel;
 
-      const order = getTurnOrder();
-      if (state.turnIndex + 1 < order.length) {
-        state.turnIndex += 1;
+        el.statusStrip.innerHTML = "";
+        state.players.forEach((p, idx) => {
+          const chip = document.createElement("div");
+          chip.className = "status-chip";
+          chip.innerHTML = `
+            <span>${escapeHtml(p.name)}</span>
+            ${idx === state.dealerIndex ? `<span class="badge-dealer">DEALER</span>` : ""}
+            <strong style="color: var(--gold-bright);">${p.points.toLocaleString()} pt</strong>
+          `;
+          el.statusStrip.appendChild(chip);
+        });
+
+        const dealer = state.players[state.dealerIndex];
+        const current = getCurrentPlayer();
+
+        el.roundBadge.textContent =
+          state.phase === "idle" ? "STANDBY" :
+          state.phase === "finished" ? "FINAL" :
+          state.phase.toUpperCase();
+
+        if (state.phase === "idle") {
+          el.turnRoleText.textContent = dealer ? "DEALER READY" : "READY";
+          el.turnActorText.textContent = dealer ? `${dealer.name}（親）` : "参加者を追加してください";
+          el.outcomeTitle.textContent = "勝負開始";
+          el.outcomeSub.textContent = `全${displayMax}ラウンドで勝負します。「ゲーム開始 / 1ラウンド目から」または「ダイスを振る」を押してください`;
+          el.rollDiceBtn.disabled = state.players.length < 2 || state.isAnimating;
+          el.nextPlayerBtn.disabled = true;
+          el.nextPlayerBtn.textContent = "次のプレイヤー";
+        } else if (state.phase === "rolling" || state.phase === "decided") {
+          const isDealerTurn = current && current.id === dealer.id;
+          el.turnRoleText.textContent = isDealerTurn ? "DEALER'S TURN" : "CHALLENGER'S TURN";
+          el.turnActorText.textContent = current ? current.name : "";
+          el.rollDiceBtn.disabled = state.phase !== "rolling" || state.isAnimating;
+          el.nextPlayerBtn.disabled = state.phase !== "decided" || state.isAnimating;
+          el.nextPlayerBtn.textContent = "次のプレイヤー";
+        } else if (state.phase === "result") {
+          el.turnRoleText.textContent = `ROUND ${state.currentRound} COMPLETE`;
+          el.turnActorText.textContent = "精算完了";
+          el.outcomeTitle.textContent = `第${state.currentRound}ラウンド結果`;
+          el.outcomeSub.textContent = state.resultSummary;
+          el.rollDiceBtn.disabled = true;
+          el.nextPlayerBtn.disabled = false;
+          el.nextPlayerBtn.textContent = `第${state.currentRound + 1}ラウンドへ`;
+        } else if (state.phase === "finished") {
+          el.turnRoleText.textContent = "ALL ROUNDS FINISHED";
+          el.turnActorText.textContent = "ゲーム終了";
+          el.outcomeTitle.textContent = `全${state.maxRounds}ラウンド終了！`;
+          el.outcomeSub.textContent = state.resultSummary;
+          el.rollDiceBtn.disabled = true;
+          el.nextPlayerBtn.disabled = true;
+          el.nextPlayerBtn.textContent = "ラウンド終了";
+        }
+
+        el.rollCounter.textContent = `ROLL ${state.rollsUsed} / 3`;
+
+        el.standingsList.innerHTML = "";
+        state.players.forEach((p, idx) => {
+          const isCurrent = current && p.id === current.id && (state.phase === "rolling" || state.phase === "decided");
+          const card = document.createElement("div");
+          card.className = `player-card ${isCurrent ? "active-turn" : ""}`;
+          card.innerHTML = `
+            <div>
+              <div class="player-name-row">
+                <span>${escapeHtml(p.name)}</span>
+                ${idx === state.dealerIndex ? `<span class="badge-dealer">親</span>` : ""}
+              </div>
+              <div class="player-sub">役目：${escapeHtml(p.statusText)}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="player-pts">${p.points.toLocaleString()} PT</div>
+              ${state.players.length > 2 && state.phase === "idle" ? `<button class="remove-btn" data-id="${p.id}">削除</button>` : ""}
+            </div>
+          `;
+          el.standingsList.appendChild(card);
+        });
+
+        el.standingsList.querySelectorAll(".remove-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = Number(btn.dataset.id);
+            if (state.players.length <= 2) return;
+            state.players = state.players.filter((p) => p.id !== id);
+            state.dealerIndex = state.dealerIndex % state.players.length;
+            render();
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function beginRoundTurnState() {
+        state.players.forEach((p) => {
+          p.hand = null;
+          p.statusText = "待機中";
+        });
+        state.turnIndex = 0;
         state.rollsUsed = 0;
         state.phase = "rolling";
+        state.isAnimating = false;
+        state.resultSummary = "";
         highlightYakuCard(null);
-        const nextP = getCurrentPlayer();
-        el.outcomeTitle.textContent = "YOUR TURN";
-        el.outcomeSub.textContent = `${nextP.name} の番です。役が出るまで振れます（最大3回）`;
-        render();
-      } else {
-        settleRound();
+
+        const current = getCurrentPlayer();
+        el.outcomeTitle.textContent = `第${state.currentRound}ラウンド開始`;
+        el.outcomeSub.textContent = `${current.name} の番です。役が出るまで振れます（最大3回）`;
         render();
       }
-    });
 
-    el.rotateDealerBtn.addEventListener("click", () => {
-      if (state.players.length === 0 || state.isAnimating || state.phase === "finished") return;
-      state.dealerIndex = (state.dealerIndex + 1) % state.players.length;
-      render();
-    });
-
-    // =========================================
-    // ゲーム説明ムービー＆音声案内
-    // =========================================
-    const CHAPTERS = [
-      {
-        title: "第1章：基本の流れ（最大3回）",
-        startSec: 0,
-        endSec: 8,
-        subtitleLines: [
-          "親と子が3つのサイコロを器に振り、役が出るまで最大3回振れます。"
-        ],
-        narration: "チンチロロワイヤルでは、親と子が3つのサイコロを器に振ります。役が出るまで最大3回まで振り直しができます。"
-      },
-      {
-        title: "第2章：役目と倍率（強い順）",
-        startSec: 8,
-        endSec: 16,
-        subtitleLines: [
-          "ピンゾロ3倍・ゾロ目/シゴロ2倍・通常の目1倍。",
-          "1・2・3のヒフミはマイナス2倍のペナルティです。"
-        ],
-        narration: "ピンゾロは3倍、ゾロ目とシゴロは2倍、通常の目は1倍です。1・2・3のヒフミはマイナス2倍のペナルティとなります。"
-      },
-      {
-        title: "第3章：ラウンド数と最終勝敗",
-        startSec: 16,
-        endSec: 24,
-        subtitleLines: [
-          "設定した総ラウンド終了時の持ち点で勝敗と順位が確定します。"
-        ],
-        narration: "設定した総ラウンド数が終わるとゲーム終了となり、その時点の持ち点で勝敗と順位が明確になります。"
-      }
-    ];
-    const TOTAL_DURATION = 24;
-
-    const ruleVideo = {
-      playing: false,
-      voiceEnabled: true,
-      elapsed: 0,
-      lastTimestamp: null,
-      lastSpokenChapter: -1,
-      availableVoices: []
-    };
-
-    const rEl = {
-      canvas: document.getElementById("ruleVideoCanvas"),
-      playBtn: document.getElementById("playRuleVideoBtn"),
-      pauseBtn: document.getElementById("pauseRuleVideoBtn"),
-      replayBtn: document.getElementById("replayRuleVideoBtn"),
-      voiceBtn: document.getElementById("voiceToggleBtn"),
-      voiceStatusBadge: document.getElementById("voiceStatusBadge"),
-      progressBar: document.getElementById("videoProgressBar"),
-      progressFill: document.getElementById("videoProgressFill"),
-      chapterLabel: document.getElementById("videoChapterLabel"),
-      timeLabel: document.getElementById("videoTimeLabel"),
-      chapterPills: document.querySelectorAll(".chapter-pill")
-    };
-
-    const rCtx = rEl.canvas.getContext("2d");
-
-    function loadVoices() {
-      if (!("speechSynthesis" in window)) return;
-      try {
-        ruleVideo.availableVoices = window.speechSynthesis.getVoices() || [];
-      } catch (_) {}
-    }
-
-    if ("speechSynthesis" in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-
-    function speakNarration(text, forceTest = false) {
-      if (!("speechSynthesis" in window)) {
-        rEl.voiceStatusBadge.textContent = "音声非対応ブラウザ";
-        return;
-      }
-      if (!ruleVideo.voiceEnabled && !forceTest) return;
-
-      try {
-        window.speechSynthesis.cancel();
-        if (window.speechSynthesis.paused) {
-          window.speechSynthesis.resume();
+      function startFullMatch() {
+        if (state.players.length < 2) {
+          alert("2人以上のプレイヤーが必要です。");
+          return;
         }
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "ja-JP";
-        utter.rate = 1.02;
-        utter.pitch = 1.0;
-        utter.volume = 1.0;
+        const initPts = Math.max(0, Number(el.initialPointsInput.value) || 1000);
+        state.maxRounds = getConfiguredMaxRounds();
+        state.currentRound = 1;
+        state.dealerIndex = 0;
+        el.finalResultPanel.classList.remove("visible");
 
-        const jaVoice = ruleVideo.availableVoices.find((v) => /ja/i.test(v.lang));
-        if (jaVoice) {
-          utter.voice = jaVoice;
+        state.players.forEach((p) => {
+          p.startPoints = initPts;
+          p.points = initPts;
+          p.hand = null;
+          p.statusText = "待機中";
+        });
+
+        beginRoundTurnState();
+      }
+
+      el.maxRoundsInput.addEventListener("change", () => {
+        if (state.phase === "idle") {
+          state.maxRounds = getConfiguredMaxRounds();
+          render();
         }
+      });
 
-        utter.onstart = () => {
-          rEl.voiceStatusBadge.textContent = "🔊 音声再生中";
-        };
-        utter.onend = () => {
-          rEl.voiceStatusBadge.textContent = ruleVideo.voiceEnabled ? "🔊 音声案内：ON" : "🔇 音声案内：OFF";
-        };
-        utter.onerror = () => {
-          rEl.voiceStatusBadge.textContent = "※ 音声再生できません（端末音量を確認）";
-        };
+      el.addPlayerBtn.addEventListener("click", () => {
+        const name = el.playerNameInput.value.trim() || `PLAYER ${state.players.length + 1}`;
+        const initPts = Math.max(0, Number(el.initialPointsInput.value) || 1000);
+        const nextId = state.players.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+        state.players.push({
+          id: nextId,
+          name,
+          points: initPts,
+          startPoints: initPts,
+          hand: null,
+          statusText: "待機中"
+        });
+        el.playerNameInput.value = "";
+        render();
+      });
+
+      el.startRoundBtn.addEventListener("click", startFullMatch);
+      el.playAgainBtn.addEventListener("click", startFullMatch);
+
+      el.resetAllBtn.addEventListener("click", () => {
+        const initPts = Math.max(100, Number(el.initialPointsInput.value) || 1000);
+        state.maxRounds = getConfiguredMaxRounds();
+        state.currentRound = 1;
+        state.players = [
+          { id: 1, name: "Ruki", points: initPts, startPoints: initPts, hand: null, statusText: "待機中" },
+          { id: 2, name: "零生", points: initPts, startPoints: initPts, hand: null, statusText: "待機中" }
+        ];
+        state.dealerIndex = 0;
+        state.turnIndex = 0;
+        state.rollsUsed = 0;
+        state.phase = "idle";
+        state.isAnimating = false;
+        state.resultSummary = "";
+        el.finalResultPanel.classList.remove("visible");
+        highlightYakuCard(null);
+        render();
+      });
+
+      el.rollDiceBtn.addEventListener("click", () => {
+        if (state.isAnimating || state.phase === "finished") return;
+        if (state.phase === "idle") {
+          startFullMatch();
+        }
+        if (state.phase !== "rolling") return;
+        const current = getCurrentPlayer();
+        if (!current) return;
+
+        state.isAnimating = true;
+        state.rollsUsed += 1;
+
+        const newDice = [
+          Math.floor(Math.random() * 6) + 1,
+          Math.floor(Math.random() * 6) + 1,
+          Math.floor(Math.random() * 6) + 1
+        ];
+        state.dice = newDice;
+
+        el.outcomeTitle.textContent = "ROLLING...";
+        el.outcomeSub.textContent = "ダイス回転中...";
+        render();
+
+        const jumpOffsets = [-11, 0, 11];
+        newDice.forEach((val, idx) => {
+          const slot = document.getElementById(`die-slot-${idx}`);
+          if (slot) {
+            slot.style.setProperty("--jx", `${jumpOffsets[idx]}px`);
+            slot.classList.remove("is-rolling");
+            void slot.offsetWidth;
+            slot.classList.add("is-rolling");
+          }
+          state.rotations[idx] = computeNextRotation(state.rotations[idx], val, idx);
+        });
+
+        applyDiceTransforms(true);
 
         setTimeout(() => {
-          window.speechSynthesis.speak(utter);
-        }, 40);
-      } catch (_) {
-        rEl.voiceStatusBadge.textContent = "※ 音声再生エラー";
+          el.goldBowl.classList.remove("bowl-shake");
+          void el.goldBowl.offsetWidth;
+          el.goldBowl.classList.add("bowl-shake");
+        }, 420);
+
+        setTimeout(() => {
+          state.isAnimating = false;
+          renderDiceReadout();
+          const hand = evaluateHand(state.dice);
+          highlightYakuCard(hand.type);
+
+          if (hand.type !== "none") {
+            current.hand = hand;
+            current.statusText = hand.label;
+            state.phase = "decided";
+            el.outcomeTitle.textContent = `役目：${hand.label}`;
+            el.outcomeSub.textContent = hand.detail;
+          } else if (state.rollsUsed >= 3) {
+            current.hand = hand;
+            current.statusText = "目なし（3回終了）";
+            state.phase = "decided";
+            el.outcomeTitle.textContent = "役目：目なし（3回終了）";
+            el.outcomeSub.textContent = "3回振って役が出ませんでした。「次のプレイヤー」へ進んでください。";
+          } else {
+            current.statusText = `振る中（${state.rollsUsed}/3回）`;
+            el.outcomeTitle.textContent = "役目：目なし";
+            el.outcomeSub.textContent = `残り ${3 - state.rollsUsed} 回振れます`;
+          }
+
+          render();
+        }, 800);
+      });
+
+      el.nextPlayerBtn.addEventListener("click", () => {
+        if (state.isAnimating) return;
+
+        if (state.phase === "result") {
+          if (state.currentRound < state.maxRounds) {
+            state.currentRound += 1;
+            state.dealerIndex = (state.dealerIndex + 1) % state.players.length;
+            beginRoundTurnState();
+          } else {
+            state.phase = "finished";
+            renderFinalStandings();
+            render();
+          }
+          return;
+        }
+
+        if (state.phase !== "decided") return;
+
+        const order = getTurnOrder();
+        if (state.turnIndex + 1 < order.length) {
+          state.turnIndex += 1;
+          state.rollsUsed = 0;
+          state.phase = "rolling";
+          highlightYakuCard(null);
+          const nextP = getCurrentPlayer();
+          el.outcomeTitle.textContent = "YOUR TURN";
+          el.outcomeSub.textContent = `${nextP.name} の番です。役が出るまで振れます（最大3回）`;
+          render();
+        } else {
+          settleRound();
+          render();
+        }
+      });
+
+      el.rotateDealerBtn.addEventListener("click", () => {
+        if (state.players.length === 0 || state.isAnimating || state.phase === "finished") return;
+        state.dealerIndex = (state.dealerIndex + 1) % state.players.length;
+        render();
+      });
+
+      // =========================================
+      // ゲーム説明ムービー＆音声案内
+      // =========================================
+      const CHAPTERS = [
+        {
+          title: "第1章：基本の流れ（最大3回）",
+          startSec: 0,
+          endSec: 8,
+          subtitleLines: [
+            "親と子が3つのサイコロを器に振り、役が出るまで最大3回振れます。"
+          ],
+          narration: "チンチロロワイヤルでは、親と子が3つのサイコロを器に振ります。役が出るまで最大3回まで振り直しができます。"
+        },
+        {
+          title: "第2章：役目と倍率（強い順）",
+          startSec: 8,
+          endSec: 16,
+          subtitleLines: [
+            "ピンゾロ3倍・ゾロ目/シゴロ2倍・通常の目1倍。",
+            "1・2・3のヒフミはマイナス2倍のペナルティです。"
+          ],
+          narration: "ピンゾロは3倍、ゾロ目とシゴロは2倍、通常の目は1倍です。1・2・3のヒフミはマイナス2倍のペナルティとなります。"
+        },
+        {
+          title: "第3章：ラウンド数と最終勝敗",
+          startSec: 16,
+          endSec: 24,
+          subtitleLines: [
+            "設定した総ラウンド終了時の持ち点で勝敗と順位が確定します。"
+          ],
+          narration: "設定した総ラウンド数が終わるとゲーム終了となり、その時点の持ち点で勝敗と順位が明確になります。"
+        }
+      ];
+      const TOTAL_DURATION = 24;
+
+      const ruleVideo = {
+        playing: false,
+        voiceEnabled: true,
+        elapsed: 0,
+        lastTimestamp: null,
+        lastSpokenChapter: -1,
+        availableVoices: []
+      };
+
+      const rEl = {
+        canvas: document.getElementById("ruleVideoCanvas"),
+        playBtn: document.getElementById("playRuleVideoBtn"),
+        pauseBtn: document.getElementById("pauseRuleVideoBtn"),
+        replayBtn: document.getElementById("replayRuleVideoBtn"),
+        voiceBtn: document.getElementById("voiceToggleBtn"),
+        voiceStatusBadge: document.getElementById("voiceStatusBadge"),
+        progressBar: document.getElementById("videoProgressBar"),
+        progressFill: document.getElementById("videoProgressFill"),
+        chapterLabel: document.getElementById("videoChapterLabel"),
+        timeLabel: document.getElementById("videoTimeLabel"),
+        chapterPills: document.querySelectorAll(".chapter-pill")
+      };
+
+      const rCtx = rEl.canvas ? rEl.canvas.getContext("2d") : null;
+
+      function loadVoices() {
+        if (!("speechSynthesis" in window)) return;
+        try {
+          ruleVideo.availableVoices = window.speechSynthesis.getVoices() || [];
+        } catch (_) {}
       }
-    }
 
-    function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const mm = String(Math.floor(s / 60)).padStart(2, "0");
-      const ss = String(s % 60).padStart(2, "0");
-      return `${mm}:${ss}`;
-    }
-
-    function drawCanvasDie(cx, cy, size, value, bounceY = 0) {
-      const y = cy + bounceY;
-      const r = 14;
-      rCtx.save();
-
-      rCtx.fillStyle = "rgba(0, 0, 0, 0.48)";
-      rCtx.beginPath();
-      rCtx.ellipse(cx, cy + size * 0.56, size * 0.45, 9, 0, 0, Math.PI * 2);
-      rCtx.fill();
-
-      const grad = rCtx.createLinearGradient(cx - size / 2, y - size / 2, cx + size / 2, y + size / 2);
-      grad.addColorStop(0, "#ffffff");
-      grad.addColorStop(1, "#dfd3be");
-      rCtx.fillStyle = grad;
-      rCtx.strokeStyle = "#f4dc89";
-      rCtx.lineWidth = 2;
-
-      const x0 = cx - size / 2;
-      const y0 = y - size / 2;
-      rCtx.beginPath();
-      rCtx.roundRect(x0, y0, size, size, r);
-      rCtx.fill();
-      rCtx.stroke();
-
-      const cols = [-0.26, 0, 0.26];
-      const rows = [-0.26, 0, 0.26];
-      const active = new Set(PIP_PATTERNS[value] || []);
-      for (let i = 0; i < 9; i++) {
-        if (!active.has(i)) continue;
-        const px = cx + cols[i % 3] * size;
-        const py = y + rows[Math.floor(i / 3)] * size;
-        rCtx.fillStyle = value === 1 ? "#dc2626" : "#181512";
-        rCtx.beginPath();
-        rCtx.arc(px, py, value === 1 ? size * 0.11 : size * 0.075, 0, Math.PI * 2);
-        rCtx.fill();
+      if ("speechSynthesis" in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
       }
-      rCtx.restore();
-    }
 
-    function renderRuleMovieFrame(t) {
-      const w = rEl.canvas.width;
-      const h = rEl.canvas.height;
+      function speakNarration(text, forceTest = false) {
+        if (!("speechSynthesis" in window)) {
+          if (rEl.voiceStatusBadge) rEl.voiceStatusBadge.textContent = "音声非対応ブラウザ";
+          return;
+        }
+        if (!ruleVideo.voiceEnabled && !forceTest) return;
 
-      const bgGrad = rCtx.createRadialGradient(w * 0.5, h * 0.45, 60, w * 0.5, h * 0.5, w * 0.65);
-      bgGrad.addColorStop(0, "#1c5e40");
-      bgGrad.addColorStop(0.65, "#0e3b27");
-      bgGrad.addColorStop(1, "#061b12");
-      rCtx.fillStyle = bgGrad;
-      rCtx.fillRect(0, 0, w, h);
+        try {
+          window.speechSynthesis.cancel();
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "ja-JP";
+          utter.rate = 1.02;
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
 
-      rCtx.strokeStyle = "rgba(255, 240, 173, 0.45)";
-      rCtx.lineWidth = 3;
-      rCtx.strokeRect(20, 20, w - 40, h - 40);
+          const jaVoice = ruleVideo.availableVoices.find((v) => /ja/i.test(v.lang));
+          if (jaVoice) utter.voice = jaVoice;
 
-      rCtx.fillStyle = "#fff0ad";
-      rCtx.font = "bold 19px 'Cinzel', serif";
-      rCtx.textAlign = "center";
-      rCtx.fillText("CHINCHIRO ROYALE — OFFICIAL RULES MOVIE", w / 2, 58, w - 80);
+          utter.onstart = () => {
+            if (rEl.voiceStatusBadge) rEl.voiceStatusBadge.textContent = "🔊 音声再生中";
+          };
+          utter.onend = () => {
+            if (rEl.voiceStatusBadge) {
+              rEl.voiceStatusBadge.textContent = ruleVideo.voiceEnabled ? "🔊 音声案内：ON" : "🔇 音声案内：OFF";
+            }
+          };
+          utter.onerror = () => {
+            if (rEl.voiceStatusBadge) rEl.voiceStatusBadge.textContent = "※ 音声再生できません（端末音量を確認）";
+          };
 
-      const chIdx = t < 8 ? 0 : t < 16 ? 1 : 2;
-      const ch = CHAPTERS[chIdx];
+          setTimeout(() => {
+            window.speechSynthesis.speak(utter);
+          }, 40);
+        } catch (_) {
+          if (rEl.voiceStatusBadge) rEl.voiceStatusBadge.textContent = "※ 音声再生エラー";
+        }
+      }
 
-      rCtx.fillStyle = "#ffffff";
-      rCtx.font = "bold 30px 'Noto Serif JP', serif";
-      rCtx.fillText(ch.title, w / 2, 104, w - 80);
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return `${mm}:${ss}`;
+      }
 
-      if (chIdx === 0) {
-        const cycle = (t % 4) / 4;
-        const bounce = Math.sin(cycle * Math.PI * 3) * 18 * (1 - cycle);
-        const rollNum = Math.min(3, Math.floor((t % 8) / 2.6) + 1);
-        const sampleFaces = rollNum === 1 ? [2, 5, 1] : rollNum === 2 ? [3, 6, 2] : [4, 5, 6];
+      function drawCanvasDie(cx, cy, size, value, bounceY = 0) {
+        if (!rCtx) return;
+        const y = cy + bounceY;
+        const r = 14;
+        rCtx.save();
 
-        drawCanvasDie(w / 2 - 125, 245, 84, sampleFaces[0], bounce);
-        drawCanvasDie(w / 2,       245, 84, sampleFaces[1], -bounce * 0.7);
-        drawCanvasDie(w / 2 + 125, 245, 84, sampleFaces[2], bounce * 0.85);
-
-        rCtx.fillStyle = "#fff0ad";
-        rCtx.font = "bold 23px 'Noto Serif JP', serif";
-        rCtx.fillText(`ROLL ${rollNum} / 3 ： 役が出るまで最大3回振れる！`, w / 2, 362, w - 80);
-      } else if (chIdx === 1) {
-        const items = [
-          { name: "ピンゾロ (1-1-1)", mult: "3倍", color: "#fff0ad" },
-          { name: "ゾロ目 / シゴロ (4-5-6)", mult: "2倍", color: "#fde047" },
-          { name: "通常の目 (ペア+1)", mult: "1倍", color: "#ffffff" },
-          { name: "ヒフミ (1-2-3)", mult: "-2倍", color: "#fca5a5" }
-        ];
-        items.forEach((it, idx) => {
-          const y = 165 + idx * 50;
-          rCtx.fillStyle = "rgba(0, 0, 0, 0.45)";
-          rCtx.beginPath();
-          rCtx.roundRect(w / 2 - 270, y - 26, 540, 40, 8);
-          rCtx.fill();
-
-          rCtx.fillStyle = it.color;
-          rCtx.font = "bold 20px 'Noto Serif JP', serif";
-          rCtx.textAlign = "left";
-          rCtx.fillText(it.name, w / 2 - 246, y + 1, 410);
-
-          rCtx.textAlign = "right";
-          rCtx.fillText(it.mult, w / 2 + 246, y + 1, 110);
-        });
-        rCtx.textAlign = "center";
-      } else {
         rCtx.fillStyle = "rgba(0, 0, 0, 0.48)";
         rCtx.beginPath();
-        rCtx.roundRect(w / 2 - 340, 155, 680, 200, 14);
+        rCtx.ellipse(cx, cy + size * 0.56, size * 0.45, 9, 0, 0, Math.PI * 2);
         rCtx.fill();
 
+        const grad = rCtx.createLinearGradient(cx - size / 2, y - size / 2, cx + size / 2, y + size / 2);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(1, "#dfd3be");
+        rCtx.fillStyle = grad;
+        rCtx.strokeStyle = "#f4dc89";
+        rCtx.lineWidth = 2;
+
+        const x0 = cx - size / 2;
+        const y0 = y - size / 2;
+        rCtx.beginPath();
+        if (typeof rCtx.roundRect === "function") {
+          rCtx.roundRect(x0, y0, size, size, r);
+        } else {
+          rCtx.rect(x0, y0, size, size);
+        }
+        rCtx.fill();
+        rCtx.stroke();
+
+        const cols = [-0.26, 0, 0.26];
+        const rows = [-0.26, 0, 0.26];
+        const active = new Set(PIP_PATTERNS[value] || []);
+        for (let i = 0; i < 9; i++) {
+          if (!active.has(i)) continue;
+          const px = cx + cols[i % 3] * size;
+          const py = y + rows[Math.floor(i / 3)] * size;
+          rCtx.fillStyle = value === 1 ? "#dc2626" : "#181512";
+          rCtx.beginPath();
+          rCtx.arc(px, py, value === 1 ? size * 0.11 : size * 0.075, 0, Math.PI * 2);
+          rCtx.fill();
+        }
+        rCtx.restore();
+      }
+
+      function renderRuleMovieFrame(t) {
+        if (!rCtx || !rEl.canvas) return;
+        const w = rEl.canvas.width;
+        const h = rEl.canvas.height;
+
+        const bgGrad = rCtx.createRadialGradient(w * 0.5, h * 0.45, 60, w * 0.5, h * 0.5, w * 0.65);
+        bgGrad.addColorStop(0, "#1c5e40");
+        bgGrad.addColorStop(0.65, "#0e3b27");
+        bgGrad.addColorStop(1, "#061b12");
+        rCtx.fillStyle = bgGrad;
+        rCtx.fillRect(0, 0, w, h);
+
+        rCtx.strokeStyle = "rgba(255, 240, 173, 0.45)";
+        rCtx.lineWidth = 3;
+        rCtx.strokeRect(20, 20, w - 40, h - 40);
+
         rCtx.fillStyle = "#fff0ad";
-        rCtx.font = "bold 23px 'Noto Serif JP', serif";
-        rCtx.fillText("最終ラウンド終了時の持ち点で勝敗決定", w / 2, 206, 630);
+        rCtx.font = "bold 19px 'Cinzel', serif";
+        rCtx.textAlign = "center";
+        rCtx.fillText("CHINCHIRO ROYALE — OFFICIAL RULES MOVIE", w / 2, 58, w - 80);
+
+        const chIdx = t < 8 ? 0 : t < 16 ? 1 : 2;
+        const ch = CHAPTERS[chIdx];
+
+        rCtx.fillStyle = "#ffffff";
+        rCtx.font = "bold 30px 'Noto Serif JP', serif";
+        rCtx.fillText(ch.title, w / 2, 104, w - 80);
+
+        if (chIdx === 0) {
+          const cycle = (t % 4) / 4;
+          const bounce = Math.sin(cycle * Math.PI * 3) * 18 * (1 - cycle);
+          const rollNum = Math.min(3, Math.floor((t % 8) / 2.6) + 1);
+          const sampleFaces = rollNum === 1 ? [2, 5, 1] : rollNum === 2 ? [3, 6, 2] : [4, 5, 6];
+
+          drawCanvasDie(w / 2 - 125, 245, 84, sampleFaces[0], bounce);
+          drawCanvasDie(w / 2,       245, 84, sampleFaces[1], -bounce * 0.7);
+          drawCanvasDie(w / 2 + 125, 245, 84, sampleFaces[2], bounce * 0.85);
+
+          rCtx.fillStyle = "#fff0ad";
+          rCtx.font = "bold 23px 'Noto Serif JP', serif";
+          rCtx.fillText(`ROLL ${rollNum} / 3 ： 役が出るまで最大3回振れる！`, w / 2, 362, w - 80);
+        } else if (chIdx === 1) {
+          const items = [
+            { name: "ピンゾロ (1-1-1)", mult: "3倍", color: "#fff0ad" },
+            { name: "ゾロ目 / シゴロ (4-5-6)", mult: "2倍", color: "#fde047" },
+            { name: "通常の目 (ペア+1)", mult: "1倍", color: "#ffffff" },
+            { name: "ヒフミ (1-2-3)", mult: "-2倍", color: "#fca5a5" }
+          ];
+          items.forEach((it, idx) => {
+            const y = 165 + idx * 50;
+            rCtx.fillStyle = "rgba(0, 0, 0, 0.45)";
+            rCtx.beginPath();
+            if (typeof rCtx.roundRect === "function") {
+              rCtx.roundRect(w / 2 - 270, y - 26, 540, 40, 8);
+            } else {
+              rCtx.rect(w / 2 - 270, y - 26, 540, 40);
+            }
+            rCtx.fill();
+
+            rCtx.fillStyle = it.color;
+            rCtx.font = "bold 20px 'Noto Serif JP', serif";
+            rCtx.textAlign = "left";
+            rCtx.fillText(it.name, w / 2 - 246, y + 1, 410);
+
+            rCtx.textAlign = "right";
+            rCtx.fillText(it.mult, w / 2 + 246, y + 1, 110);
+          });
+          rCtx.textAlign = "center";
+        } else {
+          rCtx.fillStyle = "rgba(0, 0, 0, 0.48)";
+          rCtx.beginPath();
+          if (typeof rCtx.roundRect === "function") {
+            rCtx.roundRect(w / 2 - 340, 155, 680, 200, 14);
+          } else {
+            rCtx.rect(w / 2 - 340, 155, 680, 200);
+          }
+          rCtx.fill();
+
+          rCtx.fillStyle = "#fff0ad";
+          rCtx.font = "bold 23px 'Noto Serif JP', serif";
+          rCtx.fillText("最終ラウンド終了時の持ち点で勝敗決定", w / 2, 206, 630);
+
+          rCtx.fillStyle = "#f8f5ec";
+          rCtx.font = "19px 'Noto Serif JP', serif";
+          rCtx.fillText("・基本掛けポイント × 倍率 で毎ラウンド精算", w / 2, 250, 630);
+          rCtx.fillText("・設定した総ラウンド数終了時点で最多ポイントが優勝", w / 2, 286, 630);
+          rCtx.fillText("・終了後は順位・増減ポイント・再戦ボタンを表示", w / 2, 322, 630);
+        }
+
+        const barH = ch.subtitleLines.length > 1 ? 74 : 56;
+        const barY = h - 22 - barH;
+        rCtx.fillStyle = "rgba(7, 6, 5, 0.86)";
+        rCtx.fillRect(22, barY, w - 44, barH);
 
         rCtx.fillStyle = "#f8f5ec";
-        rCtx.font = "19px 'Noto Serif JP', serif";
-        rCtx.fillText("・基本掛けポイント × 倍率 で毎ラウンド精算", w / 2, 250, 630);
-        rCtx.fillText("・設定した総ラウンド数終了時点で最多ポイントが優勝", w / 2, 286, 630);
-        rCtx.fillText("・終了後は順位・増減ポイント・再戦ボタンを表示", w / 2, 322, 630);
+        rCtx.font = "17px 'Noto Serif JP', serif";
+        if (ch.subtitleLines.length === 1) {
+          rCtx.fillText(ch.subtitleLines[0], w / 2, barY + 35, w - 88);
+        } else {
+          rCtx.fillText(ch.subtitleLines[0], w / 2, barY + 28, w - 88);
+          rCtx.fillText(ch.subtitleLines[1], w / 2, barY + 56, w - 88);
+        }
+
+        const pct = Math.min(100, (t / TOTAL_DURATION) * 100);
+        if (rEl.progressFill) rEl.progressFill.style.width = `${pct}%`;
+        if (rEl.chapterLabel) rEl.chapterLabel.textContent = `${ch.title}（${chIdx + 1}/3）`;
+        if (rEl.timeLabel) rEl.timeLabel.textContent = `${formatTime(t)} / ${formatTime(TOTAL_DURATION)}`;
+        rEl.chapterPills.forEach((pill, i) => pill.classList.toggle("active", i === chIdx));
       }
 
-      const barH = ch.subtitleLines.length > 1 ? 74 : 56;
-      const barY = h - 22 - barH;
-      rCtx.fillStyle = "rgba(7, 6, 5, 0.86)";
-      rCtx.fillRect(22, barY, w - 44, barH);
-
-      rCtx.fillStyle = "#f8f5ec";
-      rCtx.font = "17px 'Noto Serif JP', serif";
-      if (ch.subtitleLines.length === 1) {
-        rCtx.fillText(ch.subtitleLines[0], w / 2, barY + 35, w - 88);
-      } else {
-        rCtx.fillText(ch.subtitleLines[0], w / 2, barY + 28, w - 88);
-        rCtx.fillText(ch.subtitleLines[1], w / 2, barY + 56, w - 88);
-      }
-
-      const pct = Math.min(100, (t / TOTAL_DURATION) * 100);
-      rEl.progressFill.style.width = `${pct}%`;
-      rEl.chapterLabel.textContent = `${ch.title}（${chIdx + 1}/3）`;
-      rEl.timeLabel.textContent = `${formatTime(t)} / ${formatTime(TOTAL_DURATION)}`;
-      rEl.chapterPills.forEach((pill, i) => pill.classList.toggle("active", i === chIdx));
-    }
-
-    function stepRuleVideo(timestamp) {
-      if (!ruleVideo.playing) return;
-      if (ruleVideo.lastTimestamp === null) {
+      function stepRuleVideo(timestamp) {
+        if (!ruleVideo.playing) return;
+        if (ruleVideo.lastTimestamp === null) {
+          ruleVideo.lastTimestamp = timestamp;
+        }
+        const dt = (timestamp - ruleVideo.lastTimestamp) / 1000;
         ruleVideo.lastTimestamp = timestamp;
-      }
-      const dt = (timestamp - ruleVideo.lastTimestamp) / 1000;
-      ruleVideo.lastTimestamp = timestamp;
-      ruleVideo.elapsed += dt;
+        ruleVideo.elapsed += dt;
 
-      const chIdx = ruleVideo.elapsed < 8 ? 0 : ruleVideo.elapsed < 16 ? 1 : 2;
-      if (chIdx !== ruleVideo.lastSpokenChapter) {
-        ruleVideo.lastSpokenChapter = chIdx;
-        speakNarration(CHAPTERS[chIdx].narration);
-      }
-
-      if (ruleVideo.elapsed >= TOTAL_DURATION) {
-        ruleVideo.elapsed = TOTAL_DURATION;
-        renderRuleMovieFrame(ruleVideo.elapsed);
-        pauseRuleVideo();
-        return;
-      }
-
-      renderRuleMovieFrame(ruleVideo.elapsed);
-      requestAnimationFrame(stepRuleVideo);
-    }
-
-    function playRuleVideo() {
-      if (ruleVideo.elapsed >= TOTAL_DURATION) {
-        ruleVideo.elapsed = 0;
-        ruleVideo.lastSpokenChapter = -1;
-      }
-      ruleVideo.playing = true;
-      ruleVideo.lastTimestamp = null;
-      rEl.playBtn.disabled = true;
-      rEl.pauseBtn.disabled = false;
-
-      const chIdx = ruleVideo.elapsed < 8 ? 0 : ruleVideo.elapsed < 16 ? 1 : 2;
-      if (ruleVideo.lastSpokenChapter !== chIdx) {
-        ruleVideo.lastSpokenChapter = chIdx;
-        speakNarration(CHAPTERS[chIdx].narration);
-      }
-
-      requestAnimationFrame(stepRuleVideo);
-    }
-
-    function pauseRuleVideo() {
-      ruleVideo.playing = false;
-      ruleVideo.lastTimestamp = null;
-      rEl.playBtn.disabled = false;
-      rEl.pauseBtn.disabled = true;
-      if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
-      }
-    }
-
-    rEl.playBtn.addEventListener("click", playRuleVideo);
-    rEl.pauseBtn.addEventListener("click", pauseRuleVideo);
-    rEl.replayBtn.addEventListener("click", () => {
-      pauseRuleVideo();
-      ruleVideo.elapsed = 0;
-      ruleVideo.lastSpokenChapter = -1;
-      renderRuleMovieFrame(0);
-      playRuleVideo();
-    });
-
-    rEl.voiceBtn.addEventListener("click", () => {
-      ruleVideo.voiceEnabled = !ruleVideo.voiceEnabled;
-      rEl.voiceBtn.textContent = ruleVideo.voiceEnabled ? "🔊 音声案内：ON" : "🔇 音声案内：OFF";
-      if (ruleVideo.voiceEnabled) {
         const chIdx = ruleVideo.elapsed < 8 ? 0 : ruleVideo.elapsed < 16 ? 1 : 2;
-        ruleVideo.lastSpokenChapter = chIdx;
-        speakNarration(CHAPTERS[chIdx].narration, true);
-      } else if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
-        rEl.voiceStatusBadge.textContent = "🔇 音声案内：OFF";
-      }
-    });
+        if (chIdx !== ruleVideo.lastSpokenChapter) {
+          ruleVideo.lastSpokenChapter = chIdx;
+          speakNarration(CHAPTERS[chIdx].narration);
+        }
 
-    rEl.chapterPills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const idx = Number(pill.dataset.chapter);
-        pauseRuleVideo();
-        ruleVideo.elapsed = CHAPTERS[idx].startSec;
-        ruleVideo.lastSpokenChapter = idx;
+        if (ruleVideo.elapsed >= TOTAL_DURATION) {
+          ruleVideo.elapsed = TOTAL_DURATION;
+          renderRuleMovieFrame(ruleVideo.elapsed);
+          pauseRuleVideo();
+          return;
+        }
+
         renderRuleMovieFrame(ruleVideo.elapsed);
-        speakNarration(CHAPTERS[idx].narration);
+        requestAnimationFrame(stepRuleVideo);
+      }
+
+      function playRuleVideo() {
+        if (ruleVideo.elapsed >= TOTAL_DURATION) {
+          ruleVideo.elapsed = 0;
+          ruleVideo.lastSpokenChapter = -1;
+        }
+        ruleVideo.playing = true;
+        ruleVideo.lastTimestamp = null;
+        if (rEl.playBtn) rEl.playBtn.disabled = true;
+        if (rEl.pauseBtn) rEl.pauseBtn.disabled = false;
+
+        const chIdx = ruleVideo.elapsed < 8 ? 0 : ruleVideo.elapsed < 16 ? 1 : 2;
+        if (ruleVideo.lastSpokenChapter !== chIdx) {
+          ruleVideo.lastSpokenChapter = chIdx;
+          speakNarration(CHAPTERS[chIdx].narration);
+        }
+
+        requestAnimationFrame(stepRuleVideo);
+      }
+
+      function pauseRuleVideo() {
+        ruleVideo.playing = false;
+        ruleVideo.lastTimestamp = null;
+        if (rEl.playBtn) rEl.playBtn.disabled = false;
+        if (rEl.pauseBtn) rEl.pauseBtn.disabled = true;
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+      }
+
+      if (rEl.playBtn) rEl.playBtn.addEventListener("click", playRuleVideo);
+      if (rEl.pauseBtn) rEl.pauseBtn.addEventListener("click", pauseRuleVideo);
+      if (rEl.replayBtn) {
+        rEl.replayBtn.addEventListener("click", () => {
+          pauseRuleVideo();
+          ruleVideo.elapsed = 0;
+          ruleVideo.lastSpokenChapter = -1;
+          renderRuleMovieFrame(0);
+          playRuleVideo();
+        });
+      }
+
+      if (rEl.voiceBtn) {
+        rEl.voiceBtn.addEventListener("click", () => {
+          ruleVideo.voiceEnabled = !ruleVideo.voiceEnabled;
+          rEl.voiceBtn.textContent = ruleVideo.voiceEnabled ? "🔊 音声案内：ON" : "🔇 音声案内：OFF";
+          if (ruleVideo.voiceEnabled) {
+            const chIdx = ruleVideo.elapsed < 8 ? 0 : ruleVideo.elapsed < 16 ? 1 : 2;
+            ruleVideo.lastSpokenChapter = chIdx;
+            speakNarration(CHAPTERS[chIdx].narration, true);
+          } else if ("speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+            if (rEl.voiceStatusBadge) rEl.voiceStatusBadge.textContent = "🔇 音声案内：OFF";
+          }
+        });
+      }
+
+      rEl.chapterPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const idx = Number(pill.dataset.chapter);
+          pauseRuleVideo();
+          ruleVideo.elapsed = CHAPTERS[idx].startSec;
+          ruleVideo.lastSpokenChapter = idx;
+          renderRuleMovieFrame(ruleVideo.elapsed);
+          speakNarration(CHAPTERS[idx].narration);
+        });
       });
-    });
 
-    rEl.progressBar.addEventListener("click", (e) => {
-      const rect = rEl.progressBar.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-      const wasPlaying = ruleVideo.playing;
-      pauseRuleVideo();
-      ruleVideo.elapsed = ratio * TOTAL_DURATION;
-      ruleVideo.lastSpokenChapter = ruleVideo.elapsed < 8 ? 0 : ruleVideo.elapsed < 16 ? 1 : 2;
-      renderRuleMovieFrame(ruleVideo.elapsed);
-      if (wasPlaying) playRuleVideo();
-    });
+      if (rEl.progressBar) {
+        rEl.progressBar.addEventListener("click", (e) => {
+          const rect = rEl.progressBar.getBoundingClientRect();
+          const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+          const wasPlaying = ruleVideo.playing;
+          pauseRuleVideo();
+          ruleVideo.elapsed = ratio * TOTAL_DURATION;
+          ruleVideo.lastSpokenChapter = ruleVideo.elapsed < 8 ? 0 : ruleVideo.elapsed < 16 ? 1 : 2;
+          renderRuleMovieFrame(ruleVideo.elapsed);
+          if (wasPlaying) playRuleVideo();
+        });
+      }
 
-    // 初期化
-    initDiceDOM();
-    render();
-    renderRuleMovieFrame(0);
+      // 初期化
+      initDiceDOM();
+      render();
+      renderRuleMovieFrame(0);
+    })();
   </script>
 </body>
 </html>
