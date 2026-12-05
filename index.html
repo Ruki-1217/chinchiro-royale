@@ -24,6 +24,8 @@
       --felt-deep: #061d13;
       --text-main: #f8f5ec;
       --text-muted: #b0a89a;
+      --die-size: 66px;
+      --die-half: 33px;
     }
 
     * {
@@ -261,7 +263,7 @@
       }
     }
 
-    /* Realistic Mahogany + Felt + Gold Bowl Table */
+    /* Wood + Felt + 3D Bowl */
     .wood-frame {
       background:
         linear-gradient(135deg, var(--wood-light) 0%, var(--wood-mid) 45%, var(--wood-dark) 100%);
@@ -282,22 +284,34 @@
       text-align: center;
       box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.78);
       position: relative;
+      overflow: hidden;
     }
 
     .felt-ring {
       position: relative;
       display: inline-block;
-      padding: 18px 26px 20px;
-      margin: 6px auto 14px;
+      padding: 26px 34px 28px;
+      margin: 4px auto 16px;
       border-radius: 999px;
       background:
-        radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.62) 100%);
-      border: 3px solid transparent;
-      background-clip: padding-box;
+        radial-gradient(ellipse at 50% 35%, rgba(16, 48, 34, 0.65) 0%, rgba(4, 15, 10, 0.88) 100%);
       box-shadow:
-        0 0 0 2px rgba(212, 175, 55, 0.55),
-        0 10px 24px rgba(0, 0, 0, 0.65),
-        inset 0 4px 14px rgba(0, 0, 0, 0.75);
+        0 0 0 3px #b68c28,
+        0 0 0 5px #4e3609,
+        0 14px 28px rgba(0, 0, 0, 0.72),
+        inset 0 8px 22px rgba(0, 0, 0, 0.88);
+      transition: transform 0.15s ease;
+    }
+
+    .felt-ring.bowl-shake {
+      animation: bowlImpact 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes bowlImpact {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(-4px, 3px) scale(0.99); }
+      50% { transform: translate(4px, -2px) scale(1.01); }
+      75% { transform: translate(-2px, 2px) scale(0.995); }
     }
 
     .turn-role {
@@ -316,49 +330,119 @@
       margin-bottom: 10px;
     }
 
+    /* True 3D Dice Stage */
     .dice-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
-      perspective: 700px;
+      gap: 24px;
+      perspective: 900px;
+      padding: 6px 8px;
     }
 
-    .die {
-      width: 68px;
-      height: 68px;
+    .die-slot {
+      position: relative;
+      width: var(--die-size);
+      height: var(--die-size);
+      transform-style: preserve-3d;
+    }
+
+    /* 器の底に落ちる立体影 */
+    .die-shadow {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: -10px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, transparent 72%);
+      filter: blur(3px);
+      transform: scale(1);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .die-slot.is-rolling .die-shadow {
+      animation: shadowBounce 0.75s cubic-bezier(0.25, 0.8, 0.35, 1) forwards;
+    }
+
+    @keyframes shadowBounce {
+      0%   { transform: scale(1); opacity: 0.85; }
+      28%  { transform: scale(0.45); opacity: 0.3; }
+      56%  { transform: scale(0.95); opacity: 0.8; }
+      74%  { transform: scale(0.68); opacity: 0.5; }
+      88%  { transform: scale(0.98); opacity: 0.85; }
+      95%  { transform: scale(0.86); opacity: 0.72; }
+      100% { transform: scale(1); opacity: 0.88; }
+    }
+
+    /* バウンド用ラッパー */
+    .die-bounce {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .die-slot.is-rolling .die-bounce {
+      animation: dieJump 0.75s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    @keyframes dieJump {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      28%  { transform: translate3d(var(--jx, 0px), -54px, 45px) scale(1.16); }
+      56%  { transform: translate3d(calc(var(--jx, 0px) * -0.4), 2px, 0px) scale(0.97); }
+      74%  { transform: translate3d(calc(var(--jx, 0px) * 0.25), -20px, 16px) scale(1.05); }
+      88%  { transform: translate3d(0, 1px, 0) scale(0.99); }
+      95%  { transform: translate3d(0, -6px, 4px) scale(1.01); }
+      100% { transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* 6面体キューブ本体 */
+    .die-cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .die-face {
+      position: absolute;
+      width: var(--die-size);
+      height: var(--die-size);
+      border-radius: 12px;
       background:
-        linear-gradient(145deg, #ffffff 0%, #f3ece0 58%, #d8ccb8 100%);
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+        radial-gradient(circle at 30% 25%, #ffffff 0%, #f5efe2 52%, #dfd3be 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 0 8px rgba(138, 118, 86, 0.32),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       padding: 9px;
-      box-shadow:
-        0 8px 0 #b6a68c,
-        0 14px 22px rgba(0, 0, 0, 0.65),
-        inset 0 2px 3px rgba(255, 255, 255, 0.95);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+      backface-visibility: hidden;
     }
 
-    .die.rolling {
-      transform: rotate3d(1, 1, 0.3, 28deg) translateY(-6px) scale(1.08);
-      box-shadow:
-        0 12px 0 #b6a68c,
-        0 20px 28px rgba(0, 0, 0, 0.75),
-        0 0 18px rgba(255, 240, 173, 0.55);
-    }
+    /* 6面の配置 */
+    .face-1 { transform: rotateY(0deg) translateZ(var(--die-half)); }
+    .face-6 { transform: rotateY(180deg) translateZ(var(--die-half)); }
+    .face-3 { transform: rotateY(90deg) translateZ(var(--die-half)); }
+    .face-4 { transform: rotateY(-90deg) translateZ(var(--die-half)); }
+    .face-5 { transform: rotateX(90deg) translateZ(var(--die-half)); }
+    .face-2 { transform: rotateX(-90deg) translateZ(var(--die-half)); }
 
     .pip {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #3f3a36, #141210);
+      background: radial-gradient(circle at 35% 35%, #4a433d, #12100e);
       align-self: center;
       justify-self: center;
       opacity: 0;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+      box-shadow:
+        inset 0 1.5px 2px rgba(0, 0, 0, 0.8),
+        0 1px 0 rgba(255, 255, 255, 0.75);
     }
 
     .pip.active {
@@ -366,10 +450,12 @@
     }
 
     .pip.red {
-      width: 14px;
-      height: 14px;
-      background: radial-gradient(circle at 35% 35%, #f87171, #b91c1c);
-      box-shadow: 0 0 4px rgba(185, 28, 28, 0.45), inset 0 1px 2px rgba(0, 0, 0, 0.5);
+      width: 15px;
+      height: 15px;
+      background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b);
+      box-shadow:
+        inset 0 1.5px 2px rgba(69, 10, 10, 0.85),
+        0 0 6px rgba(220, 38, 38, 0.35);
     }
 
     .outcome-title {
@@ -577,7 +663,7 @@
             <div id="turnRoleText" class="turn-role">DEALER READY</div>
             <div id="turnActorText" class="turn-actor">Ruki（親）</div>
 
-            <div class="felt-ring">
+            <div class="felt-ring" id="feltRing">
               <div class="dice-row" id="diceRow"></div>
             </div>
 
@@ -585,7 +671,7 @@
             <div id="outcomeSub" class="outcome-sub">「ゲーム開始 / 新ラウンド」または「ダイスを振る」で開始できます</div>
 
             <div class="table-controls">
-              <button id="rollDiceBtn" class="btn-emerald" disabled>ダイスを振る</button>
+              <button id="rollDiceBtn" class="btn-emerald">ダイスを振る</button>
               <button id="nextPlayerBtn" class="btn-gold" disabled>次のプレイヤー</button>
             </div>
             <div id="rollCounter" class="roll-counter">ROLL 0 / 3</div>
@@ -677,6 +763,16 @@
       6: [0, 2, 3, 5, 6, 8]
     };
 
+    // 各出目を正面に向けるためのベース回転角度（少し斜めに見せて立体感を強調）
+    const FACE_BASE_ANGLES = {
+      1: { x: -16, y: 18, z: -4 },
+      2: { x: 74,  y: 0,  z: 18 },
+      3: { x: -16, y: -72, z: 4 },
+      4: { x: -16, y: 108, z: -4 },
+      5: { x: -106, y: 0, z: -18 },
+      6: { x: -16, y: 198, z: 4 }
+    };
+
     const state = {
       players: [
         { id: 1, name: "Ruki", points: 1000, hand: null, statusText: "待機中" },
@@ -686,7 +782,13 @@
       turnIndex: 0,
       rollsUsed: 0,
       phase: "idle",
+      isAnimating: false,
       dice: [1, 1, 1],
+      rotations: [
+        { x: -16, y: 18, z: -4 },
+        { x: -16, y: -14, z: 5 },
+        { x: -18, y: 22, z: -3 }
+      ],
       baseBet: 100,
       resultSummary: ""
     };
@@ -702,6 +804,7 @@
       roundBadge: document.getElementById("roundBadge"),
       turnRoleText: document.getElementById("turnRoleText"),
       turnActorText: document.getElementById("turnActorText"),
+      feltRing: document.getElementById("feltRing"),
       diceRow: document.getElementById("diceRow"),
       outcomeTitle: document.getElementById("outcomeTitle"),
       outcomeSub: document.getElementById("outcomeSub"),
@@ -713,34 +816,78 @@
       yakuGrid: document.getElementById("yakuGrid")
     };
 
+    function createFaceElement(faceValue) {
+      const face = document.createElement("div");
+      face.className = `die-face face-${faceValue}`;
+      const activeSet = new Set(PIP_PATTERNS[faceValue] || []);
+      for (let i = 0; i < 9; i++) {
+        const pip = document.createElement("span");
+        pip.className = "pip";
+        if (activeSet.has(i)) {
+          pip.classList.add("active");
+          if (faceValue === 1) pip.classList.add("red");
+        }
+        face.appendChild(pip);
+      }
+      return face;
+    }
+
     function initDiceDOM() {
       el.diceRow.innerHTML = "";
       for (let d = 0; d < 3; d++) {
-        const die = document.createElement("div");
-        die.className = "die";
-        die.id = `die-${d}`;
-        for (let p = 0; p < 9; p++) {
-          const pip = document.createElement("span");
-          pip.className = "pip";
-          die.appendChild(pip);
-        }
-        el.diceRow.appendChild(die);
+        const slot = document.createElement("div");
+        slot.className = "die-slot";
+        slot.id = `die-slot-${d}`;
+
+        const shadow = document.createElement("div");
+        shadow.className = "die-shadow";
+
+        const bounce = document.createElement("div");
+        bounce.className = "die-bounce";
+
+        const cube = document.createElement("div");
+        cube.className = "die-cube";
+        cube.id = `die-cube-${d}`;
+
+        [1, 2, 3, 4, 5, 6].forEach((val) => {
+          cube.appendChild(createFaceElement(val));
+        });
+
+        bounce.appendChild(cube);
+        slot.appendChild(shadow);
+        slot.appendChild(bounce);
+        el.diceRow.appendChild(slot);
       }
-      renderDice(state.dice, false);
+      applyDiceTransforms(false);
     }
 
-    function renderDice(values, rolling = false) {
-      values.forEach((val, idx) => {
-        const die = document.getElementById(`die-${idx}`);
-        if (!die) return;
-        die.classList.toggle("rolling", rolling);
-        const pips = die.querySelectorAll(".pip");
-        const activeSet = new Set(PIP_PATTERNS[val] || []);
-        pips.forEach((pip, i) => {
-          pip.classList.toggle("active", activeSet.has(i));
-          pip.classList.toggle("red", val === 1 && activeSet.has(i));
-        });
+    function applyDiceTransforms(animate = true) {
+      state.rotations.forEach((rot, idx) => {
+        const cube = document.getElementById(`die-cube-${idx}`);
+        if (!cube) return;
+        cube.style.transition = animate
+          ? `transform ${0.68 + idx * 0.08}s cubic-bezier(0.14, 0.92, 0.28, 1)`
+          : "none";
+        cube.style.transform = `rotateX(${rot.x}deg) rotateY(${rot.y}deg) rotateZ(${rot.z}deg)`;
       });
+    }
+
+    function computeNextRotation(prevRot, targetValue, dieIndex) {
+      const base = FACE_BASE_ANGLES[targetValue];
+      // 自然な個別の傾きをわずかに付加
+      const jitterY = (dieIndex - 1) * 12 + (Math.random() * 14 - 7);
+      const jitterZ = (Math.random() * 12 - 6);
+
+      // 前回の角度から最低2〜3回転（720°〜1080°）以上まわして目標角度へ着地
+      const spinsX = (Math.floor(Math.random() * 2) + 2) * 360;
+      const spinsY = (Math.floor(Math.random() * 2) + 2) * 360 * (dieIndex % 2 === 0 ? 1 : -1);
+
+      const nextX = prevRot.x + spinsX + (((base.x - prevRot.x) % 360 + 360) % 360);
+      const targetY = base.y + jitterY;
+      const nextY = prevRot.y + spinsY + (((targetY - prevRot.y) % 360 + 360) % 360);
+      const nextZ = base.z + jitterZ;
+
+      return { x: nextX, y: nextY, z: nextZ };
     }
 
     function highlightYakuCard(type) {
@@ -860,14 +1007,14 @@
         el.turnActorText.textContent = dealer ? `${dealer.name}（親）` : "参加者を追加してください";
         el.outcomeTitle.textContent = "勝負開始";
         el.outcomeSub.textContent = "「ゲーム開始 / 新ラウンド」または「ダイスを振る」で開始できます";
-        el.rollDiceBtn.disabled = state.players.length < 2;
+        el.rollDiceBtn.disabled = state.players.length < 2 || state.isAnimating;
         el.nextPlayerBtn.disabled = true;
       } else if (state.phase === "rolling" || state.phase === "decided") {
         const isDealerTurn = current && current.id === dealer.id;
         el.turnRoleText.textContent = isDealerTurn ? "DEALER'S TURN" : "CHALLENGER'S TURN";
         el.turnActorText.textContent = current ? current.name : "";
-        el.rollDiceBtn.disabled = state.phase !== "rolling";
-        el.nextPlayerBtn.disabled = state.phase !== "decided";
+        el.rollDiceBtn.disabled = state.phase !== "rolling" || state.isAnimating;
+        el.nextPlayerBtn.disabled = state.phase !== "decided" || state.isAnimating;
       } else if (state.phase === "result") {
         el.turnRoleText.textContent = "ROUND COMPLETE";
         el.turnActorText.textContent = "精算完了";
@@ -936,6 +1083,7 @@
       state.turnIndex = 0;
       state.rollsUsed = 0;
       state.phase = "rolling";
+      state.isAnimating = false;
       state.dice = [1, 1, 1];
       state.resultSummary = "";
       highlightYakuCard(null);
@@ -943,7 +1091,6 @@
       const current = getCurrentPlayer();
       el.outcomeTitle.textContent = "勝負開始";
       el.outcomeSub.textContent = `${current.name} の番です。役が出るまで振れます（最大3回）`;
-      renderDice(state.dice, false);
       render();
     }
 
@@ -974,13 +1121,14 @@
       state.turnIndex = 0;
       state.rollsUsed = 0;
       state.phase = "idle";
+      state.isAnimating = false;
       state.dice = [1, 1, 1];
       highlightYakuCard(null);
-      renderDice(state.dice, false);
       render();
     });
 
     el.rollDiceBtn.addEventListener("click", () => {
+      if (state.isAnimating) return;
       if (state.phase === "idle") {
         startNewRound();
       }
@@ -988,41 +1136,71 @@
       const current = getCurrentPlayer();
       if (!current) return;
 
+      state.isAnimating = true;
       state.rollsUsed += 1;
-      state.dice = [
+      const newDice = [
         Math.floor(Math.random() * 6) + 1,
         Math.floor(Math.random() * 6) + 1,
         Math.floor(Math.random() * 6) + 1
       ];
+      state.dice = newDice;
 
-      renderDice(state.dice, true);
-      setTimeout(() => renderDice(state.dice, false), 240);
-
-      const hand = evaluateHand(state.dice);
-      highlightYakuCard(hand.type);
-
-      if (hand.type !== "none") {
-        current.hand = hand;
-        current.statusText = hand.label;
-        state.phase = "decided";
-        el.outcomeTitle.textContent = `役目：${hand.label}`;
-        el.outcomeSub.textContent = hand.detail;
-      } else if (state.rollsUsed >= 3) {
-        current.hand = hand;
-        current.statusText = "目なし（3回終了）";
-        state.phase = "decided";
-        el.outcomeTitle.textContent = "役目：目なし（3回終了）";
-        el.outcomeSub.textContent = "3回振って役が出ませんでした。「次のプレイヤー」へ進んでください。";
-      } else {
-        current.statusText = `振る中（${state.rollsUsed}/3回）`;
-        el.outcomeTitle.textContent = "役目：目なし";
-        el.outcomeSub.textContent = `残り ${3 - state.rollsUsed} 回振れます`;
-      }
-
+      el.outcomeTitle.textContent = "ROLLING...";
+      el.outcomeSub.textContent = "ダイス回転中...";
       render();
+
+      // 各ダイスに時間差と横方向への跳ね動きをつけて3D回転開始
+      const jumpOffsets = [-12, 0, 12];
+      newDice.forEach((val, idx) => {
+        const slot = document.getElementById(`die-slot-${idx}`);
+        if (slot) {
+          slot.style.setProperty("--jx", `${jumpOffsets[idx]}px`);
+          slot.classList.remove("is-rolling");
+          void slot.offsetWidth;
+          slot.classList.add("is-rolling");
+        }
+        state.rotations[idx] = computeNextRotation(state.rotations[idx], val, idx);
+      });
+
+      applyDiceTransforms(true);
+
+      // 着地タイミングで器を軽く揺らす
+      setTimeout(() => {
+        el.feltRing.classList.remove("bowl-shake");
+        void el.feltRing.offsetWidth;
+        el.feltRing.classList.add("bowl-shake");
+      }, 420);
+
+      // 回転終了後に役判定を表示
+      setTimeout(() => {
+        state.isAnimating = false;
+        const hand = evaluateHand(state.dice);
+        highlightYakuCard(hand.type);
+
+        if (hand.type !== "none") {
+          current.hand = hand;
+          current.statusText = hand.label;
+          state.phase = "decided";
+          el.outcomeTitle.textContent = `役目：${hand.label}`;
+          el.outcomeSub.textContent = hand.detail;
+        } else if (state.rollsUsed >= 3) {
+          current.hand = hand;
+          current.statusText = "目なし（3回終了）";
+          state.phase = "decided";
+          el.outcomeTitle.textContent = "役目：目なし（3回終了）";
+          el.outcomeSub.textContent = "3回振って役が出ませんでした。「次のプレイヤー」へ進んでください。";
+        } else {
+          current.statusText = `振る中（${state.rollsUsed}/3回）`;
+          el.outcomeTitle.textContent = "役目：目なし";
+          el.outcomeSub.textContent = `残り ${3 - state.rollsUsed} 回振れます`;
+        }
+
+        render();
+      }, 820);
     });
 
     el.nextPlayerBtn.addEventListener("click", () => {
+      if (state.isAnimating) return;
       if (state.phase === "result") {
         state.dealerIndex = (state.dealerIndex + 1) % state.players.length;
         startNewRound();
@@ -1048,7 +1226,7 @@
     });
 
     el.rotateDealerBtn.addEventListener("click", () => {
-      if (state.players.length === 0) return;
+      if (state.players.length === 0 || state.isAnimating) return;
       state.dealerIndex = (state.dealerIndex + 1) % state.players.length;
       render();
     });
