@@ -35,7 +35,7 @@
       color: var(--text-main);
       font-family: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
       min-height: 100vh;
-      padding: 22px 16px 52px;
+      padding: 22px 16px 56px;
     }
 
     .app-container {
@@ -85,17 +85,17 @@
     .tab-bar {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
     .tab-btn {
-      padding: 11px 24px;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       background: rgba(24, 21, 17, 0.9);
       border: 1px solid rgba(212, 175, 55, 0.32);
       color: var(--text-muted);
@@ -138,6 +138,7 @@
       box-shadow:
         0 18px 38px rgba(0, 0, 0, 0.72),
         inset 0 1px 0 rgba(255, 240, 173, 0.16);
+      margin-bottom: 18px;
     }
 
     .panel-title {
@@ -156,15 +157,30 @@
       flex-wrap: wrap;
     }
 
-    .settings-panel {
-      margin-bottom: 20px;
-    }
-
     .settings-grid {
       display: grid;
       grid-template-columns: 2fr 1fr;
       gap: 14px;
       margin-bottom: 14px;
+    }
+
+    .coin-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .coin-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .coin-grid-2, .coin-grid-3 {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 640px) {
@@ -181,20 +197,19 @@
       margin-bottom: 6px;
     }
 
-    .field input {
+    .field input, .field select {
       width: 100%;
       background: rgba(9, 8, 7, 0.85);
       border: 1px solid rgba(212, 175, 55, 0.28);
       border-radius: 7px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .field input:focus {
+    .field input:focus, .field select:focus {
       border-color: var(--gold-bright);
       box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
     }
@@ -215,11 +230,11 @@
     button {
       border: 1px solid transparent;
       border-radius: 7px;
-      padding: 9px 16px;
+      padding: 9px 15px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       cursor: pointer;
       transition: transform 0.1s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
@@ -257,6 +272,14 @@
       background: rgba(255, 255, 255, 0.04);
       border-color: rgba(212, 175, 55, 0.32);
       color: var(--gold-bright);
+    }
+
+    .btn-danger {
+      background: rgba(185, 28, 28, 0.22);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      padding: 5px 10px;
+      font-size: 0.74rem;
     }
 
     .status-strip {
@@ -305,6 +328,21 @@
       border-radius: 4px;
     }
 
+    .active-ticket-banner {
+      background: rgba(21, 128, 61, 0.2);
+      border: 1px solid rgba(110, 231, 183, 0.5);
+      color: #d1fae5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .helper-note {
       font-size: 0.73rem;
       color: var(--text-muted);
@@ -325,7 +363,7 @@
       }
     }
 
-    /* Realistic Mahogany Frame + Oval Felt + Centered 3D Gold Bowl */
+    /* Mahogany Frame + Oval Felt + Centered 3D Gold Bowl */
     .mahogany-frame {
       background:
         repeating-linear-gradient(
@@ -602,7 +640,7 @@
       gap: 10px;
     }
 
-    /* Standings / 倍率一覧 */
+    /* Standings */
     .standings-list {
       display: flex;
       flex-direction: column;
@@ -666,7 +704,7 @@
       color: var(--text-muted);
     }
 
-    /* 勝負結果（倍率判定）パネル */
+    /* 勝負結果パネル */
     .final-result-panel {
       display: none;
       margin-bottom: 20px;
@@ -809,6 +847,109 @@
       line-height: 1.42;
     }
 
+    /* コイン管理・履歴UI */
+    .usage-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stepper-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stepper-val {
+      min-width: 28px;
+      text-align: center;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .summary-bar {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .record-card {
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .tag-pending {
+      background: rgba(234, 179, 8, 0.18);
+      border-color: rgba(250, 204, 21, 0.5);
+      color: #fde047;
+    }
+
+    .tag-done {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+
+    .tag-cancel {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+
+    .history-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    table.history-table th,
+    table.history-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.history-table th {
+      color: var(--gold-bright);
+      background: rgba(0, 0, 0, 0.45);
+    }
+
     /* Rules Video Player Tab */
     .video-stage-box {
       background: #080706;
@@ -916,13 +1057,14 @@
       <div class="subtitle">THE GOLDEN VIP DICE TABLE</div>
     </header>
 
-    <!-- 画面切り替えタブ（1. ゲーム説明 / 2. ゲーム開始） -->
+    <!-- 画面切り替えタブ -->
     <nav class="tab-bar" aria-label="画面切り替え">
       <button class="tab-btn active" id="tabRulesBtn" data-tab="rules">🎬 ゲーム説明</button>
-      <button class="tab-btn" id="tabGameBtn" data-tab="game">🎲 ゲーム開始</button>
+      <button class="tab-btn" id="tabGameBtn" data-tab="game">🎲 チンチロ実施</button>
+      <button class="tab-btn" id="tabCoinsBtn" data-tab="coins">🪙 コイン・履歴管理</button>
     </nav>
 
-    <!-- TAB 1: ゲーム説明（動画・解説） -->
+    <!-- TAB 1: ゲーム説明 -->
     <div id="tab-rules" class="tab-panel active">
       <section class="panel">
         <div class="panel-title">
@@ -933,7 +1075,7 @@
         <div class="chapter-pills" id="chapterPills">
           <button class="chapter-pill active" data-chapter="0">① 基本の流れ・最大3回</button>
           <button class="chapter-pill" data-chapter="1">② 役目と倍率（強い順）</button>
-          <button class="chapter-pill" data-chapter="2">③ 倍率勝負の勝敗判定</button>
+          <button class="chapter-pill" data-chapter="2">③ 倍率勝負＆コイン連携</button>
         </div>
 
         <div class="video-stage-box">
@@ -974,17 +1116,22 @@
             </p>
           </div>
           <div class="rule-note-card">
-            <h3>3. 倍率勝負制（1ラウンド）</h3>
+            <h3>3. コイン受付〜結果登録</h3>
             <p>
-              ポイント制ではなく、1ラウンドで確定した役目・倍率の強さで勝敗を決めます（同点の場合は親の勝利）。
+              コイン受付・使用確定・未実施一覧からのチンチロ実施・結果登録・全履歴確認まで一連で管理できます。
             </p>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- TAB 2: ゲーム開始 -->
+    <!-- TAB 2: チンチロ実施 -->
     <div id="tab-game" class="tab-panel">
+      <div id="activeTicketBanner" class="active-ticket-banner" style="display: none;">
+        <span id="activeTicketText">未実施項目から実施中</span>
+        <button id="clearActiveTicketBtn" class="btn-dark" style="padding: 5px 11px; font-size: 0.76rem;">連携解除</button>
+      </div>
+
       <!-- 上段：参加者・ラウンド設定 -->
       <section class="panel settings-panel">
         <div class="panel-title">
@@ -1014,7 +1161,7 @@
         </p>
       </section>
 
-      <!-- ラウンド終了時の勝敗・倍率結果パネル -->
+      <!-- 勝負結果パネル -->
       <section class="panel final-result-panel" id="finalResultPanel">
         <div class="panel-title">
           <span>FINAL RESULT / 倍率勝負結果</span>
@@ -1026,6 +1173,7 @@
         </div>
         <div class="rank-list" id="finalRankList"></div>
         <div class="action-row" style="margin-bottom: 0;">
+          <button id="saveBattleResultBtn" class="btn-emerald">✓ この結果を記録に保存・完了</button>
           <button id="playAgainBtn" class="btn-gold">↺ もう1戦勝負する</button>
         </div>
       </section>
@@ -1139,10 +1287,133 @@
         </div>
       </section>
     </div>
+
+    <!-- TAB 3: コイン受付・使用確定・未実施一覧・結果登録・全履歴 -->
+    <div id="tab-coins" class="tab-panel">
+      <div class="coin-grid-2">
+        <!-- ① コイン受付 -->
+        <section class="panel">
+          <div class="panel-title">
+            <span>① コイン受付 / 残高加算</span>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">受取分を残高へ加算</span>
+          </div>
+          <div class="coin-grid-3" style="grid-template-columns: 1.5fr 1fr;">
+            <div class="field">
+              <label for="intakeListenerInput">リスナー名</label>
+              <input id="intakeListenerInput" type="text" placeholder="例：零生" list="listenerNameSuggestions" />
+              <datalist id="listenerNameSuggestions"></datalist>
+            </div>
+            <div class="field">
+              <label for="intakeCoinInput">受取コイン数</label>
+              <input id="intakeCoinInput" type="number" value="100" min="1" step="10" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom: 12px;">
+            <label for="intakeNoteInput">メモ（任意・受付方法など）</label>
+            <input id="intakeNoteInput" type="text" placeholder="例：手入力 / イベント受付" />
+          </div>
+          <div class="action-row" style="margin-bottom: 8px;">
+            <button id="addCoinIntakeBtn" class="btn-gold">+ コインを受け付ける</button>
+          </div>
+          <div id="listenerBalancesStrip" class="status-strip" style="margin-bottom: 0;"></div>
+        </section>
+
+        <!-- ② 使い道の選択 & ③ 使用の確定 -->
+        <section class="panel">
+          <div class="panel-title">
+            <span>② 使い道の選択 ＆ ③ 使用の確定</span>
+            <span id="selectedListenerBalText" style="color: var(--gold-bright);">残高：0 コイン</span>
+          </div>
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="useListenerSelect">登録済みリスナーを選択</label>
+            <select id="useListenerSelect"></select>
+          </div>
+
+          <div id="usageCatalogList"></div>
+
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="useDetailInput">指定内容（任意・枠やメモ）</label>
+            <input id="useDetailInput" type="text" placeholder="例：1枠目 / 優先挑戦" />
+          </div>
+
+          <div class="summary-bar">
+            <span>合計使用コイン：<strong id="calcTotalCost">0</strong> コイン</span>
+            <span>使用後の残高：<strong id="calcAfterBalance">0</strong> コイン</span>
+          </div>
+
+          <div class="action-row" style="margin-bottom: 0;">
+            <button id="confirmUseBtn" class="btn-emerald">✓ 使用を確定（未実施一覧へ追加）</button>
+            <button id="clearStepperBtn" class="btn-dark">選択リセット</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ④ 未実施一覧から実施 & ⑤ 結果登録 -->
+      <section class="panel">
+        <div class="panel-title">
+          <span>④ 未実施一覧（クリックでチンチロ実施へ） ＆ ⑤ 結果登録</span>
+          <span id="pendingCountBadge" style="color: var(--gold-bright);">未実施：0件</span>
+        </div>
+        <div id="pendingTasksList"></div>
+
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(212, 175, 55, 0.2);">
+          <div class="panel-title" style="margin-bottom: 10px; border-bottom: none; padding-bottom: 0;">
+            <span>⑤ 手入力・紐づけ結果登録（登録後は完了扱い）</span>
+          </div>
+          <div class="coin-grid-3">
+            <div class="field">
+              <label for="manualTargetSelect">対象の使用記録（ID）</label>
+              <select id="manualTargetSelect"></select>
+            </div>
+            <div class="field">
+              <label for="manualResultInput">抽選・チンチロ結果</label>
+              <input id="manualResultInput" type="text" placeholder="例：ピンゾロ（3倍） / 勝利" />
+            </div>
+            <div class="field" style="display:flex; align-items:flex-end;">
+              <button id="saveManualResultBtn" class="btn-gold" style="width: 100%;">結果を登録して完了</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⑥ 全履歴の確認 -->
+      <section class="panel">
+        <div class="panel-title">
+          <span>⑥ 全履歴の確認（受付・使用・未実施・完了・取消）</span>
+          <button id="clearAllCoinDataBtn" class="btn-danger">コイン履歴を初期化</button>
+        </div>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>日時</th>
+                <th>種別</th>
+                <th>リスナー</th>
+                <th>使い道・指定内容</th>
+                <th>コイン変動</th>
+                <th>状態</th>
+                <th>結果</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="allHistoryTbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </div>
 
   <script>
     (function () {
+      const STORAGE_KEY = "chinchiro_royale_coin_ledger_v1";
+
+      // 使い道マスタ（他イベントでも差し替えやすい構造）
+      const USAGE_CATALOG = [
+        { id: "chinchiro_roll", name: "チンチロ挑戦", cost: 100, unit: "回", desc: "1回分のチンチロ挑戦権（未実施一覧に追加）" },
+        { id: "multiplier_boost", name: "倍率ブースト枠", cost: 200, unit: "枠", desc: "倍率勝負の優先指定枠（未実施一覧に追加）" }
+      ];
+
       // =========================================
       // タブ切り替え
       // =========================================
@@ -1155,6 +1426,9 @@
         if (target !== "rules" && typeof pauseRuleVideo === "function") {
           pauseRuleVideo();
         }
+        if (target === "coins") {
+          renderCoinsTab();
+        }
       }
 
       tabBtns.forEach((btn) => {
@@ -1162,7 +1436,7 @@
       });
 
       // =========================================
-      // チンチロゲームロジック（ポイント制廃止・倍率勝負制・1ラウンド固定）
+      // チンチロゲームロジック（1ラウンド固定・倍率勝負制・零生のみ初期配置）
       // =========================================
       const PIP_PATTERNS = {
         1: [4],
@@ -1193,7 +1467,7 @@
         dealerIndex: 0,
         turnIndex: 0,
         rollsUsed: 0,
-        phase: "idle", // "idle" | "rolling" | "decided" | "finished"
+        phase: "idle",
         isAnimating: false,
         dice: [4, 5, 6],
         rotations: [
@@ -1201,10 +1475,14 @@
           Object.assign({}, FACE_BASE_ANGLES[5]),
           Object.assign({}, FACE_BASE_ANGLES[6])
         ],
-        resultSummary: ""
+        resultSummary: "",
+        activeUsageRecordId: null
       };
 
       const el = {
+        activeTicketBanner: document.getElementById("activeTicketBanner"),
+        activeTicketText: document.getElementById("activeTicketText"),
+        clearActiveTicketBtn: document.getElementById("clearActiveTicketBtn"),
         playerNameInput: document.getElementById("playerNameInput"),
         maxRoundsInput: document.getElementById("maxRoundsInput"),
         addPlayerBtn: document.getElementById("addPlayerBtn"),
@@ -1230,15 +1508,15 @@
         finalRoundCaption: document.getElementById("finalRoundCaption"),
         winnerNameText: document.getElementById("winnerNameText"),
         finalRankList: document.getElementById("finalRankList"),
+        saveBattleResultBtn: document.getElementById("saveBattleResultBtn"),
         playAgainBtn: document.getElementById("playAgainBtn")
       };
 
       function formatMultiplierBadge(hand) {
         if (!hand) return { text: "倍率：-", isPenalty: false };
         if (hand.type === "none") return { text: "役なし", isPenalty: false };
-        const sign = hand.multiplier < 0 ? "" : "";
         return {
-          text: `${sign}${hand.multiplier}倍`,
+          text: `${hand.multiplier}倍`,
           isPenalty: hand.multiplier < 0
         };
       }
@@ -1369,7 +1647,7 @@
           }))
           .sort((a, b) => {
             if (b.rankVal !== a.rankVal) return b.rankVal - a.rankVal;
-            if (a.origIdx === state.dealerIndex) return -1; // 同点は親優先
+            if (a.origIdx === state.dealerIndex) return -1;
             if (b.origIdx === state.dealerIndex) return 1;
             return 0;
           });
@@ -1381,18 +1659,18 @@
           const handLabel = p.hand ? p.hand.label : "目なし";
           const m = formatMultiplierBadge(p.hand);
           el.winnerNameText.textContent = `${p.name}：${handLabel}（${m.text}）`;
-          state.resultSummary = `${p.name} の確定役は ${handLabel}（${m.text}）です`;
+          state.resultSummary = `${p.name}：${handLabel}（${m.text}）`;
         } else {
           const top = sorted[0];
           const tied = sorted.filter((item) => item.rankVal === top.rankVal);
           if (tied.length > 1) {
             const topMult = formatMultiplierBadge(top.hand).text;
             el.winnerNameText.textContent = `🏆 ${tied.map((t) => t.name).join(" ＆ ")}（${top.hand ? top.hand.label : "目なし"} / ${topMult}）`;
-            state.resultSummary = `${tied.map((t) => t.name).join(" ＆ ")} が同格（${topMult}）で勝利！`;
+            state.resultSummary = `${tied.map((t) => t.name).join(" ＆ ")} 同格勝利（${top.hand ? top.hand.label : "目なし"} / ${topMult}）`;
           } else {
             const topMult = formatMultiplierBadge(top.hand).text;
             el.winnerNameText.textContent = `🏆 ${top.name} 勝利（${top.hand ? top.hand.label : "目なし"} / ${topMult}）`;
-            state.resultSummary = `親 ${dealer.name}【${dealer.hand ? dealer.hand.label : "目なし"}】 vs ${top.name}【${top.hand ? top.hand.label : "目なし"}（${topMult}）】`;
+            state.resultSummary = `${top.name} 勝利（${top.hand ? top.hand.label : "目なし"} / ${topMult}） vs 親 ${dealer.name}（${dealer.hand ? dealer.hand.label : "目なし"}）`;
           }
         }
 
@@ -1420,6 +1698,26 @@
         highlightYakuCard(null);
         state.phase = "finished";
         renderMultiplierBattleResult();
+
+        // 未実施項目と紐づいている場合、結果と完了ステータスを自動反映
+        if (state.activeUsageRecordId) {
+          attachResultToRecord(state.activeUsageRecordId, state.resultSummary);
+        }
+      }
+
+      function renderActiveTicketBanner() {
+        if (!state.activeUsageRecordId) {
+          el.activeTicketBanner.style.display = "none";
+          return;
+        }
+        const rec = coinStore.records.find((r) => r.id === state.activeUsageRecordId);
+        if (!rec) {
+          el.activeTicketBanner.style.display = "none";
+          return;
+        }
+        el.activeTicketBanner.style.display = "flex";
+        el.activeTicketText.textContent =
+          `未実施項目から実施中［${rec.id}］：${rec.listenerName} — ${rec.usageName}（${rec.detail || "指定なし"} / 追加消費 0コイン）`;
       }
 
       function render() {
@@ -1427,6 +1725,7 @@
         el.roundProgressBadge.textContent = roundLabel;
         el.standingsRoundInfo.textContent = roundLabel;
         if (el.maxRoundsInput) el.maxRoundsInput.value = String(MAX_ROUNDS);
+        renderActiveTicketBanner();
 
         el.statusStrip.innerHTML = "";
         state.players.forEach((p, idx) => {
@@ -1545,6 +1844,24 @@
         render();
       }
 
+      el.clearActiveTicketBtn.addEventListener("click", () => {
+        state.activeUsageRecordId = null;
+        render();
+      });
+
+      el.saveBattleResultBtn.addEventListener("click", () => {
+        if (!state.resultSummary) return;
+        if (state.activeUsageRecordId) {
+          attachResultToRecord(state.activeUsageRecordId, state.resultSummary);
+          alert("紐づいた使用記録に結果を保存し、完了として扱います。");
+        } else {
+          const targetName = state.players[0] ? state.players[0].name : "零生";
+          addStandaloneBattleHistory(targetName, state.resultSummary);
+          alert("全履歴にチンチロ結果を記録しました。");
+        }
+        renderCoinsTab();
+      });
+
       el.addPlayerBtn.addEventListener("click", () => {
         const name = el.playerNameInput.value.trim() || `PLAYER ${state.players.length + 1}`;
         const nextId = state.players.reduce((m, p) => Math.max(m, p.id), 0) + 1;
@@ -1573,6 +1890,7 @@
         state.phase = "idle";
         state.isAnimating = false;
         state.resultSummary = "";
+        state.activeUsageRecordId = null;
         el.finalResultPanel.classList.remove("visible");
         highlightYakuCard(null);
         render();
@@ -1674,6 +1992,418 @@
       });
 
       // =========================================
+      // コイン受付・使用確定・未実施一覧・結果登録・全履歴
+      // =========================================
+      function createDefaultCoinStore() {
+        return {
+          balances: { "零生": 300 },
+          stepperCounts: {
+            chinchiro_roll: 0,
+            multiplier_boost: 0
+          },
+          records: []
+        };
+      }
+
+      function loadCoinStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultCoinStore();
+          const parsed = JSON.parse(raw);
+          return {
+            balances: parsed.balances || { "零生": 300 },
+            stepperCounts: Object.assign({ chinchiro_roll: 0, multiplier_boost: 0 }, parsed.stepperCounts || {}),
+            records: Array.isArray(parsed.records) ? parsed.records : []
+          };
+        } catch (_) {
+          return createDefaultCoinStore();
+        }
+      }
+
+      const coinStore = loadCoinStore();
+
+      function saveCoinStore() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(coinStore));
+        } catch (_) {}
+      }
+
+      function nowTimeLabel() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function generateId(prefix) {
+        return `${prefix}-${Date.now().toString().slice(-5)}-${Math.floor(Math.random() * 90 + 10)}`;
+      }
+
+      function ensureListener(name) {
+        const clean = String(name || "").trim();
+        if (!clean) return null;
+        if (typeof coinStore.balances[clean] !== "number") {
+          coinStore.balances[clean] = 0;
+        }
+        return clean;
+      }
+
+      function getSelectedUseListener() {
+        const sel = document.getElementById("useListenerSelect");
+        const names = Object.keys(coinStore.balances);
+        if (!sel || names.length === 0) return null;
+        return coinStore.balances.hasOwnProperty(sel.value) ? sel.value : names[0];
+      }
+
+      function calcSelectionCost() {
+        return USAGE_CATALOG.reduce((sum, item) => {
+          const cnt = coinStore.stepperCounts[item.id] || 0;
+          return sum + cnt * item.cost;
+        }, 0);
+      }
+
+      function attachResultToRecord(recordId, resultText) {
+        const rec = coinStore.records.find((r) => r.id === recordId);
+        if (!rec) return;
+        rec.result = resultText;
+        rec.status = "完了";
+        rec.updatedAt = nowTimeLabel();
+        saveCoinStore();
+        renderCoinsTab();
+      }
+
+      function addStandaloneBattleHistory(listenerName, resultText) {
+        const name = ensureListener(listenerName) || "零生";
+        coinStore.records.unshift({
+          id: generateId("RES"),
+          time: nowTimeLabel(),
+          kind: "結果記録",
+          listenerName: name,
+          usageName: "チンチロ勝負",
+          detail: "直接結果登録",
+          coinDelta: 0,
+          status: "完了",
+          result: resultText
+        });
+        saveCoinStore();
+      }
+
+      function renderCoinsTab() {
+        const names = Object.keys(coinStore.balances);
+
+        // datalist更新
+        const dl = document.getElementById("listenerNameSuggestions");
+        if (dl) {
+          dl.innerHTML = names.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
+        }
+
+        // 残高ストリップ
+        const balStrip = document.getElementById("listenerBalancesStrip");
+        if (balStrip) {
+          balStrip.innerHTML = names.length
+            ? names.map((n) => `
+                <div class="status-chip">
+                  <span>${escapeHtml(n)}</span>
+                  <strong style="color:var(--gold-bright);">${coinStore.balances[n].toLocaleString()} コイン</strong>
+                </div>
+              `).join("")
+            : `<span class="helper-note">登録済みリスナーはまだありません</span>`;
+        }
+
+        // 使い道選択プルダウン
+        const sel = document.getElementById("useListenerSelect");
+        if (sel) {
+          const prevVal = sel.value;
+          sel.innerHTML = names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}（残高: ${coinStore.balances[n].toLocaleString()}）</option>`).join("");
+          if (prevVal && coinStore.balances.hasOwnProperty(prevVal)) {
+            sel.value = prevVal;
+          }
+        }
+
+        const activeListener = getSelectedUseListener();
+        const curBal = activeListener ? coinStore.balances[activeListener] : 0;
+        const totalCost = calcSelectionCost();
+        const afterBal = curBal - totalCost;
+
+        const balText = document.getElementById("selectedListenerBalText");
+        if (balText) balText.textContent = `残高：${curBal.toLocaleString()} コイン`;
+
+        const costEl = document.getElementById("calcTotalCost");
+        const afterEl = document.getElementById("calcAfterBalance");
+        if (costEl) costEl.textContent = totalCost.toLocaleString();
+        if (afterEl) {
+          afterEl.textContent = `${afterBal.toLocaleString()}`;
+          afterEl.style.color = afterBal < 0 ? "#fca5a5" : "var(--gold-bright)";
+        }
+
+        // 使い道ステッパー一覧
+        const catList = document.getElementById("usageCatalogList");
+        if (catList) {
+          catList.innerHTML = USAGE_CATALOG.map((item) => {
+            const cnt = coinStore.stepperCounts[item.id] || 0;
+            return `
+              <div class="usage-item-row">
+                <div>
+                  <strong style="color:var(--gold-bright);">${escapeHtml(item.name)}</strong>
+                  <span style="font-size:0.78rem; color:var(--text-muted);">（${item.cost}コイン / ${item.unit}）</span>
+                  <div class="helper-note">${escapeHtml(item.desc)}</div>
+                </div>
+                <div class="stepper-box">
+                  <button class="btn-dark step-dec" data-id="${item.id}" style="padding:5px 10px;">－</button>
+                  <span class="stepper-val">${cnt}</span>
+                  <button class="btn-gold step-inc" data-id="${item.id}" style="padding:5px 10px;">＋</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          catList.querySelectorAll(".step-dec").forEach((b) => {
+            b.addEventListener("click", () => {
+              const id = b.dataset.id;
+              coinStore.stepperCounts[id] = Math.max(0, (coinStore.stepperCounts[id] || 0) - 1);
+              saveCoinStore();
+              renderCoinsTab();
+            });
+          });
+
+          catList.querySelectorAll(".step-inc").forEach((b) => {
+            b.addEventListener("click", () => {
+              const id = b.dataset.id;
+              coinStore.stepperCounts[id] = (coinStore.stepperCounts[id] || 0) + 1;
+              saveCoinStore();
+              renderCoinsTab();
+            });
+          });
+        }
+
+        // 未実施一覧（④ 未実施一覧から実施）
+        const pendingRecords = coinStore.records.filter((r) => r.kind === "使用" && r.status === "未実施");
+        const pendingBadge = document.getElementById("pendingCountBadge");
+        if (pendingBadge) pendingBadge.textContent = `未実施：${pendingRecords.length}件`;
+
+        const pendingBox = document.getElementById("pendingTasksList");
+        if (pendingBox) {
+          pendingBox.innerHTML = pendingRecords.length
+            ? pendingRecords.map((r) => `
+                <div class="record-card">
+                  <div>
+                    <span class="status-tag tag-pending">未実施</span>
+                    <strong style="margin-left:6px;">${escapeHtml(r.listenerName)}</strong>
+                    <span style="color:var(--gold-bright); margin-left:6px;">${escapeHtml(r.usageName)}</span>
+                    <span style="font-size:0.78rem; color:var(--text-muted); margin-left:6px;">[${escapeHtml(r.id)}] ${r.detail ? `／ ${escapeHtml(r.detail)}` : ""}</span>
+                  </div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn-emerald launch-chinchiro-btn" data-id="${escapeHtml(r.id)}">🎲 チンチロ実施</button>
+                    <button class="btn-danger cancel-pending-btn" data-id="${escapeHtml(r.id)}">取消・残高戻し</button>
+                  </div>
+                </div>
+              `).join("")
+            : `<p class="helper-note">未実施の項目はありません。「② 使い道の選択 ＆ ③ 使用の確定」から追加できます。</p>`;
+
+          pendingBox.querySelectorAll(".launch-chinchiro-btn").forEach((b) => {
+            b.addEventListener("click", () => {
+              const rec = coinStore.records.find((x) => x.id === b.dataset.id);
+              if (!rec) return;
+              state.players = [{ id: 1, name: rec.listenerName, hand: null, statusText: "待機中" }];
+              state.dealerIndex = 0;
+              state.turnIndex = 0;
+              state.rollsUsed = 0;
+              state.phase = "idle";
+              state.activeUsageRecordId = rec.id;
+              switchTab("game");
+              startSingleRoundMatch();
+            });
+          });
+
+          pendingBox.querySelectorAll(".cancel-pending-btn").forEach((b) => {
+            b.addEventListener("click", () => {
+              const rec = coinStore.records.find((x) => x.id === b.dataset.id);
+              if (!rec || rec.status !== "未実施") return;
+              const refund = Math.abs(Number(rec.coinDelta) || 0);
+              ensureListener(rec.listenerName);
+              coinStore.balances[rec.listenerName] += refund;
+              rec.status = "取消";
+              rec.result = `未実施取消（+${refund}コイン返還）`;
+
+              coinStore.records.unshift({
+                id: generateId("RFD"),
+                time: nowTimeLabel(),
+                kind: "返還",
+                listenerName: rec.listenerName,
+                usageName: rec.usageName,
+                detail: `対象ID: ${rec.id}`,
+                coinDelta: refund,
+                status: "完了",
+                result: "残高へ返還済み"
+              });
+
+              if (state.activeUsageRecordId === rec.id) {
+                state.activeUsageRecordId = null;
+              }
+              saveCoinStore();
+              renderCoinsTab();
+              render();
+            });
+          });
+        }
+
+        // ⑤ 手入力・紐づけ結果登録セレクト
+        const manualSel = document.getElementById("manualTargetSelect");
+        if (manualSel) {
+          const targetable = coinStore.records.filter((r) => r.kind === "使用" && r.status !== "取消");
+          manualSel.innerHTML = targetable.length
+            ? targetable.map((r) => `<option value="${escapeHtml(r.id)}">[${escapeHtml(r.id)}] ${escapeHtml(r.listenerName)} - ${escapeHtml(r.usageName)}（${escapeHtml(r.status)}）</option>`).join("")
+            : `<option value="">対象の使用記録がありません</option>`;
+        }
+
+        // ⑥ 全履歴テーブル
+        const tbody = document.getElementById("allHistoryTbody");
+        if (tbody) {
+          tbody.innerHTML = coinStore.records.length
+            ? coinStore.records.map((r) => {
+                const tagClass =
+                  r.status === "完了" ? "tag-done" :
+                  r.status === "取消" ? "tag-cancel" : "tag-pending";
+                const deltaStr = r.coinDelta > 0
+                  ? `+${r.coinDelta.toLocaleString()}`
+                  : r.coinDelta < 0
+                    ? `${r.coinDelta.toLocaleString()}`
+                    : "0";
+                const canRefund = r.kind === "使用" && r.status === "未実施";
+                return `
+                  <tr>
+                    <td>${escapeHtml(r.id)}</td>
+                    <td>${escapeHtml(r.time)}</td>
+                    <td>${escapeHtml(r.kind)}</td>
+                    <td>${escapeHtml(r.listenerName)}</td>
+                    <td>${escapeHtml(r.usageName)}${r.detail ? `（${escapeHtml(r.detail)}）` : ""}</td>
+                    <td style="color:${r.coinDelta > 0 ? "#6ee7b7" : r.coinDelta < 0 ? "#fca5a5" : "var(--text-muted)"}; font-weight:700;">${deltaStr}</td>
+                    <td><span class="status-tag ${tagClass}">${escapeHtml(r.status)}</span></td>
+                    <td>${escapeHtml(r.result || "-")}</td>
+                    <td>${canRefund ? `<button class="btn-danger row-cancel-btn" data-id="${escapeHtml(r.id)}">取消</button>` : "-"}</td>
+                  </tr>
+                `;
+              }).join("")
+            : `<tr><td colspan="9" style="color:var(--text-muted); text-align:center;">履歴データはまだありません</td></tr>`;
+
+          tbody.querySelectorAll(".row-cancel-btn").forEach((b) => {
+            b.addEventListener("click", () => {
+              const btnInPending = document.querySelector(`.cancel-pending-btn[data-id="${CSS.escape(b.dataset.id)}"]`);
+              if (btnInPending) btnInPending.click();
+            });
+          });
+        }
+      }
+
+      document.getElementById("addCoinIntakeBtn").addEventListener("click", () => {
+        const nameInput = document.getElementById("intakeListenerInput");
+        const coinInput = document.getElementById("intakeCoinInput");
+        const noteInput = document.getElementById("intakeNoteInput");
+
+        const name = ensureListener(nameInput.value) || "零生";
+        const amount = Math.max(1, Math.floor(Number(coinInput.value) || 0));
+        const note = noteInput.value.trim() || "コイン受付";
+
+        coinStore.balances[name] += amount;
+        coinStore.records.unshift({
+          id: generateId("RCV"),
+          time: nowTimeLabel(),
+          kind: "受付",
+          listenerName: name,
+          usageName: note,
+          detail: "",
+          coinDelta: amount,
+          status: "完了",
+          result: `残高 ${coinStore.balances[name].toLocaleString()}`
+        });
+
+        nameInput.value = "";
+        noteInput.value = "";
+        saveCoinStore();
+        renderCoinsTab();
+      });
+
+      document.getElementById("useListenerSelect").addEventListener("change", renderCoinsTab);
+
+      document.getElementById("clearStepperBtn").addEventListener("click", () => {
+        USAGE_CATALOG.forEach((item) => {
+          coinStore.stepperCounts[item.id] = 0;
+        });
+        saveCoinStore();
+        renderCoinsTab();
+      });
+
+      document.getElementById("confirmUseBtn").addEventListener("click", () => {
+        const listener = getSelectedUseListener();
+        if (!listener) {
+          alert("リスナーを選択してください。");
+          return;
+        }
+        const totalCost = calcSelectionCost();
+        if (totalCost <= 0) {
+          alert("使い道の個数を1以上指定してください。");
+          return;
+        }
+        const curBal = coinStore.balances[listener];
+        if (curBal < totalCost) {
+          alert(`コイン残高が不足しています（残高：${curBal} / 必要：${totalCost}）。`);
+          return;
+        }
+
+        const detail = document.getElementById("useDetailInput").value.trim();
+        coinStore.balances[listener] = curBal - totalCost;
+
+        // 選んだ内容を1回分ずつ未実施一覧へ追加
+        USAGE_CATALOG.forEach((item) => {
+          const cnt = coinStore.stepperCounts[item.id] || 0;
+          for (let i = 0; i < cnt; i++) {
+            coinStore.records.unshift({
+              id: generateId("USE"),
+              time: nowTimeLabel(),
+              kind: "使用",
+              listenerName: listener,
+              usageName: item.name,
+              detail: detail ? `${detail}（${i + 1}/${cnt}）` : `${i + 1}/${cnt}${item.unit}`,
+              coinDelta: -item.cost,
+              status: "未実施",
+              result: ""
+            });
+          }
+          coinStore.stepperCounts[item.id] = 0;
+        });
+
+        document.getElementById("useDetailInput").value = "";
+        saveCoinStore();
+        renderCoinsTab();
+      });
+
+      document.getElementById("saveManualResultBtn").addEventListener("click", () => {
+        const targetId = document.getElementById("manualTargetSelect").value;
+        const resultText = document.getElementById("manualResultInput").value.trim();
+        if (!targetId) {
+          alert("対象の使用記録を選択してください。");
+          return;
+        }
+        if (!resultText) {
+          alert("結果を入力してください。");
+          return;
+        }
+        attachResultToRecord(targetId, resultText);
+        document.getElementById("manualResultInput").value = "";
+      });
+
+      document.getElementById("clearAllCoinDataBtn").addEventListener("click", () => {
+        if (!confirm("コイン残高と履歴を初期状態に戻しますか？")) return;
+        const fresh = createDefaultCoinStore();
+        coinStore.balances = fresh.balances;
+        coinStore.stepperCounts = fresh.stepperCounts;
+        coinStore.records = fresh.records;
+        state.activeUsageRecordId = null;
+        saveCoinStore();
+        renderCoinsTab();
+        render();
+      });
+
+      // =========================================
       // ゲーム説明ムービー＆音声案内
       // =========================================
       const CHAPTERS = [
@@ -1697,13 +2427,13 @@
           narration: "ピンゾロは3倍、ゾロ目とシゴロは2倍、通常の目は1倍です。1・2・3のヒフミはマイナス2倍の役となります。"
         },
         {
-          title: "第3章：倍率勝負の勝敗判定",
+          title: "第3章：倍率勝負＆コイン連携",
           startSec: 16,
           endSec: 24,
           subtitleLines: [
-            "ポイント制ではなく、役目と倍率の強さで勝敗を決めます。"
+            "コイン受付・使用確定・未実施一覧からの実施・結果登録に対応。"
           ],
-          narration: "ポイント制ではなく、1ラウンドで確定した役目と倍率の強さで勝敗を決めます。"
+          narration: "コイン受付から使用確定、未実施一覧からのチンチロ実施、結果登録と全履歴確認まで一連で管理できます。"
         }
       ];
       const TOTAL_DURATION = 24;
@@ -1917,13 +2647,13 @@
 
           rCtx.fillStyle = "#fff0ad";
           rCtx.font = "bold 23px 'Noto Serif JP', serif";
-          rCtx.fillText("ポイント制なし・倍率の強さで勝敗決定", w / 2, 206, 630);
+          rCtx.fillText("コイン管理 ＆ 倍率勝負の連動", w / 2, 206, 630);
 
           rCtx.fillStyle = "#f8f5ec";
           rCtx.font = "19px 'Noto Serif JP', serif";
-          rCtx.fillText("・3倍 ＞ 2倍 ＞ 1倍 ＞ 役なし ＞ -2倍 の順で判定", w / 2, 250, 630);
-          rCtx.fillText("・複数人対戦時は強い役・高い倍率を出した側が勝利", w / 2, 286, 630);
-          rCtx.fillText("・同点の場合は「親」の勝利となります", w / 2, 322, 630);
+          rCtx.fillText("・コイン受付 → 使い道選択 → 使用確定で未実施へ追加", w / 2, 250, 630);
+          rCtx.fillText("・未実施一覧からチンチロを実施し、結果を紐づけ保存", w / 2, 286, 630);
+          rCtx.fillText("・取消時は残高へ返還し、全履歴を一覧で確認可能", w / 2, 322, 630);
         }
 
         const barH = ch.subtitleLines.length > 1 ? 74 : 56;
@@ -2056,6 +2786,7 @@
       // 初期化
       initDiceDOM();
       render();
+      renderCoinsTab();
       renderRuleMovieFrame(0);
     })();
   </script>
