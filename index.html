@@ -36,11 +36,63 @@
       font-family: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
       min-height: 100vh;
       padding: 22px 16px 52px;
+      overflow-x: hidden;
     }
 
     .app-container {
       max-width: 1180px;
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 画面内を動的に動き回るドット絵キャラクター層 */
+    .pixel-roam-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .pixel-roam-layer.hidden {
+      display: none;
+    }
+
+    .roaming-char {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 84px;
+      height: 84px;
+      transform: translate3d(80px, 140px, 0);
+      will-change: transform;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
+    }
+
+    .roaming-char-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease;
+    }
+
+    .roaming-char.excited .roaming-char-inner {
+      animation: charExcitedHop 0.45s ease-in-out 2;
+    }
+
+    @keyframes charExcitedHop {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.16) translateY(-14px); }
+    }
+
+    #pixelSpriteCanvas {
+      width: 80px;
+      height: 80px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
 
     /* Header */
@@ -385,7 +437,7 @@
     .gold-bowl-wrap {
       position: relative;
       display: inline-block;
-      margin: 2px auto 12px;
+      margin: 2px auto 10px;
       padding: 14px 20px 18px;
       border-radius: 50%;
       background:
@@ -530,8 +582,45 @@
         0 0 6px rgba(220, 38, 38, 0.35);
     }
 
+    /* 各ダイスの出目を確実に伝える「出目確認バッジ」 */
+    .dice-readout-strip {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(5, 12, 8, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      flex-wrap: wrap;
+    }
+
+    .die-num-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: #f8f5ec;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .die-num-val {
+      font-family: "Cinzel", serif;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .die-num-val.is-one {
+      color: #fca5a5;
+    }
+
     .outcome-ribbon {
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
       padding: 10px 18px;
       background: linear-gradient(
         90deg,
@@ -791,6 +880,15 @@
   </style>
 </head>
 <body>
+  <!-- 画面内を動的に動き回るドット絵キャラクター -->
+  <div class="pixel-roam-layer" id="pixelRoamLayer" aria-hidden="true">
+    <div class="roaming-char" id="roamingChar">
+      <div class="roaming-char-inner">
+        <canvas id="pixelSpriteCanvas" width="32" height="32"></canvas>
+      </div>
+    </div>
+  </div>
+
   <div class="app-container">
     <header class="header">
       <div class="emblem-line">♔ ✦ ♔</div>
@@ -836,6 +934,7 @@
           <button id="pauseRuleVideoBtn" class="btn-dark" disabled>⏸ 一時停止</button>
           <button id="replayRuleVideoBtn" class="btn-dark">↺ 最初から</button>
           <button id="voiceToggleBtn" class="btn-gold">🔊 音声案内：ON</button>
+          <button id="charToggleBtn" class="btn-dark">✨ キャラ演出：ON</button>
         </div>
 
         <p class="helper-note">
@@ -891,6 +990,7 @@
           <button id="addPlayerBtn" class="btn-dark">+ プレイヤーを追加</button>
           <button id="startRoundBtn" class="btn-gold">▶ ゲーム開始 / 新ラウンド</button>
           <button id="resetAllBtn" class="btn-dark">全データリセット</button>
+          <button id="gameCharToggleBtn" class="btn-dark">✨ キャラ演出：ON</button>
         </div>
 
         <div id="statusStrip" class="status-strip"></div>
@@ -917,6 +1017,9 @@
                 <div class="gold-bowl-wrap" id="goldBowl">
                   <div class="dice-row" id="diceRow"></div>
                 </div>
+
+                <!-- どの目が出たか一目でわかる出目バッジ -->
+                <div class="dice-readout-strip" id="diceReadoutStrip"></div>
 
                 <div class="outcome-ribbon">
                   <div id="outcomeTitle" class="outcome-title">勝負開始</div>
@@ -1029,6 +1132,176 @@
     });
 
     // =========================================
+    // ドット絵キャラクター描画＆動的画面巡回モーション
+    // =========================================
+    const roamLayer = document.getElementById("pixelRoamLayer");
+    const roamingCharEl = document.getElementById("roamingChar");
+    const spriteCanvas = document.getElementById("pixelSpriteCanvas");
+    const spriteCtx = spriteCanvas.getContext("2d");
+    spriteCtx.imageSmoothingEnabled = false;
+
+    function drawFallbackPixelCharacter() {
+      // 32x32 ドット絵キャラクター（薄紫ピンク髪・天使の輪と羽・紫ドレス・花束）
+      const grid = [
+        "............OOOOOO..............",
+        "...........OYYYYYYO.............",
+        "............OOOOOO..............",
+        ".........OO........OO...........",
+        "........OWWOO....OOWWO..........",
+        "........OWWWWO..OWWWWWO.........",
+        ".........OWWWO..OWWWWO..........",
+        "..........OOPPPPPPOO............",
+        ".........OPPPPPPPPPPO...........",
+        "........OPPPPLLLLLPPPO..........",
+        "........OPPPPELLLLPPPO..........",
+        "........OPPELLLEELLPPO..........",
+        "........OPP.L.EE.L.PPO..........",
+        "........OPP..LLLL..PPO..........",
+        "........OOPPPPPPPPPPOO..........",
+        "......OO.OOPPPPPPPPOO.OO........",
+        ".....OWWO.OOVVVVVVOO.OWWO.......",
+        "....OWWWWO.OVVPPVVOO.OWWWWWO....",
+        "....OWWWWO.OVVPPVVOO.OWWWWWO....",
+        ".....OWWOO.OVVVVVVOO.OWWWO......",
+        "......OO..OOVVVVVVOO..OO........",
+        ".........OOVVVVVVVVOO...........",
+        "........OOVVPPVVPPVVOO..........",
+        ".......OOVVVPPPPPPVVVOO.........",
+        ".......OOVVVVVVVVVVVVOO.........",
+        "........OOVVLLLLLLVVOO..........",
+        ".........OOVVLLLLVVOO...........",
+        "..........OOVVVVVVOO............",
+        "...........OOC..COO.............",
+        "...........OOC..COO.............",
+        "............OO..OO..............",
+        "................................"
+      ];
+      const palette = {
+        O: "#2b1d2e",
+        Y: "#fff0ad",
+        W: "#f8fafc",
+        P: "#f3cfe3",
+        L: "#fbe9f2",
+        E: "#7c3aed",
+        V: "#8b5cf6",
+        C: "#ede9fe"
+      };
+      spriteCtx.clearRect(0, 0, 32, 32);
+      grid.forEach((row, y) => {
+        for (let x = 0; x < row.length; x++) {
+          const ch = row[x];
+          if (palette[ch]) {
+            spriteCtx.fillStyle = palette[ch];
+            spriteCtx.fillRect(x, y, 1, 1);
+          }
+        }
+      });
+    }
+
+    function loadPixelCharacterFromImage() {
+      drawFallbackPixelCharacter();
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          // 一旦 32x32 に縮小してドット絵化
+          const off = document.createElement("canvas");
+          off.width = 32;
+          off.height = 32;
+          const octx = off.getContext("2d");
+          octx.imageSmoothingEnabled = false;
+          octx.drawImage(img, 0, 0, 32, 32);
+
+          const data = octx.getImageData(0, 0, 32, 32);
+          const d = data.data;
+          // 緑背景（グリーンバック）ピクセルを透過処理
+          for (let i = 0; i < d.length; i += 4) {
+            const r = d[i];
+            const g = d[i + 1];
+            const b = d[i + 2];
+            if (g > 155 && r < 145 && b < 145) {
+              d[i + 3] = 0;
+            }
+          }
+          octx.putImageData(data, 0, 0);
+          spriteCtx.clearRect(0, 0, 32, 32);
+          spriteCtx.drawImage(off, 0, 0);
+        } catch (_) {
+          drawFallbackPixelCharacter();
+        }
+      };
+      img.src = "Rei2.jpg";
+    }
+
+    const roamState = {
+      enabled: true,
+      x: 70,
+      y: 130,
+      vx: 1.35,
+      vy: 0.95,
+      phase: 0,
+      boostTimer: 0
+    };
+
+    function triggerCharExcitement() {
+      if (!roamState.enabled) return;
+      roamState.boostTimer = 45;
+      roamingCharEl.classList.remove("excited");
+      void roamingCharEl.offsetWidth;
+      roamingCharEl.classList.add("excited");
+    }
+
+    function stepRoamingCharacter() {
+      if (roamState.enabled) {
+        const maxX = Math.max(20, window.innerWidth - 96);
+        const maxY = Math.max(20, window.innerHeight - 96);
+        const speedMul = roamState.boostTimer > 0 ? 2.1 : 1.0;
+        if (roamState.boostTimer > 0) roamState.boostTimer -= 1;
+
+        roamState.x += roamState.vx * speedMul;
+        roamState.y += roamState.vy * speedMul;
+        roamState.phase += 0.08 * speedMul;
+
+        if (roamState.x <= 12) {
+          roamState.x = 12;
+          roamState.vx = Math.abs(roamState.vx);
+        } else if (roamState.x >= maxX) {
+          roamState.x = maxX;
+          roamState.vx = -Math.abs(roamState.vx);
+        }
+
+        if (roamState.y <= 12) {
+          roamState.y = 12;
+          roamState.vy = Math.abs(roamState.vy);
+        } else if (roamState.y >= maxY) {
+          roamState.y = maxY;
+          roamState.vy = -Math.abs(roamState.vy);
+        }
+
+        const bobY = Math.sin(roamState.phase) * 7;
+        const tiltDeg = Math.sin(roamState.phase * 0.7) * 7;
+        const flipX = roamState.vx < 0 ? -1 : 1;
+
+        roamingCharEl.style.transform = `translate3d(${Math.round(roamState.x)}px, ${Math.round(roamState.y + bobY)}px, 0)`;
+        roamingCharEl.querySelector(".roaming-char-inner").style.transform = `scaleX(${flipX}) rotate(${tiltDeg.toFixed(1)}deg)`;
+      }
+      requestAnimationFrame(stepRoamingCharacter);
+    }
+
+    function setCharacterEnabled(nextVal) {
+      roamState.enabled = nextVal;
+      roamLayer.classList.toggle("hidden", !roamState.enabled);
+      const label = roamState.enabled ? "✨ キャラ演出：ON" : "💤 キャラ演出：OFF";
+      const cBtn1 = document.getElementById("charToggleBtn");
+      const cBtn2 = document.getElementById("gameCharToggleBtn");
+      if (cBtn1) cBtn1.textContent = label;
+      if (cBtn2) cBtn2.textContent = label;
+    }
+
+    document.getElementById("charToggleBtn").addEventListener("click", () => setCharacterEnabled(!roamState.enabled));
+    document.getElementById("gameCharToggleBtn").addEventListener("click", () => setCharacterEnabled(!roamState.enabled));
+
+    // =========================================
     // チンチロゲームロジック
     // =========================================
     const PIP_PATTERNS = {
@@ -1040,13 +1313,14 @@
       6: [0, 2, 3, 5, 6, 8]
     };
 
+    // 正面から見やすく視認性を高めた角度（横面が混ざりにくい設定）
     const FACE_BASE_ANGLES = {
-      1: { x: -16, y: 18, z: -4 },
-      2: { x: 74,  y: 0,  z: 18 },
-      3: { x: -16, y: -72, z: 4 },
-      4: { x: -16, y: 108, z: -4 },
-      5: { x: -106, y: 0, z: -18 },
-      6: { x: -16, y: 198, z: 4 }
+      1: { x: -8,  y: 4,   z: 0 },
+      2: { x: 82,  y: 0,   z: 4 },
+      3: { x: -8,  y: -86, z: 0 },
+      4: { x: -8,  y: 94,  z: 0 },
+      5: { x: -98, y: 0,   z: -4 },
+      6: { x: -8,  y: 184, z: 0 }
     };
 
     const state = {
@@ -1082,6 +1356,7 @@
       turnActorText: document.getElementById("turnActorText"),
       goldBowl: document.getElementById("goldBowl"),
       diceRow: document.getElementById("diceRow"),
+      diceReadoutStrip: document.getElementById("diceReadoutStrip"),
       outcomeTitle: document.getElementById("outcomeTitle"),
       outcomeSub: document.getElementById("outcomeSub"),
       rollDiceBtn: document.getElementById("rollDiceBtn"),
@@ -1091,6 +1366,20 @@
       rotateDealerBtn: document.getElementById("rotateDealerBtn"),
       yakuGrid: document.getElementById("yakuGrid")
     };
+
+    function renderDiceReadout() {
+      el.diceReadoutStrip.innerHTML = "";
+      state.dice.forEach((val, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "die-num-chip";
+        const oneClass = val === 1 ? "is-one" : "";
+        chip.innerHTML = `
+          <span>ダイス${idx + 1}</span>
+          <span class="die-num-val ${oneClass}">${val}</span>
+        `;
+        el.diceReadoutStrip.appendChild(chip);
+      });
+    }
 
     function createFaceElement(faceValue) {
       const face = document.createElement("div");
@@ -1135,6 +1424,7 @@
         el.diceRow.appendChild(slot);
       }
       applyDiceTransforms(false);
+      renderDiceReadout();
     }
 
     function applyDiceTransforms(animate = true) {
@@ -1150,15 +1440,12 @@
 
     function computeNextRotation(prevRot, targetValue, dieIndex) {
       const base = FACE_BASE_ANGLES[targetValue];
-      const jitterY = (dieIndex - 1) * 10 + (Math.random() * 12 - 6);
-      const jitterZ = (Math.random() * 10 - 5);
       const spinsX = (Math.floor(Math.random() * 2) + 2) * 360;
       const spinsY = (Math.floor(Math.random() * 2) + 2) * 360 * (dieIndex % 2 === 0 ? 1 : -1);
 
       const nextX = prevRot.x + spinsX + (((base.x - prevRot.x) % 360 + 360) % 360);
-      const targetY = base.y + jitterY;
-      const nextY = prevRot.y + spinsY + (((targetY - prevRot.y) % 360 + 360) % 360);
-      const nextZ = base.z + jitterZ;
+      const nextY = prevRot.y + spinsY + (((base.y - prevRot.y) % 360 + 360) % 360);
+      const nextZ = base.z;
 
       return { x: nextX, y: nextY, z: nextZ };
     }
@@ -1255,6 +1542,7 @@
       state.phase = "result";
       highlightYakuCard(null);
       state.resultSummary = `親 ${dealer.name}【${dHand.label}】 対 ${logs.join(" ・ ")}`;
+      triggerCharExcitement();
     }
 
     function render() {
@@ -1409,6 +1697,8 @@
 
       state.isAnimating = true;
       state.rollsUsed += 1;
+      triggerCharExcitement();
+
       const newDice = [
         Math.floor(Math.random() * 6) + 1,
         Math.floor(Math.random() * 6) + 1,
@@ -1442,6 +1732,7 @@
 
       setTimeout(() => {
         state.isAnimating = false;
+        renderDiceReadout();
         const hand = evaluateHand(state.dice);
         highlightYakuCard(hand.type);
 
@@ -1451,6 +1742,7 @@
           state.phase = "decided";
           el.outcomeTitle.textContent = `役目：${hand.label}`;
           el.outcomeSub.textContent = hand.detail;
+          triggerCharExcitement();
         } else if (state.rollsUsed >= 3) {
           current.hand = hand;
           current.statusText = "目なし（3回終了）";
@@ -1738,7 +2030,6 @@
         rCtx.fillText("・ヒフミを出した場合は相手へ2倍支払い", w / 2, 322, 630);
       }
 
-      // はみ出し防止のため最大幅と行数を制限した下部字幕
       const barH = ch.subtitleLines.length > 1 ? 74 : 56;
       const barY = h - 22 - barH;
       rCtx.fillStyle = "rgba(7, 6, 5, 0.86)";
@@ -1861,6 +2152,8 @@
     });
 
     // 初期化
+    loadPixelCharacterFromImage();
+    requestAnimationFrame(stepRoamingCharacter);
     initDiceDOM();
     render();
     renderRuleMovieFrame(0);
