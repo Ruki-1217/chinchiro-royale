@@ -36,63 +36,11 @@
       font-family: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
       min-height: 100vh;
       padding: 22px 16px 52px;
-      overflow-x: hidden;
     }
 
     .app-container {
       max-width: 1180px;
       margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* 画面内を動的に動き回るドット絵キャラクター層 */
-    .pixel-roam-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      overflow: hidden;
-    }
-
-    .pixel-roam-layer.hidden {
-      display: none;
-    }
-
-    .roaming-char {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 84px;
-      height: 84px;
-      transform: translate3d(80px, 140px, 0);
-      will-change: transform;
-      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
-    }
-
-    .roaming-char-inner {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.16s ease;
-    }
-
-    .roaming-char.excited .roaming-char-inner {
-      animation: charExcitedHop 0.45s ease-in-out 2;
-    }
-
-    @keyframes charExcitedHop {
-      0%, 100% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.16) translateY(-14px); }
-    }
-
-    #pixelSpriteCanvas {
-      width: 80px;
-      height: 80px;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
     }
 
     /* Header */
@@ -214,12 +162,18 @@
 
     .settings-grid {
       display: grid;
-      grid-template-columns: 2.1fr 1fr 1fr;
+      grid-template-columns: 1.8fr 1fr 1fr 0.9fr;
       gap: 14px;
       margin-bottom: 14px;
     }
 
-    @media (max-width: 740px) {
+    @media (max-width: 860px) {
+      .settings-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
       .settings-grid {
         grid-template-columns: 1fr;
       }
@@ -316,6 +270,19 @@
       border: 1px solid rgba(212, 175, 55, 0.18);
       margin-bottom: 8px;
       font-size: 0.84rem;
+    }
+
+    .round-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-family: "Cinzel", "Noto Serif JP", serif;
     }
 
     .status-chip {
@@ -582,7 +549,6 @@
         0 0 6px rgba(220, 38, 38, 0.35);
     }
 
-    /* 各ダイスの出目を確実に伝える「出目確認バッジ」 */
     .dice-readout-strip {
       display: inline-flex;
       justify-content: center;
@@ -714,6 +680,103 @@
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--text-muted);
+    }
+
+    /* 最終結果（勝敗・順位）パネル */
+    .final-result-panel {
+      display: none;
+      margin-bottom: 20px;
+      border: 2px solid var(--gold-bright);
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.2) 0%, transparent 65%),
+        linear-gradient(175deg, #241e14 0%, #120f0b 100%);
+      box-shadow: 0 0 32px rgba(212, 175, 55, 0.28);
+    }
+
+    .final-result-panel.visible {
+      display: block;
+      animation: fadeTab 0.3s ease;
+    }
+
+    .winner-banner {
+      text-align: center;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .winner-label {
+      font-family: "Cinzel", serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .winner-name {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 16px rgba(212, 175, 55, 0.5);
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 15px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      flex-wrap: wrap;
+    }
+
+    .rank-row.rank-1 {
+      border-color: var(--gold-bright);
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.22), rgba(0, 0, 0, 0.45));
+    }
+
+    .rank-badge {
+      font-family: "Cinzel", "Noto Serif JP", serif;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-bright);
+    }
+
+    .rank-row.rank-1 .rank-badge {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+      color: #181104;
+    }
+
+    .delta-pos {
+      color: #4ade80;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .delta-neg {
+      color: #f87171;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .delta-zero {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
     }
 
     /* Yaku / Hand Rankings */
@@ -880,15 +943,6 @@
   </style>
 </head>
 <body>
-  <!-- 画面内を動的に動き回るドット絵キャラクター -->
-  <div class="pixel-roam-layer" id="pixelRoamLayer" aria-hidden="true">
-    <div class="roaming-char" id="roamingChar">
-      <div class="roaming-char-inner">
-        <canvas id="pixelSpriteCanvas" width="32" height="32"></canvas>
-      </div>
-    </div>
-  </div>
-
   <div class="app-container">
     <header class="header">
       <div class="emblem-line">♔ ✦ ♔</div>
@@ -934,7 +988,6 @@
           <button id="pauseRuleVideoBtn" class="btn-dark" disabled>⏸ 一時停止</button>
           <button id="replayRuleVideoBtn" class="btn-dark">↺ 最初から</button>
           <button id="voiceToggleBtn" class="btn-gold">🔊 音声案内：ON</button>
-          <button id="charToggleBtn" class="btn-dark">✨ キャラ演出：ON</button>
         </div>
 
         <p class="helper-note">
@@ -955,9 +1008,9 @@
             </p>
           </div>
           <div class="rule-note-card">
-            <h3>3. 勝敗と精算</h3>
+            <h3>3. ラウンド数と最終勝敗</h3>
             <p>
-              強い役を出した側が、基本掛けポイント×倍率を獲得します。同点の場合は「親」の勝ちとなり、ヒフミを出した場合は相手へ2倍のポイントを支払います。
+              設定した総ラウンド数を消化するとゲーム終了となり、その時点の持ち点（PT）によって順位と勝敗が確定します。
             </p>
           </div>
         </div>
@@ -966,10 +1019,11 @@
 
     <!-- TAB 2: ゲーム開始 -->
     <div id="tab-game" class="tab-panel">
-      <!-- 上段：参加者設定 -->
+      <!-- 上段：参加者・ラウンド設定 -->
       <section class="panel settings-panel">
         <div class="panel-title">
-          <span>TABLE SETTINGS / 参加者設定</span>
+          <span>TABLE SETTINGS / 参加者・ラウンド設定</span>
+          <span class="round-pill" id="roundProgressBadge">ROUND 1 / 3</span>
         </div>
         <div class="settings-grid">
           <div class="field">
@@ -984,19 +1038,38 @@
             <label for="baseBetInput">基本掛けポイント</label>
             <input id="baseBetInput" type="number" value="100" min="10" step="10" />
           </div>
+          <div class="field">
+            <label for="maxRoundsInput">総ラウンド数</label>
+            <input id="maxRoundsInput" type="number" value="3" min="1" max="30" step="1" />
+          </div>
         </div>
 
         <div class="action-row">
           <button id="addPlayerBtn" class="btn-dark">+ プレイヤーを追加</button>
-          <button id="startRoundBtn" class="btn-gold">▶ ゲーム開始 / 新ラウンド</button>
+          <button id="startRoundBtn" class="btn-gold">▶ ゲーム開始 / 1ラウンド目から</button>
           <button id="resetAllBtn" class="btn-dark">全データリセット</button>
-          <button id="gameCharToggleBtn" class="btn-dark">✨ キャラ演出：ON</button>
         </div>
 
         <div id="statusStrip" class="status-strip"></div>
         <p class="helper-note">
-          2人以上でプレイできます。参加者が3人以上の場合は、親と各子の間で勝敗・倍率を自動精算します。ポイントはアプリ内のゲーム仮想ポイントです。
+          設定した「総ラウンド数」が終わると最終持ち点で勝敗・順位が確定します。ポイントはアプリ内のゲーム仮想ポイントです。
         </p>
+      </section>
+
+      <!-- 最終ラウンド終了時の勝敗・順位パネル -->
+      <section class="panel final-result-panel" id="finalResultPanel">
+        <div class="panel-title">
+          <span>FINAL STANDINGS / 最終結果・勝敗発表</span>
+          <span id="finalRoundCaption" style="font-size: 0.78rem; color: var(--gold-bright);">全ラウンド終了</span>
+        </div>
+        <div class="winner-banner">
+          <div class="winner-label">CHAMPION / 優勝</div>
+          <div class="winner-name" id="winnerNameText">---</div>
+        </div>
+        <div class="rank-list" id="finalRankList"></div>
+        <div class="action-row" style="margin-bottom: 0;">
+          <button id="playAgainBtn" class="btn-gold">↺ 同じ設定でもう1戦遊ぶ</button>
+        </div>
       </section>
 
       <!-- メイン2カラム -->
@@ -1023,7 +1096,7 @@
 
                 <div class="outcome-ribbon">
                   <div id="outcomeTitle" class="outcome-title">勝負開始</div>
-                  <div id="outcomeSub" class="outcome-sub">「ゲーム開始 / 新ラウンド」または「ダイスを振る」で開始できます</div>
+                  <div id="outcomeSub" class="outcome-sub">「ゲーム開始 / 1ラウンド目から」または「ダイスを振る」で開始できます</div>
                 </div>
 
                 <div id="rollCounter" class="roll-counter">ROLL 0 / 3</div>
@@ -1041,6 +1114,7 @@
         <section class="panel">
           <div class="panel-title">
             <span>PLAYER STANDINGS / スコア</span>
+            <span id="standingsRoundInfo" style="font-size: 0.74rem; color: var(--text-muted);">ROUND 1 / 3</span>
           </div>
           <div id="standingsList" class="standings-list"></div>
           <button id="rotateDealerBtn" class="btn-dark" style="width: 100%;">親を次の人に交代</button>
@@ -1132,177 +1206,7 @@
     });
 
     // =========================================
-    // ドット絵キャラクター描画＆動的画面巡回モーション
-    // =========================================
-    const roamLayer = document.getElementById("pixelRoamLayer");
-    const roamingCharEl = document.getElementById("roamingChar");
-    const spriteCanvas = document.getElementById("pixelSpriteCanvas");
-    const spriteCtx = spriteCanvas.getContext("2d");
-    spriteCtx.imageSmoothingEnabled = false;
-
-    function drawFallbackPixelCharacter() {
-      // 32x32 ドット絵キャラクター（薄紫ピンク髪・天使の輪と羽・紫ドレス・花束）
-      const grid = [
-        "............OOOOOO..............",
-        "...........OYYYYYYO.............",
-        "............OOOOOO..............",
-        ".........OO........OO...........",
-        "........OWWOO....OOWWO..........",
-        "........OWWWWO..OWWWWWO.........",
-        ".........OWWWO..OWWWWO..........",
-        "..........OOPPPPPPOO............",
-        ".........OPPPPPPPPPPO...........",
-        "........OPPPPLLLLLPPPO..........",
-        "........OPPPPELLLLPPPO..........",
-        "........OPPELLLEELLPPO..........",
-        "........OPP.L.EE.L.PPO..........",
-        "........OPP..LLLL..PPO..........",
-        "........OOPPPPPPPPPPOO..........",
-        "......OO.OOPPPPPPPPOO.OO........",
-        ".....OWWO.OOVVVVVVOO.OWWO.......",
-        "....OWWWWO.OVVPPVVOO.OWWWWWO....",
-        "....OWWWWO.OVVPPVVOO.OWWWWWO....",
-        ".....OWWOO.OVVVVVVOO.OWWWO......",
-        "......OO..OOVVVVVVOO..OO........",
-        ".........OOVVVVVVVVOO...........",
-        "........OOVVPPVVPPVVOO..........",
-        ".......OOVVVPPPPPPVVVOO.........",
-        ".......OOVVVVVVVVVVVVOO.........",
-        "........OOVVLLLLLLVVOO..........",
-        ".........OOVVLLLLVVOO...........",
-        "..........OOVVVVVVOO............",
-        "...........OOC..COO.............",
-        "...........OOC..COO.............",
-        "............OO..OO..............",
-        "................................"
-      ];
-      const palette = {
-        O: "#2b1d2e",
-        Y: "#fff0ad",
-        W: "#f8fafc",
-        P: "#f3cfe3",
-        L: "#fbe9f2",
-        E: "#7c3aed",
-        V: "#8b5cf6",
-        C: "#ede9fe"
-      };
-      spriteCtx.clearRect(0, 0, 32, 32);
-      grid.forEach((row, y) => {
-        for (let x = 0; x < row.length; x++) {
-          const ch = row[x];
-          if (palette[ch]) {
-            spriteCtx.fillStyle = palette[ch];
-            spriteCtx.fillRect(x, y, 1, 1);
-          }
-        }
-      });
-    }
-
-    function loadPixelCharacterFromImage() {
-      drawFallbackPixelCharacter();
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => {
-        try {
-          // 一旦 32x32 に縮小してドット絵化
-          const off = document.createElement("canvas");
-          off.width = 32;
-          off.height = 32;
-          const octx = off.getContext("2d");
-          octx.imageSmoothingEnabled = false;
-          octx.drawImage(img, 0, 0, 32, 32);
-
-          const data = octx.getImageData(0, 0, 32, 32);
-          const d = data.data;
-          // 緑背景（グリーンバック）ピクセルを透過処理
-          for (let i = 0; i < d.length; i += 4) {
-            const r = d[i];
-            const g = d[i + 1];
-            const b = d[i + 2];
-            if (g > 155 && r < 145 && b < 145) {
-              d[i + 3] = 0;
-            }
-          }
-          octx.putImageData(data, 0, 0);
-          spriteCtx.clearRect(0, 0, 32, 32);
-          spriteCtx.drawImage(off, 0, 0);
-        } catch (_) {
-          drawFallbackPixelCharacter();
-        }
-      };
-      img.src = "Rei2.jpg";
-    }
-
-    const roamState = {
-      enabled: true,
-      x: 70,
-      y: 130,
-      vx: 1.35,
-      vy: 0.95,
-      phase: 0,
-      boostTimer: 0
-    };
-
-    function triggerCharExcitement() {
-      if (!roamState.enabled) return;
-      roamState.boostTimer = 45;
-      roamingCharEl.classList.remove("excited");
-      void roamingCharEl.offsetWidth;
-      roamingCharEl.classList.add("excited");
-    }
-
-    function stepRoamingCharacter() {
-      if (roamState.enabled) {
-        const maxX = Math.max(20, window.innerWidth - 96);
-        const maxY = Math.max(20, window.innerHeight - 96);
-        const speedMul = roamState.boostTimer > 0 ? 2.1 : 1.0;
-        if (roamState.boostTimer > 0) roamState.boostTimer -= 1;
-
-        roamState.x += roamState.vx * speedMul;
-        roamState.y += roamState.vy * speedMul;
-        roamState.phase += 0.08 * speedMul;
-
-        if (roamState.x <= 12) {
-          roamState.x = 12;
-          roamState.vx = Math.abs(roamState.vx);
-        } else if (roamState.x >= maxX) {
-          roamState.x = maxX;
-          roamState.vx = -Math.abs(roamState.vx);
-        }
-
-        if (roamState.y <= 12) {
-          roamState.y = 12;
-          roamState.vy = Math.abs(roamState.vy);
-        } else if (roamState.y >= maxY) {
-          roamState.y = maxY;
-          roamState.vy = -Math.abs(roamState.vy);
-        }
-
-        const bobY = Math.sin(roamState.phase) * 7;
-        const tiltDeg = Math.sin(roamState.phase * 0.7) * 7;
-        const flipX = roamState.vx < 0 ? -1 : 1;
-
-        roamingCharEl.style.transform = `translate3d(${Math.round(roamState.x)}px, ${Math.round(roamState.y + bobY)}px, 0)`;
-        roamingCharEl.querySelector(".roaming-char-inner").style.transform = `scaleX(${flipX}) rotate(${tiltDeg.toFixed(1)}deg)`;
-      }
-      requestAnimationFrame(stepRoamingCharacter);
-    }
-
-    function setCharacterEnabled(nextVal) {
-      roamState.enabled = nextVal;
-      roamLayer.classList.toggle("hidden", !roamState.enabled);
-      const label = roamState.enabled ? "✨ キャラ演出：ON" : "💤 キャラ演出：OFF";
-      const cBtn1 = document.getElementById("charToggleBtn");
-      const cBtn2 = document.getElementById("gameCharToggleBtn");
-      if (cBtn1) cBtn1.textContent = label;
-      if (cBtn2) cBtn2.textContent = label;
-    }
-
-    document.getElementById("charToggleBtn").addEventListener("click", () => setCharacterEnabled(!roamState.enabled));
-    document.getElementById("gameCharToggleBtn").addEventListener("click", () => setCharacterEnabled(!roamState.enabled));
-
-    // =========================================
-    // チンチロゲームロジック
+    // チンチロゲームロジック（ラウンド制・最終勝敗判定）
     // =========================================
     const PIP_PATTERNS = {
       1: [4],
@@ -1313,7 +1217,6 @@
       6: [0, 2, 3, 5, 6, 8]
     };
 
-    // 正面から見やすく視認性を高めた角度（横面が混ざりにくい設定）
     const FACE_BASE_ANGLES = {
       1: { x: -8,  y: 4,   z: 0 },
       2: { x: 82,  y: 0,   z: 4 },
@@ -1325,13 +1228,15 @@
 
     const state = {
       players: [
-        { id: 1, name: "Ruki", points: 1000, hand: null, statusText: "待機中" },
-        { id: 2, name: "零生", points: 1000, hand: null, statusText: "待機中" }
+        { id: 1, name: "Ruki", points: 1000, startPoints: 1000, hand: null, statusText: "待機中" },
+        { id: 2, name: "零生", points: 1000, startPoints: 1000, hand: null, statusText: "待機中" }
       ],
+      currentRound: 1,
+      maxRounds: 3,
       dealerIndex: 0,
       turnIndex: 0,
       rollsUsed: 0,
-      phase: "idle",
+      phase: "idle", // "idle" | "rolling" | "decided" | "result" | "finished"
       isAnimating: false,
       dice: [4, 5, 6],
       rotations: [
@@ -1347,10 +1252,13 @@
       playerNameInput: document.getElementById("playerNameInput"),
       initialPointsInput: document.getElementById("initialPointsInput"),
       baseBetInput: document.getElementById("baseBetInput"),
+      maxRoundsInput: document.getElementById("maxRoundsInput"),
       addPlayerBtn: document.getElementById("addPlayerBtn"),
       startRoundBtn: document.getElementById("startRoundBtn"),
       resetAllBtn: document.getElementById("resetAllBtn"),
       statusStrip: document.getElementById("statusStrip"),
+      roundProgressBadge: document.getElementById("roundProgressBadge"),
+      standingsRoundInfo: document.getElementById("standingsRoundInfo"),
       roundBadge: document.getElementById("roundBadge"),
       turnRoleText: document.getElementById("turnRoleText"),
       turnActorText: document.getElementById("turnActorText"),
@@ -1364,8 +1272,18 @@
       rollCounter: document.getElementById("rollCounter"),
       standingsList: document.getElementById("standingsList"),
       rotateDealerBtn: document.getElementById("rotateDealerBtn"),
-      yakuGrid: document.getElementById("yakuGrid")
+      yakuGrid: document.getElementById("yakuGrid"),
+      finalResultPanel: document.getElementById("finalResultPanel"),
+      finalRoundCaption: document.getElementById("finalRoundCaption"),
+      winnerNameText: document.getElementById("winnerNameText"),
+      finalRankList: document.getElementById("finalRankList"),
+      playAgainBtn: document.getElementById("playAgainBtn")
     };
+
+    function getConfiguredMaxRounds() {
+      const n = Math.floor(Number(el.maxRoundsInput.value) || 3);
+      return Math.min(30, Math.max(1, n));
+    }
 
     function renderDiceReadout() {
       el.diceReadoutStrip.innerHTML = "";
@@ -1497,6 +1415,50 @@
       return state.players[idx] || null;
     }
 
+    function renderFinalStandings() {
+      const sorted = [...state.players]
+        .map((p, origIdx) => ({ ...p, origIdx }))
+        .sort((a, b) => b.points - a.points);
+
+      const topScore = sorted[0] ? sorted[0].points : 0;
+      const champions = sorted.filter((p) => p.points === topScore);
+
+      el.finalRoundCaption.textContent = `全 ${state.maxRounds} ラウンド終了`;
+      if (champions.length > 1) {
+        el.winnerNameText.textContent = `🏆 ${champions.map((c) => c.name).join(" ＆ ")}（同点1位・${topScore.toLocaleString()} PT）`;
+      } else if (champions.length === 1) {
+        el.winnerNameText.textContent = `🏆 ${champions[0].name}（${topScore.toLocaleString()} PT）`;
+      }
+
+      el.finalRankList.innerHTML = "";
+      let currentRank = 1;
+      sorted.forEach((p, idx) => {
+        if (idx > 0 && p.points < sorted[idx - 1].points) {
+          currentRank = idx + 1;
+        }
+        const diff = p.points - p.startPoints;
+        const diffClass = diff > 0 ? "delta-pos" : diff < 0 ? "delta-neg" : "delta-zero";
+        const diffText = diff > 0 ? `+${diff.toLocaleString()} PT` : `${diff.toLocaleString()} PT`;
+
+        const row = document.createElement("div");
+        row.className = `rank-row ${currentRank === 1 ? "rank-1" : ""}`;
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="rank-badge">${currentRank}位</span>
+            <strong>${escapeHtml(p.name)}</strong>
+            ${p.origIdx === state.dealerIndex ? `<span class="badge-dealer">最終親</span>` : ""}
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span class="${diffClass}">(${diffText})</span>
+            <span class="player-pts">${p.points.toLocaleString()} PT</span>
+          </div>
+        `;
+        el.finalRankList.appendChild(row);
+      });
+
+      el.finalResultPanel.classList.add("visible");
+    }
+
     function settleRound() {
       const dealer = state.players[state.dealerIndex];
       if (!dealer) return;
@@ -1539,13 +1501,22 @@
         logs.push(`${child.name}（${cHand.label}：${sign}${childDelta}pt / ${multLabel}）`);
       });
 
-      state.phase = "result";
       highlightYakuCard(null);
-      state.resultSummary = `親 ${dealer.name}【${dHand.label}】 対 ${logs.join(" ・ ")}`;
-      triggerCharExcitement();
+      state.resultSummary = `第${state.currentRound}ラウンド精算：親 ${dealer.name}【${dHand.label}】 対 ${logs.join(" ・ ")}`;
+
+      if (state.currentRound >= state.maxRounds) {
+        state.phase = "finished";
+        renderFinalStandings();
+      } else {
+        state.phase = "result";
+      }
     }
 
     function render() {
+      const roundLabel = `ROUND ${state.currentRound} / ${state.maxRounds}`;
+      el.roundProgressBadge.textContent = roundLabel;
+      el.standingsRoundInfo.textContent = roundLabel;
+
       el.statusStrip.innerHTML = "";
       state.players.forEach((p, idx) => {
         const chip = document.createElement("div");
@@ -1561,33 +1532,42 @@
       const dealer = state.players[state.dealerIndex];
       const current = getCurrentPlayer();
 
-      el.roundBadge.textContent = state.phase === "idle" ? "STANDBY" : state.phase.toUpperCase();
+      el.roundBadge.textContent =
+        state.phase === "idle" ? "STANDBY" :
+        state.phase === "finished" ? "FINAL" :
+        state.phase.toUpperCase();
 
       if (state.phase === "idle") {
         el.turnRoleText.textContent = dealer ? "DEALER READY" : "READY";
         el.turnActorText.textContent = dealer ? `${dealer.name}（親）` : "参加者を追加してください";
         el.outcomeTitle.textContent = "勝負開始";
-        el.outcomeSub.textContent = "「ゲーム開始 / 新ラウンド」または「ダイスを振る」で開始できます";
+        el.outcomeSub.textContent = `全${state.maxRounds}ラウンドで勝負します。「ゲーム開始 / 1ラウンド目から」または「ダイスを振る」を押してください`;
         el.rollDiceBtn.disabled = state.players.length < 2 || state.isAnimating;
         el.nextPlayerBtn.disabled = true;
+        el.nextPlayerBtn.textContent = "次のプレイヤー";
       } else if (state.phase === "rolling" || state.phase === "decided") {
         const isDealerTurn = current && current.id === dealer.id;
         el.turnRoleText.textContent = isDealerTurn ? "DEALER'S TURN" : "CHALLENGER'S TURN";
         el.turnActorText.textContent = current ? current.name : "";
         el.rollDiceBtn.disabled = state.phase !== "rolling" || state.isAnimating;
         el.nextPlayerBtn.disabled = state.phase !== "decided" || state.isAnimating;
+        el.nextPlayerBtn.textContent = "次のプレイヤー";
       } else if (state.phase === "result") {
-        el.turnRoleText.textContent = "ROUND COMPLETE";
+        el.turnRoleText.textContent = `ROUND ${state.currentRound} COMPLETE`;
         el.turnActorText.textContent = "精算完了";
-        el.outcomeTitle.textContent = "ラウンド結果";
+        el.outcomeTitle.textContent = `第${state.currentRound}ラウンド結果`;
         el.outcomeSub.textContent = state.resultSummary;
         el.rollDiceBtn.disabled = true;
         el.nextPlayerBtn.disabled = false;
-        el.nextPlayerBtn.textContent = "次のラウンドへ";
-      }
-
-      if (state.phase !== "result") {
-        el.nextPlayerBtn.textContent = "次のプレイヤー";
+        el.nextPlayerBtn.textContent = `第${state.currentRound + 1}ラウンドへ`;
+      } else if (state.phase === "finished") {
+        el.turnRoleText.textContent = "ALL ROUNDS FINISHED";
+        el.turnActorText.textContent = "ゲーム終了";
+        el.outcomeTitle.textContent = `全${state.maxRounds}ラウンド終了！`;
+        el.outcomeSub.textContent = state.resultSummary;
+        el.rollDiceBtn.disabled = true;
+        el.nextPlayerBtn.disabled = true;
+        el.nextPlayerBtn.textContent = "ラウンド終了";
       }
 
       el.rollCounter.textContent = `ROLL ${state.rollsUsed} / 3`;
@@ -1607,7 +1587,7 @@
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <div class="player-pts">${p.points.toLocaleString()} PT</div>
-            ${state.players.length > 2 ? `<button class="remove-btn" data-id="${p.id}">削除</button>` : ""}
+            ${state.players.length > 2 && state.phase === "idle" ? `<button class="remove-btn" data-id="${p.id}">削除</button>` : ""}
           </div>
         `;
         el.standingsList.appendChild(card);
@@ -1619,7 +1599,7 @@
           if (state.players.length <= 2) return;
           state.players = state.players.filter((p) => p.id !== id);
           state.dealerIndex = state.dealerIndex % state.players.length;
-          startNewRound();
+          render();
         });
       });
     }
@@ -1632,11 +1612,28 @@
         .replace(/"/g, "&quot;");
     }
 
-    function startNewRound() {
+    function startFullMatch() {
       if (state.players.length < 2) {
         alert("2人以上のプレイヤーが必要です。");
         return;
       }
+      const initPts = Math.max(0, Number(el.initialPointsInput.value) || 1000);
+      state.maxRounds = getConfiguredMaxRounds();
+      state.currentRound = 1;
+      state.dealerIndex = 0;
+      state.finalResultPanel.classList.remove("visible");
+
+      state.players.forEach((p) => {
+        p.startPoints = initPts;
+        p.points = initPts;
+        p.hand = null;
+        p.statusText = "待機中";
+      });
+
+      beginRoundTurnState();
+    }
+
+    function beginRoundTurnState() {
       state.players.forEach((p) => {
         p.hand = null;
         p.statusText = "待機中";
@@ -1649,7 +1646,7 @@
       highlightYakuCard(null);
 
       const current = getCurrentPlayer();
-      el.outcomeTitle.textContent = "勝負開始";
+      el.outcomeTitle.textContent = `第${state.currentRound}ラウンド開始`;
       el.outcomeSub.textContent = `${current.name} の番です。役が出るまで振れます（最大3回）`;
       render();
     }
@@ -1662,6 +1659,7 @@
         id: nextId,
         name,
         points: initPts,
+        startPoints: initPts,
         hand: null,
         statusText: "待機中"
       });
@@ -1669,27 +1667,32 @@
       render();
     });
 
-    el.startRoundBtn.addEventListener("click", startNewRound);
+    el.startRoundBtn.addEventListener("click", startFullMatch);
+    el.playAgainBtn.addEventListener("click", startFullMatch);
 
     el.resetAllBtn.addEventListener("click", () => {
       const initPts = Math.max(100, Number(el.initialPointsInput.value) || 1000);
+      state.maxRounds = getConfiguredMaxRounds();
+      state.currentRound = 1;
       state.players = [
-        { id: 1, name: "Ruki", points: initPts, hand: null, statusText: "待機中" },
-        { id: 2, name: "零生", points: initPts, hand: null, statusText: "待機中" }
+        { id: 1, name: "Ruki", points: initPts, startPoints: initPts, hand: null, statusText: "待機中" },
+        { id: 2, name: "零生", points: initPts, startPoints: initPts, hand: null, statusText: "待機中" }
       ];
       state.dealerIndex = 0;
       state.turnIndex = 0;
       state.rollsUsed = 0;
       state.phase = "idle";
       state.isAnimating = false;
+      state.resultSummary = "";
+      el.finalResultPanel.classList.remove("visible");
       highlightYakuCard(null);
       render();
     });
 
     el.rollDiceBtn.addEventListener("click", () => {
-      if (state.isAnimating) return;
+      if (state.isAnimating || state.phase === "finished") return;
       if (state.phase === "idle") {
-        startNewRound();
+        startFullMatch();
       }
       if (state.phase !== "rolling") return;
       const current = getCurrentPlayer();
@@ -1697,7 +1700,6 @@
 
       state.isAnimating = true;
       state.rollsUsed += 1;
-      triggerCharExcitement();
 
       const newDice = [
         Math.floor(Math.random() * 6) + 1,
@@ -1742,7 +1744,6 @@
           state.phase = "decided";
           el.outcomeTitle.textContent = `役目：${hand.label}`;
           el.outcomeSub.textContent = hand.detail;
-          triggerCharExcitement();
         } else if (state.rollsUsed >= 3) {
           current.hand = hand;
           current.statusText = "目なし（3回終了）";
@@ -1761,9 +1762,17 @@
 
     el.nextPlayerBtn.addEventListener("click", () => {
       if (state.isAnimating) return;
+
       if (state.phase === "result") {
-        state.dealerIndex = (state.dealerIndex + 1) % state.players.length;
-        startNewRound();
+        if (state.currentRound < state.maxRounds) {
+          state.currentRound += 1;
+          state.dealerIndex = (state.dealerIndex + 1) % state.players.length;
+          beginRoundTurnState();
+        } else {
+          state.phase = "finished";
+          renderFinalStandings();
+          render();
+        }
         return;
       }
 
@@ -1786,7 +1795,7 @@
     });
 
     el.rotateDealerBtn.addEventListener("click", () => {
-      if (state.players.length === 0 || state.isAnimating) return;
+      if (state.players.length === 0 || state.isAnimating || state.phase === "finished") return;
       state.dealerIndex = (state.dealerIndex + 1) % state.players.length;
       render();
     });
@@ -1815,13 +1824,13 @@
         narration: "ピンゾロは3倍、ゾロ目とシゴロは2倍、通常の目は1倍です。1・2・3のヒフミはマイナス2倍のペナルティとなります。"
       },
       {
-        title: "第3章：勝敗とポイント精算",
+        title: "第3章：ラウンド数と最終勝敗",
         startSec: 16,
         endSec: 24,
         subtitleLines: [
-          "基本掛けポイント×倍率で精算。同点は親勝ち、ヒフミは2倍払い。"
+          "設定した総ラウンド終了時の持ち点で勝敗と順位が確定します。"
         ],
-        narration: "強い役を出した側が、基本掛けポイントに倍率を掛けたポイントを獲得します。同点の場合は親の勝ちです。"
+        narration: "設定した総ラウンド数が終わるとゲーム終了となり、その時点の持ち点で勝敗と順位が明確になります。"
       }
     ];
     const TOTAL_DURATION = 24;
@@ -2021,13 +2030,13 @@
 
         rCtx.fillStyle = "#fff0ad";
         rCtx.font = "bold 23px 'Noto Serif JP', serif";
-        rCtx.fillText("精算計算式：基本掛けポイント × 倍率", w / 2, 206, 630);
+        rCtx.fillText("最終ラウンド終了時の持ち点で勝敗決定", w / 2, 206, 630);
 
         rCtx.fillStyle = "#f8f5ec";
         rCtx.font = "19px 'Noto Serif JP', serif";
-        rCtx.fillText("・役の強さが高いプレイヤーがポイントを獲得", w / 2, 250, 630);
-        rCtx.fillText("・同点の場合は「親」の勝利となります", w / 2, 286, 630);
-        rCtx.fillText("・ヒフミを出した場合は相手へ2倍支払い", w / 2, 322, 630);
+        rCtx.fillText("・基本掛けポイント × 倍率 で毎ラウンド精算", w / 2, 250, 630);
+        rCtx.fillText("・設定した総ラウンド数終了時点で最多ポイントが優勝", w / 2, 286, 630);
+        rCtx.fillText("・終了後は順位・増減ポイント・再戦ボタンを表示", w / 2, 322, 630);
       }
 
       const barH = ch.subtitleLines.length > 1 ? 74 : 56;
@@ -2152,8 +2161,6 @@
     });
 
     // 初期化
-    loadPixelCharacterFromImage();
-    requestAnimationFrame(stepRoamingCharacter);
     initDiceDOM();
     render();
     renderRuleMovieFrame(0);
