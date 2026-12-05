@@ -162,18 +162,12 @@
 
     .settings-grid {
       display: grid;
-      grid-template-columns: 1.8fr 1fr 1fr 0.9fr;
+      grid-template-columns: 2fr 1fr;
       gap: 14px;
       margin-bottom: 14px;
     }
 
-    @media (max-width: 860px) {
-      .settings-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       .settings-grid {
         grid-template-columns: 1fr;
       }
@@ -410,7 +404,6 @@
       margin-bottom: 10px;
     }
 
-    /* 中央揃えで3つのダイスを均等に収める器 */
     .gold-bowl-wrap {
       position: relative;
       display: flex;
@@ -562,7 +555,6 @@
         0 0 6px rgba(220, 38, 38, 0.35);
     }
 
-    /* 縦方向に中央揃えで整列する役目・出目バナー */
     .outcome-ribbon {
       width: 100%;
       max-width: 560px;
@@ -610,7 +602,7 @@
       gap: 10px;
     }
 
-    /* Standings */
+    /* Standings / 倍率一覧 */
     .standings-list {
       display: flex;
       flex-direction: column;
@@ -645,15 +637,25 @@
     .player-sub {
       font-size: 0.76rem;
       color: var(--gold-bright);
-      opacity: 0.82;
+      opacity: 0.85;
       margin-top: 2px;
     }
 
-    .player-pts {
-      font-family: "Cinzel", serif;
-      font-size: 1.12rem;
-      font-weight: 700;
+    .player-mult {
+      font-family: "Cinzel", "Noto Serif JP", serif;
+      font-size: 1.05rem;
+      font-weight: 900;
       color: var(--gold-bright);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .player-mult.penalty {
+      color: #fca5a5;
+      background: rgba(220, 38, 38, 0.18);
+      border-color: rgba(248, 113, 113, 0.45);
     }
 
     .remove-btn {
@@ -664,7 +666,7 @@
       color: var(--text-muted);
     }
 
-    /* 最終結果（勝敗・順位）パネル */
+    /* 勝負結果（倍率判定）パネル */
     .final-result-panel {
       display: none;
       margin-bottom: 20px;
@@ -698,7 +700,7 @@
     }
 
     .winner-name {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: #ffffff;
       text-shadow: 0 0 16px rgba(212, 175, 55, 0.5);
@@ -741,24 +743,6 @@
     .rank-row.rank-1 .rank-badge {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
       color: #181104;
-    }
-
-    .delta-pos {
-      color: #4ade80;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .delta-neg {
-      color: #f87171;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .delta-zero {
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.85rem;
     }
 
     /* Yaku / Hand Rankings */
@@ -949,7 +933,7 @@
         <div class="chapter-pills" id="chapterPills">
           <button class="chapter-pill active" data-chapter="0">① 基本の流れ・最大3回</button>
           <button class="chapter-pill" data-chapter="1">② 役目と倍率（強い順）</button>
-          <button class="chapter-pill" data-chapter="2">③ 勝敗とポイント精算</button>
+          <button class="chapter-pill" data-chapter="2">③ 倍率勝負の勝敗判定</button>
         </div>
 
         <div class="video-stage-box">
@@ -978,21 +962,21 @@
 
         <div class="rule-notes-grid">
           <div class="rule-note-card">
-            <h3>1. 親と子の順番</h3>
+            <h3>1. 3回ロールのルール</h3>
             <p>
-              「親（DEALER）」と「子（CHALLENGER）」に分かれ、3つのサイコロを器に振ります。各プレイヤーは役が出るまで最大3回まで振り直しが可能です。
+              3つのサイコロを器に振り、役が出るまで最大3回まで振り直しが可能です。
             </p>
           </div>
           <div class="rule-note-card">
             <h3>2. 役目の強さと倍率</h3>
             <p>
-              ピンゾロ（1-1-1 / 3倍）＞ ゾロ目（6〜2 / 2倍）＞ シゴロ（4-5-6 / 2倍）＞ 通常の目（ペア以外の数字 / 1倍）＞ 目なし ＞ ヒフミ（1-2-3 / -2倍）の順です。
+              ピンゾロ（3倍）＞ ゾロ目（6〜2 / 2倍）＞ シゴロ（2倍）＞ 通常の目（1倍）＞ 目なし ＞ ヒフミ（-2倍）の順で強さを競います。
             </p>
           </div>
           <div class="rule-note-card">
-            <h3>3. 1ラウンド勝負と最終勝敗</h3>
+            <h3>3. 倍率勝負制（1ラウンド）</h3>
             <p>
-              1ラウンド制で勝負し、ラウンド終了時の持ち点（PT）によって順位と勝敗が確定します。
+              ポイント制ではなく、1ラウンドで確定した役目・倍率の強さで勝敗を決めます（同点の場合は親の勝利）。
             </p>
           </div>
         </div>
@@ -1004,21 +988,13 @@
       <!-- 上段：参加者・ラウンド設定 -->
       <section class="panel settings-panel">
         <div class="panel-title">
-          <span>TABLE SETTINGS / 参加者設定</span>
+          <span>TABLE SETTINGS / 参加者設定（倍率勝負制）</span>
           <span class="round-pill" id="roundProgressBadge">ROUND 1 / 1</span>
         </div>
         <div class="settings-grid">
           <div class="field">
             <label for="playerNameInput">プレイヤー名</label>
             <input id="playerNameInput" type="text" placeholder="例：PLAYER 2" maxlength="16" />
-          </div>
-          <div class="field">
-            <label for="initialPointsInput">初期ポイント</label>
-            <input id="initialPointsInput" type="number" value="1000" min="100" step="100" />
-          </div>
-          <div class="field">
-            <label for="baseBetInput">基本掛けポイント</label>
-            <input id="baseBetInput" type="number" value="100" min="10" step="10" />
           </div>
           <div class="field">
             <label for="maxRoundsInput">ラウンド数（1固定）</label>
@@ -1034,23 +1010,23 @@
 
         <div id="statusStrip" class="status-strip"></div>
         <p class="helper-note">
-          1ラウンド固定で勝負します。「+ プレイヤーを追加」で対戦相手を追加すると親と子のポイント精算も行えます。ポイントはアプリ内のゲーム仮想ポイントです。
+          1ラウンド固定・倍率勝負制です。確定した役目と倍率（3倍 / 2倍 / 1倍 / -2倍）の強さで勝敗を決めます。
         </p>
       </section>
 
-      <!-- ラウンド終了時の勝敗・順位パネル -->
+      <!-- ラウンド終了時の勝敗・倍率結果パネル -->
       <section class="panel final-result-panel" id="finalResultPanel">
         <div class="panel-title">
-          <span>FINAL STANDINGS / 最終結果・勝敗発表</span>
+          <span>FINAL RESULT / 倍率勝負結果</span>
           <span id="finalRoundCaption" style="font-size: 0.78rem; color: var(--gold-bright);">1ラウンド終了</span>
         </div>
         <div class="winner-banner">
-          <div class="winner-label">WINNER / 勝者</div>
+          <div class="winner-label">MULTIPLIER BATTLE RESULT</div>
           <div class="winner-name" id="winnerNameText">---</div>
         </div>
         <div class="rank-list" id="finalRankList"></div>
         <div class="action-row" style="margin-bottom: 0;">
-          <button id="playAgainBtn" class="btn-gold">↺ 同じ設定でもう1戦遊ぶ</button>
+          <button id="playAgainBtn" class="btn-gold">↺ もう1戦勝負する</button>
         </div>
       </section>
 
@@ -1089,10 +1065,10 @@
           </div>
         </section>
 
-        <!-- 右：スコア一覧 -->
+        <!-- 右：プレイヤー役目・倍率一覧 -->
         <section class="panel">
           <div class="panel-title">
-            <span>PLAYER STANDINGS / スコア</span>
+            <span>PLAYER HANDS / 役目・倍率</span>
             <span id="standingsRoundInfo" style="font-size: 0.74rem; color: var(--text-muted);">ROUND 1 / 1</span>
           </div>
           <div id="standingsList" class="standings-list"></div>
@@ -1113,7 +1089,7 @@
               <span class="yaku-mult">3倍</span>
             </div>
             <div class="yaku-ex">出目：【 1 ・ 1 ・ 1 】</div>
-            <div class="yaku-desc">最強の役。基本掛けポイントの3倍を獲得します。</div>
+            <div class="yaku-desc">最強の役。3倍の倍率で勝負を制します。</div>
           </div>
 
           <div class="yaku-card" data-yaku="zorome">
@@ -1122,7 +1098,7 @@
               <span class="yaku-mult">2倍</span>
             </div>
             <div class="yaku-ex">出目：【 2〜6 の3つ揃い 】</div>
-            <div class="yaku-desc">6ゾロが最も強く、数字が大きいほど上位。2倍精算。</div>
+            <div class="yaku-desc">6ゾロが最も強く、数字が大きいほど上位。2倍役。</div>
           </div>
 
           <div class="yaku-card" data-yaku="shigoro">
@@ -1131,7 +1107,7 @@
               <span class="yaku-mult">2倍</span>
             </div>
             <div class="yaku-ex">出目：【 4 ・ 5 ・ 6 】</div>
-            <div class="yaku-desc">順目の上位役。即確定し、2倍精算となります。</div>
+            <div class="yaku-desc">順目の上位役。即確定し、2倍役となります。</div>
           </div>
 
           <div class="yaku-card" data-yaku="point">
@@ -1140,13 +1116,13 @@
               <span class="yaku-mult">1倍</span>
             </div>
             <div class="yaku-ex">出目：【 同じ目2つ ＋ 残り1つ 】</div>
-            <div class="yaku-desc">残った1つの数字（6の目〜1の目）の強さで勝負。</div>
+            <div class="yaku-desc">残った1つの数字（6の目〜1の目）の強さで勝負。1倍役。</div>
           </div>
 
           <div class="yaku-card" data-yaku="none">
             <div class="yaku-top">
               <span class="yaku-name">5. 目なし</span>
-              <span class="yaku-mult">1倍敗北</span>
+              <span class="yaku-mult">役なし</span>
             </div>
             <div class="yaku-ex">出目：【 3回振って役なし 】</div>
             <div class="yaku-desc">3投以内に役が出ないと目なし確定。</div>
@@ -1158,7 +1134,7 @@
               <span class="yaku-mult penalty">-2倍</span>
             </div>
             <div class="yaku-ex">出目：【 1 ・ 2 ・ 3 】</div>
-            <div class="yaku-desc">最弱の役。即負けとなり、2倍払いのペナルティ。</div>
+            <div class="yaku-desc">最弱の役。-2倍の不利な倍率となります。</div>
           </div>
         </div>
       </section>
@@ -1186,7 +1162,7 @@
       });
 
       // =========================================
-      // チンチロゲームロジック（1ラウンド固定・零生のみ初期配置）
+      // チンチロゲームロジック（ポイント制廃止・倍率勝負制・1ラウンド固定）
       // =========================================
       const PIP_PATTERNS = {
         1: [4],
@@ -1210,14 +1186,14 @@
 
       const state = {
         players: [
-          { id: 1, name: "零生", points: 1000, startPoints: 1000, hand: null, statusText: "待機中" }
+          { id: 1, name: "零生", hand: null, statusText: "待機中" }
         ],
         currentRound: 1,
         maxRounds: MAX_ROUNDS,
         dealerIndex: 0,
         turnIndex: 0,
         rollsUsed: 0,
-        phase: "idle",
+        phase: "idle", // "idle" | "rolling" | "decided" | "finished"
         isAnimating: false,
         dice: [4, 5, 6],
         rotations: [
@@ -1225,14 +1201,11 @@
           Object.assign({}, FACE_BASE_ANGLES[5]),
           Object.assign({}, FACE_BASE_ANGLES[6])
         ],
-        baseBet: 100,
         resultSummary: ""
       };
 
       const el = {
         playerNameInput: document.getElementById("playerNameInput"),
-        initialPointsInput: document.getElementById("initialPointsInput"),
-        baseBetInput: document.getElementById("baseBetInput"),
         maxRoundsInput: document.getElementById("maxRoundsInput"),
         addPlayerBtn: document.getElementById("addPlayerBtn"),
         startRoundBtn: document.getElementById("startRoundBtn"),
@@ -1259,6 +1232,16 @@
         finalRankList: document.getElementById("finalRankList"),
         playAgainBtn: document.getElementById("playAgainBtn")
       };
+
+      function formatMultiplierBadge(hand) {
+        if (!hand) return { text: "倍率：-", isPenalty: false };
+        if (hand.type === "none") return { text: "役なし", isPenalty: false };
+        const sign = hand.multiplier < 0 ? "" : "";
+        return {
+          text: `${sign}${hand.multiplier}倍`,
+          isPenalty: hand.multiplier < 0
+        };
+      }
 
       function createFaceElement(faceValue) {
         const face = document.createElement("div");
@@ -1340,22 +1323,22 @@
         const key = sorted.join("-");
 
         if (a === 1 && b === 1 && c === 1) {
-          return { type: "pinzoro", rank: 100, multiplier: 3, label: "ピンゾロ（3倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 最強の役！` };
+          return { type: "pinzoro", rank: 100, multiplier: 3, label: "ピンゾロ（3倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 最強の3倍役！` };
         }
         if (a === b && b === c) {
-          return { type: "zorome", rank: 80 + a, multiplier: 2, label: `${a}のゾロ目（2倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— ゾロ目確定！` };
+          return { type: "zorome", rank: 80 + a, multiplier: 2, label: `${a}のゾロ目（2倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— 2倍役確定！` };
         }
         if (key === "4-5-6") {
-          return { type: "shigoro", rank: 70, multiplier: 2, label: "シゴロ（2倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 順目確定！` };
+          return { type: "shigoro", rank: 70, multiplier: 2, label: "シゴロ（2倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 2倍役確定！` };
         }
         if (key === "1-2-3") {
-          return { type: "hifumi", rank: 0, multiplier: -2, label: "ヒフミ（-2倍）", detail: `出目【 ${dice.join(" ・ ")} 】— 2倍払いペナルティ` };
+          return { type: "hifumi", rank: 0, multiplier: -2, label: "ヒフミ（-2倍）", detail: `出目【 ${dice.join(" ・ ")} 】— -2倍の不利な役` };
         }
         if (a === b) {
-          return { type: "point", rank: 10 + c, multiplier: 1, label: `${c}の目（1倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— 役確定` };
+          return { type: "point", rank: 10 + c, multiplier: 1, label: `${c}の目（1倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— 1倍役確定` };
         }
         if (b === c) {
-          return { type: "point", rank: 10 + a, multiplier: 1, label: `${a}の目（1倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— 役確定` };
+          return { type: "point", rank: 10 + a, multiplier: 1, label: `${a}の目（1倍）`, detail: `出目【 ${dice.join(" ・ ")} 】— 1倍役確定` };
         }
         return { type: "none", rank: -1, multiplier: 0, label: "目なし", detail: `出目【 ${dice.join(" ・ ")} 】— 役なし` };
       }
@@ -1375,48 +1358,57 @@
         return state.players[idx] || null;
       }
 
-      function renderFinalStandings() {
+      function renderMultiplierBattleResult() {
+        const dealer = state.players[state.dealerIndex];
         const sorted = [...state.players]
-          .map((p, origIdx) => Object.assign({}, p, { origIdx }))
-          .sort((a, b) => b.points - a.points);
+          .map((p, origIdx) => ({
+            ...p,
+            origIdx,
+            rankVal: p.hand ? p.hand.rank : -1,
+            multVal: p.hand ? p.hand.multiplier : 0
+          }))
+          .sort((a, b) => {
+            if (b.rankVal !== a.rankVal) return b.rankVal - a.rankVal;
+            if (a.origIdx === state.dealerIndex) return -1; // 同点は親優先
+            if (b.origIdx === state.dealerIndex) return 1;
+            return 0;
+          });
 
-        const topScore = sorted[0] ? sorted[0].points : 0;
-        const champions = sorted.filter((p) => p.points === topScore);
+        el.finalRoundCaption.textContent = "1ラウンド終了（倍率勝負）";
 
-        el.finalRoundCaption.textContent = "1ラウンド終了";
         if (sorted.length === 1) {
           const p = sorted[0];
           const handLabel = p.hand ? p.hand.label : "目なし";
-          el.winnerNameText.textContent = `${p.name}（役目：${handLabel} / ${p.points.toLocaleString()} PT）`;
-        } else if (champions.length > 1) {
-          el.winnerNameText.textContent = `🏆 ${champions.map((c) => c.name).join(" ＆ ")}（同点1位・${topScore.toLocaleString()} PT）`;
-        } else if (champions.length === 1) {
-          el.winnerNameText.textContent = `🏆 ${champions[0].name}（${topScore.toLocaleString()} PT）`;
+          const m = formatMultiplierBadge(p.hand);
+          el.winnerNameText.textContent = `${p.name}：${handLabel}（${m.text}）`;
+          state.resultSummary = `${p.name} の確定役は ${handLabel}（${m.text}）です`;
+        } else {
+          const top = sorted[0];
+          const tied = sorted.filter((item) => item.rankVal === top.rankVal);
+          if (tied.length > 1) {
+            const topMult = formatMultiplierBadge(top.hand).text;
+            el.winnerNameText.textContent = `🏆 ${tied.map((t) => t.name).join(" ＆ ")}（${top.hand ? top.hand.label : "目なし"} / ${topMult}）`;
+            state.resultSummary = `${tied.map((t) => t.name).join(" ＆ ")} が同格（${topMult}）で勝利！`;
+          } else {
+            const topMult = formatMultiplierBadge(top.hand).text;
+            el.winnerNameText.textContent = `🏆 ${top.name} 勝利（${top.hand ? top.hand.label : "目なし"} / ${topMult}）`;
+            state.resultSummary = `親 ${dealer.name}【${dealer.hand ? dealer.hand.label : "目なし"}】 vs ${top.name}【${top.hand ? top.hand.label : "目なし"}（${topMult}）】`;
+          }
         }
 
         el.finalRankList.innerHTML = "";
-        let currentRank = 1;
         sorted.forEach((p, idx) => {
-          if (idx > 0 && p.points < sorted[idx - 1].points) {
-            currentRank = idx + 1;
-          }
-          const diff = p.points - p.startPoints;
-          const diffClass = diff > 0 ? "delta-pos" : diff < 0 ? "delta-neg" : "delta-zero";
-          const diffText = diff > 0 ? `+${diff.toLocaleString()} PT` : `${diff.toLocaleString()} PT`;
-
+          const m = formatMultiplierBadge(p.hand);
           const row = document.createElement("div");
-          row.className = `rank-row ${currentRank === 1 ? "rank-1" : ""}`;
+          row.className = `rank-row ${idx === 0 ? "rank-1" : ""}`;
           row.innerHTML = `
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <span class="rank-badge">${currentRank}位</span>
+              <span class="rank-badge">${sorted.length === 1 ? "確定役" : `${idx + 1}位`}</span>
               <strong>${escapeHtml(p.name)}</strong>
-              <span style="font-size:0.78rem; color:var(--gold-bright);">役目：${escapeHtml(p.hand ? p.hand.label : p.statusText)}</span>
+              <span style="font-size:0.82rem; color:var(--gold-bright);">役目：${escapeHtml(p.hand ? p.hand.label : p.statusText)}</span>
               ${p.origIdx === state.dealerIndex ? `<span class="badge-dealer">親</span>` : ""}
             </div>
-            <div style="display:flex; align-items:center; gap:14px;">
-              <span class="${diffClass}">(${diffText})</span>
-              <span class="player-pts">${p.points.toLocaleString()} PT</span>
-            </div>
+            <span class="player-mult ${m.isPenalty ? "penalty" : ""}">${escapeHtml(m.text)}</span>
           `;
           el.finalRankList.appendChild(row);
         });
@@ -1425,59 +1417,9 @@
       }
 
       function settleRound() {
-        const dealer = state.players[state.dealerIndex];
-        if (!dealer) return;
-
-        const dHand = dealer.hand || { type: "none", rank: -1, multiplier: 0, label: "目なし" };
-        const bet = Math.max(10, Number(el.baseBetInput.value) || state.baseBet);
-        state.baseBet = bet;
-
-        if (state.players.length === 1) {
-          state.resultSummary = `1ラウンド終了：${dealer.name}【${dHand.label}】 持ち点 ${dealer.points.toLocaleString()} PT`;
-          state.phase = "finished";
-          highlightYakuCard(null);
-          renderFinalStandings();
-          return;
-        }
-
-        const logs = [];
-        state.players.forEach((child, idx) => {
-          if (idx === state.dealerIndex) return;
-          const cHand = child.hand || { type: "none", rank: -1, multiplier: 0, label: "目なし" };
-
-          let childDelta = 0;
-          let multLabel = "1倍";
-
-          if (cHand.type === "hifumi" && dHand.type !== "hifumi") {
-            childDelta = -bet * 2;
-            multLabel = "2倍";
-          } else if (dHand.type === "hifumi" && cHand.type !== "hifumi") {
-            childDelta = bet * 2;
-            multLabel = "2倍";
-          } else if (cHand.rank > dHand.rank) {
-            const mult = Math.max(1, Math.abs(cHand.multiplier));
-            childDelta = bet * mult;
-            multLabel = `${mult}倍`;
-          } else if (cHand.rank < dHand.rank) {
-            const mult = Math.max(1, Math.abs(dHand.multiplier));
-            childDelta = -bet * mult;
-            multLabel = `${mult}倍`;
-          } else {
-            childDelta = -bet;
-            multLabel = "1倍";
-          }
-
-          child.points += childDelta;
-          dealer.points -= childDelta;
-
-          const sign = childDelta >= 0 ? "+" : "";
-          logs.push(`${child.name}（${cHand.label}：${sign}${childDelta}pt / ${multLabel}）`);
-        });
-
         highlightYakuCard(null);
-        state.resultSummary = `1ラウンド精算：親 ${dealer.name}【${dHand.label}】 対 ${logs.join(" ・ ")}`;
         state.phase = "finished";
-        renderFinalStandings();
+        renderMultiplierBattleResult();
       }
 
       function render() {
@@ -1488,12 +1430,13 @@
 
         el.statusStrip.innerHTML = "";
         state.players.forEach((p, idx) => {
+          const m = formatMultiplierBadge(p.hand);
           const chip = document.createElement("div");
           chip.className = "status-chip";
           chip.innerHTML = `
             <span>${escapeHtml(p.name)}</span>
             ${idx === state.dealerIndex ? `<span class="badge-dealer">DEALER</span>` : ""}
-            <strong style="color: var(--gold-bright);">${p.points.toLocaleString()} pt</strong>
+            <strong style="color: ${m.isPenalty ? "#fca5a5" : "var(--gold-bright)"};">${escapeHtml(m.text)}</strong>
           `;
           el.statusStrip.appendChild(chip);
         });
@@ -1510,7 +1453,7 @@
           el.turnRoleText.textContent = dealer ? "DEALER READY" : "READY";
           el.turnActorText.textContent = dealer ? `${dealer.name}（親）` : "参加者を追加してください";
           el.outcomeTitle.textContent = "勝負開始";
-          el.outcomeSub.textContent = "1ラウンド勝負です。「ゲーム開始」または「ダイスを振る」を押してください";
+          el.outcomeSub.textContent = "1ラウンド・倍率勝負制です。「ゲーム開始」または「ダイスを振る」を押してください";
           el.rollDiceBtn.disabled = state.players.length < 1 || state.isAnimating;
           el.nextPlayerBtn.disabled = true;
           el.nextPlayerBtn.textContent = "次のプレイヤー";
@@ -1520,15 +1463,15 @@
           el.turnActorText.textContent = current ? current.name : "";
           el.rollDiceBtn.disabled = state.phase !== "rolling" || state.isAnimating;
           el.nextPlayerBtn.disabled = state.phase !== "decided" || state.isAnimating;
-          el.nextPlayerBtn.textContent = state.players.length === 1 ? "ラウンド精算・結果へ" : "次のプレイヤー";
+          el.nextPlayerBtn.textContent = state.players.length === 1 ? "倍率勝負・結果へ" : "次のプレイヤー";
         } else if (state.phase === "finished") {
           el.turnRoleText.textContent = "ROUND 1 FINISHED";
-          el.turnActorText.textContent = "ラウンド終了";
+          el.turnActorText.textContent = "勝負確定";
           el.outcomeTitle.textContent = "1ラウンド終了！";
           el.outcomeSub.textContent = state.resultSummary;
           el.rollDiceBtn.disabled = true;
           el.nextPlayerBtn.disabled = true;
-          el.nextPlayerBtn.textContent = "ラウンド終了";
+          el.nextPlayerBtn.textContent = "勝負確定";
         }
 
         el.rollCounter.textContent = `ROLL ${state.rollsUsed} / 3`;
@@ -1536,6 +1479,7 @@
         el.standingsList.innerHTML = "";
         state.players.forEach((p, idx) => {
           const isCurrent = current && p.id === current.id && (state.phase === "rolling" || state.phase === "decided");
+          const m = formatMultiplierBadge(p.hand);
           const card = document.createElement("div");
           card.className = `player-card ${isCurrent ? "active-turn" : ""}`;
           card.innerHTML = `
@@ -1547,7 +1491,7 @@
               <div class="player-sub">役目：${escapeHtml(p.statusText)}</div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <div class="player-pts">${p.points.toLocaleString()} PT</div>
+              <span class="player-mult ${m.isPenalty ? "penalty" : ""}">${escapeHtml(m.text)}</span>
               ${state.players.length > 1 && state.phase === "idle" ? `<button class="remove-btn" data-id="${p.id}">削除</button>` : ""}
             </div>
           `;
@@ -1578,15 +1522,12 @@
           alert("プレイヤーが必要です。");
           return;
         }
-        const initPts = Math.max(0, Number(el.initialPointsInput.value) || 1000);
         state.currentRound = 1;
         state.maxRounds = MAX_ROUNDS;
         state.dealerIndex = 0;
         el.finalResultPanel.classList.remove("visible");
 
         state.players.forEach((p) => {
-          p.startPoints = initPts;
-          p.points = initPts;
           p.hand = null;
           p.statusText = "待機中";
         });
@@ -1599,20 +1540,17 @@
         highlightYakuCard(null);
 
         const current = getCurrentPlayer();
-        el.outcomeTitle.textContent = "1ラウンド勝負開始";
+        el.outcomeTitle.textContent = "倍率勝負開始";
         el.outcomeSub.textContent = `${current.name} の番です。役が出るまで振れます（最大3回）`;
         render();
       }
 
       el.addPlayerBtn.addEventListener("click", () => {
         const name = el.playerNameInput.value.trim() || `PLAYER ${state.players.length + 1}`;
-        const initPts = Math.max(0, Number(el.initialPointsInput.value) || 1000);
         const nextId = state.players.reduce((m, p) => Math.max(m, p.id), 0) + 1;
         state.players.push({
           id: nextId,
           name,
-          points: initPts,
-          startPoints: initPts,
           hand: null,
           statusText: "待機中"
         });
@@ -1624,11 +1562,10 @@
       el.playAgainBtn.addEventListener("click", startSingleRoundMatch);
 
       el.resetAllBtn.addEventListener("click", () => {
-        const initPts = Math.max(100, Number(el.initialPointsInput.value) || 1000);
         state.currentRound = 1;
         state.maxRounds = MAX_ROUNDS;
         state.players = [
-          { id: 1, name: "零生", points: initPts, startPoints: initPts, hand: null, statusText: "待機中" }
+          { id: 1, name: "零生", hand: null, statusText: "待機中" }
         ];
         state.dealerIndex = 0;
         state.turnIndex = 0;
@@ -1755,18 +1692,18 @@
           endSec: 16,
           subtitleLines: [
             "ピンゾロ3倍・ゾロ目/シゴロ2倍・通常の目1倍。",
-            "1・2・3のヒフミはマイナス2倍のペナルティです。"
+            "1・2・3のヒフミはマイナス2倍の役です。"
           ],
-          narration: "ピンゾロは3倍、ゾロ目とシゴロは2倍、通常の目は1倍です。1・2・3のヒフミはマイナス2倍のペナルティとなります。"
+          narration: "ピンゾロは3倍、ゾロ目とシゴロは2倍、通常の目は1倍です。1・2・3のヒフミはマイナス2倍の役となります。"
         },
         {
-          title: "第3章：1ラウンド勝負と最終勝敗",
+          title: "第3章：倍率勝負の勝敗判定",
           startSec: 16,
           endSec: 24,
           subtitleLines: [
-            "1ラウンド終了時の持ち点で順位と勝敗が確定します。"
+            "ポイント制ではなく、役目と倍率の強さで勝敗を決めます。"
           ],
-          narration: "1ラウンド勝負となり、ラウンド終了時の持ち点で順位と勝敗が確定します。"
+          narration: "ポイント制ではなく、1ラウンドで確定した役目と倍率の強さで勝敗を決めます。"
         }
       ];
       const TOTAL_DURATION = 24;
@@ -1980,13 +1917,13 @@
 
           rCtx.fillStyle = "#fff0ad";
           rCtx.font = "bold 23px 'Noto Serif JP', serif";
-          rCtx.fillText("1ラウンド終了時の持ち点で勝敗決定", w / 2, 206, 630);
+          rCtx.fillText("ポイント制なし・倍率の強さで勝敗決定", w / 2, 206, 630);
 
           rCtx.fillStyle = "#f8f5ec";
           rCtx.font = "19px 'Noto Serif JP', serif";
-          rCtx.fillText("・基本掛けポイント × 倍率 で精算", w / 2, 250, 630);
-          rCtx.fillText("・1ラウンド終了時点で最多ポイントが1位", w / 2, 286, 630);
-          rCtx.fillText("・終了後は順位・増減ポイント・再戦ボタンを表示", w / 2, 322, 630);
+          rCtx.fillText("・3倍 ＞ 2倍 ＞ 1倍 ＞ 役なし ＞ -2倍 の順で判定", w / 2, 250, 630);
+          rCtx.fillText("・複数人対戦時は強い役・高い倍率を出した側が勝利", w / 2, 286, 630);
+          rCtx.fillText("・同点の場合は「親」の勝利となります", w / 2, 322, 630);
         }
 
         const barH = ch.subtitleLines.length > 1 ? 74 : 56;
