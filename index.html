@@ -270,6 +270,21 @@
       font-size: 0.74rem;
     }
 
+    .chip-del-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0 2px;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .chip-del-btn:hover {
+      color: #fca5a5;
+      transform: none;
+    }
+
     .status-strip {
       display: flex;
       flex-wrap: wrap;
@@ -302,7 +317,7 @@
       gap: 7px;
       background: linear-gradient(180deg, #221e18, #14110d);
       border: 1px solid rgba(212, 175, 55, 0.42);
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
     }
 
@@ -1118,7 +1133,7 @@
         <div class="chapter-pills" id="chapterPills">
           <button class="chapter-pill active" data-chapter="0">① 基本の流れ・最大3回</button>
           <button class="chapter-pill" data-chapter="1">② 役目と倍率（ピンゾロ×5）</button>
-          <button class="chapter-pill" data-chapter="2">③ 参加枠・零生の飲む口数</button>
+          <button class="chapter-pill" data-chapter="2">③ 参加枠・飲む口数</button>
         </div>
 
         <div class="video-stage-box">
@@ -1149,7 +1164,7 @@
           <div class="rule-note-card">
             <h3>1. チンチロ対決の基本</h3>
             <p>
-              神座零生とかむくらぶがサイコロ3個で対決。かむくらぶが勝てば零生が飲み、零生が勝てば回避します。
+              プレイヤーを追加してサイコロ3個で対決。勝敗と倍率・口数は実施結果から自動抽出して履歴に記録できます。
             </p>
           </div>
           <div class="rule-note-card">
@@ -1184,10 +1199,10 @@
         <div class="settings-grid">
           <div class="field">
             <label for="playerNameInput">プレイヤー名</label>
-            <input id="playerNameInput" type="text" placeholder="例：かむくらぶ" maxlength="16" />
+            <input id="playerNameInput" type="text" placeholder="プレイヤー名を入力" maxlength="16" />
           </div>
           <div class="field">
-            <label for="battleTierSelect">参加枠・想定お酒（零生の口数計算）</label>
+            <label for="battleTierSelect">参加枠・想定お酒（口数計算）</label>
             <select id="battleTierSelect">
               <option value="300C_LOW">300C（度数10%以下：倍率＝口数／救済-2口）</option>
               <option value="500C_HIGH">500C（度数10%以上：倍率＝口数／救済-2口）</option>
@@ -1209,18 +1224,18 @@
 
         <div id="statusStrip" class="status-strip"></div>
         <p class="helper-note">
-          零生（神座零生）が何倍・何口飲む必要があるかを、実施結果と参加枠ルールから自動抽出して履歴に反映します。
+          「+ プレイヤーを追加」からプレイヤーを登録して開始してください。実施結果から倍率・口数を自動抽出して履歴に反映します。
         </p>
       </section>
 
       <!-- 勝負結果パネル -->
       <section class="panel final-result-panel" id="finalResultPanel">
         <div class="panel-title">
-          <span>FINAL RESULT / 零生 飲む倍率・口数 抽出結果</span>
+          <span>FINAL RESULT / 飲む倍率・口数 抽出結果</span>
           <span id="finalRoundCaption" style="font-size: 0.78rem; color: var(--gold-bright);">1ラウンド終了</span>
         </div>
         <div class="winner-banner">
-          <div class="winner-label">零生 飲む倍率・口数（抽出）</div>
+          <div class="winner-label">飲む倍率・口数（抽出）</div>
           <div class="winner-name" id="winnerNameText">---</div>
         </div>
         <div class="rank-list" id="finalRankList"></div>
@@ -1242,8 +1257,8 @@
           <div class="mahogany-frame">
             <div class="felt-stage">
               <div class="stage-content">
-                <div id="turnRoleText" class="turn-role">DEALER READY</div>
-                <div id="turnActorText" class="turn-actor">零生（親）</div>
+                <div id="turnRoleText" class="turn-role">READY</div>
+                <div id="turnActorText" class="turn-actor">プレイヤーを追加してください</div>
 
                 <div class="gold-bowl-wrap" id="goldBowl">
                   <div class="dice-row" id="diceRow"></div>
@@ -1251,13 +1266,13 @@
 
                 <div class="outcome-ribbon">
                   <div id="outcomeTitle" class="outcome-title">勝負開始</div>
-                  <div id="outcomeSub" class="outcome-sub">「ゲーム開始」または「ダイスを振る」を押してください</div>
+                  <div id="outcomeSub" class="outcome-sub">プレイヤーを追加してから「ゲーム開始」または「ダイスを振る」を押してください</div>
                 </div>
 
                 <div id="rollCounter" class="roll-counter">ROLL 0 / 3</div>
 
                 <div class="table-controls">
-                  <button id="rollDiceBtn" class="btn-emerald">ダイスを振る</button>
+                  <button id="rollDiceBtn" class="btn-emerald" disabled>ダイスを振る</button>
                   <button id="nextPlayerBtn" class="btn-gold" disabled>次のプレイヤー</button>
                 </div>
               </div>
@@ -1334,7 +1349,7 @@
               <span class="yaku-mult penalty">口数減救済</span>
             </div>
             <div class="yaku-ex">出目：【 1 ・ 2 ・ 3 】</div>
-            <div class="yaku-desc">零生が飲む予定の口数から差し引く救済ルールです。</div>
+            <div class="yaku-desc">飲む予定の口数から差し引く救済ルールです。</div>
           </div>
         </div>
       </section>
@@ -1347,17 +1362,17 @@
         <section class="panel">
           <div class="panel-title">
             <span>① コイン受付 / 残高加算</span>
-            <span style="font-size: 0.72rem; color: var(--text-muted);">受取分を残高へ加算</span>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">受取分を残高へ加算・リスト削除可</span>
           </div>
           <div class="coin-grid-3" style="grid-template-columns: 1.5fr 1fr;">
             <div class="field">
               <label for="intakeListenerInput">リスナー名</label>
-              <input id="intakeListenerInput" type="text" placeholder="例：零生" list="listenerNameSuggestions" />
+              <input id="intakeListenerInput" type="text" placeholder="リスナー名を入力" list="listenerNameSuggestions" />
               <datalist id="listenerNameSuggestions"></datalist>
             </div>
             <div class="field">
               <label for="intakeCoinInput">受取コイン数</label>
-              <input id="intakeCoinInput" type="number" value="100" min="1" step="10" />
+              <input id="intakeCoinInput" type="number" value="100" min="0" step="10" />
             </div>
           </div>
           <div class="field" style="margin-bottom: 12px;">
@@ -1410,7 +1425,7 @@
 
         <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(212, 175, 55, 0.2);">
           <div class="panel-title" style="margin-bottom: 10px; border-bottom: none; padding-bottom: 0;">
-            <span>⑤ 手入力・紐づけ結果登録（零生 飲む倍率・口数 自動抽出）</span>
+            <span>⑤ 手入力・紐づけ結果登録（飲む倍率・口数 自動抽出）</span>
           </div>
           <div class="coin-grid-3">
             <div class="field">
@@ -1418,8 +1433,8 @@
               <select id="manualTargetSelect"></select>
             </div>
             <div class="field">
-              <label for="manualResultInput">実施結果（例：かむくらぶ勝ち シゴロ×2 / 300C）</label>
-              <input id="manualResultInput" type="text" placeholder="例：かむくらぶ勝ち ゾロ目×3 / 1000C(2000C)" />
+              <label for="manualResultInput">実施結果（例：シゴロ×2 / 300C）</label>
+              <input id="manualResultInput" type="text" placeholder="例：ゾロ目×3 / 1000C(2000C)" />
             </div>
             <div class="field" style="display:flex; align-items:flex-end;">
               <button id="saveManualResultBtn" class="btn-gold" style="width: 100%;">結果を登録して完了</button>
@@ -1431,7 +1446,7 @@
       <!-- ⑥ 全履歴の確認 -->
       <section class="panel">
         <div class="panel-title">
-          <span>⑥ 全履歴の確認（零生 飲む倍率・口数 抽出・任意削除対応）</span>
+          <span>⑥ 全履歴の確認（飲む倍率・口数 抽出・任意削除対応）</span>
           <button id="clearAllCoinDataBtn" class="btn-danger">コイン履歴を初期化</button>
         </div>
         <div class="history-table-wrap">
@@ -1445,7 +1460,7 @@
                 <th>使い道・指定内容</th>
                 <th>コイン変動</th>
                 <th>状態</th>
-                <th>零生の飲む倍率・口数</th>
+                <th>飲む倍率・口数</th>
                 <th>実施結果</th>
                 <th>操作</th>
               </tr>
@@ -1468,7 +1483,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_royale_coin_ledger_v2";
+      const STORAGE_KEY = "chinchiro_royale_coin_ledger_v3";
 
       // =========================================
       // ラグジュアリーUIポップアップ（alert / confirm 置換）
@@ -1537,7 +1552,7 @@
       });
 
       // =========================================
-      // 企画書ルール：役と倍率・零生が飲む倍率/口数の抽出
+      // 企画書ルール：役と倍率・飲む倍率/口数の抽出
       // =========================================
       const PIP_PATTERNS = {
         1: [4],
@@ -1574,7 +1589,7 @@
           return { type: "shigoro", rank: 70, multiplier: 2, label: "シゴロ（×2）", detail: `出目【 ${dice.join(" ・ ")} 】— ×2役確定` };
         }
         if (key === "1-2-3") {
-          return { type: "hifumi", rank: 0, multiplier: 0, isHifumiRelief: true, label: "ヒフミ（救済）", detail: `出目【 ${dice.join(" ・ ")} 】— 零生の飲む口数を減らす救済` };
+          return { type: "hifumi", rank: 0, multiplier: 0, isHifumiRelief: true, label: "ヒフミ（救済）", detail: `出目【 ${dice.join(" ・ ")} 】— 飲む口数を減らす救済` };
         }
         if (a === b) {
           return { type: "point", rank: 10 + c, multiplier: 1, label: `${c}の目（×1）`, detail: `出目【 ${dice.join(" ・ ")} 】— ×1役確定` };
@@ -1585,19 +1600,12 @@
         return { type: "none", rank: -1, multiplier: 0, isUndecided: true, label: "目なし（処理未確定）", detail: `出目【 ${dice.join(" ・ ")} 】— 役なし（処理未確定）` };
       }
 
-      function calcReiDrinkSpec(tierCode, tierCoins, winningMult, isHifumiRelief, isUndecided, reiWon) {
+      function calcDrinkSpec(tierCode, tierCoins, winningMult, isHifumiRelief, isUndecided) {
         if (isUndecided) {
           return {
             multText: "未確定",
             sipsText: "処理未確定",
-            summary: "零生 飲む倍率：未確定（目なし・処理未確定）"
-          };
-        }
-        if (reiWon) {
-          return {
-            multText: "0倍（回避）",
-            sipsText: "0口（回避）",
-            summary: "零生 飲む倍率：0倍（零生勝利のため回避）"
+            summary: "飲む倍率：未確定（目なし・処理未確定）"
           };
         }
 
@@ -1611,20 +1619,20 @@
             return {
               multText: `救済 -${reliefSips}口`,
               sipsText: `救済 -${reliefSips}口`,
-              summary: `零生 ヒフミ救済：予定口数から -${reliefSips}口（千の位${thousandsDigit}×2口）引く`
+              summary: `ヒフミ救済：予定口数から -${reliefSips}口（千の位${thousandsDigit}×2口）引く`
             };
           }
           if (tierCode === "TOWER_HIGH") {
             return {
               multText: "救済：未確定",
               sipsText: "救済：未確定",
-              summary: "零生 ヒフミ救済：タワー時の救済は未確定"
+              summary: "ヒフミ救済：タワー時の救済は未確定"
             };
           }
           return {
             multText: "救済 -2口",
             sipsText: "救済 -2口",
-            summary: "零生 ヒフミ救済：予定口数から 2口引く"
+            summary: "ヒフミ救済：予定口数から 2口引く"
           };
         }
 
@@ -1632,7 +1640,7 @@
           return {
             multText: `${mult}倍`,
             sipsText: `${mult}口（${mult}倍）`,
-            summary: `零生 飲む倍率：${mult}倍（${mult}口）`
+            summary: `飲む倍率：${mult}倍（${mult}口）`
           };
         }
         if (tierCode === "1000C_LOW") {
@@ -1640,7 +1648,7 @@
           return {
             multText: `${thousandsDigit}×${mult}倍（${sips}口）`,
             sipsText: `${sips}口`,
-            summary: `零生 飲む倍率：${thousandsDigit}×${mult}倍（${sips}口）`
+            summary: `飲む倍率：${thousandsDigit}×${mult}倍（${sips}口）`
           };
         }
         if (tierCode === "TOWER_HIGH") {
@@ -1648,18 +1656,18 @@
           return {
             multText: `10×${mult}倍（${sips}口）`,
             sipsText: `${sips}口`,
-            summary: `零生 飲む倍率：10×${mult}倍（${sips}口）`
+            summary: `飲む倍率：10×${mult}倍（${sips}口）`
           };
         }
 
         return {
           multText: `${mult}倍`,
           sipsText: `${mult}口`,
-          summary: `零生 飲む倍率：${mult}倍（${mult}口）`
+          summary: `飲む倍率：${mult}倍（${mult}口）`
         };
       }
 
-      function extractReiDrinkFromResultText(resultText) {
+      function extractDrinkFromResultText(resultText) {
         const txt = String(resultText || "");
         if (!txt.trim()) return "-";
 
@@ -1701,13 +1709,10 @@
       }
 
       // =========================================
-      // ゲーム状態管理
+      // ゲーム状態管理（初期プレイヤーなし）
       // =========================================
       const state = {
-        players: [
-          { id: 1, name: "零生", hand: null, statusText: "待機中" },
-          { id: 2, name: "かむくらぶ", hand: null, statusText: "待機中" }
-        ],
+        players: [],
         currentRound: 1,
         maxRounds: MAX_ROUNDS,
         dealerIndex: 0,
@@ -1722,7 +1727,7 @@
           Object.assign({}, FACE_BASE_ANGLES[6])
         ],
         resultSummary: "",
-        extractedReiDrink: "-",
+        extractedDrinkSpec: "-",
         activeUsageRecordId: null
       };
 
@@ -1879,21 +1884,19 @@
 
         const top = sorted[0];
         const topHand = top && top.hand ? top.hand : { label: "目なし（処理未確定）", multiplier: 0, isHifumiRelief: false, isUndecided: true };
-        const isReiWinner = top && /零生/.test(top.name);
 
-        const drinkSpec = calcReiDrinkSpec(
+        const drinkSpec = calcDrinkSpec(
           tierCode,
           tierCoins,
           topHand.multiplier || 1,
           Boolean(topHand.isHifumiRelief),
-          Boolean(topHand.isUndecided),
-          isReiWinner
+          Boolean(topHand.isUndecided)
         );
 
-        state.extractedReiDrink = `${drinkSpec.multText}（${drinkSpec.sipsText}）`;
-        el.finalRoundCaption.textContent = "1ラウンド終了・零生飲む倍率/口数 抽出";
-        el.winnerNameText.textContent = `${drinkSpec.summary} ｜ 勝ち役：${topHand.label}`;
-        state.resultSummary = `${top ? top.name : "零生"}（${topHand.label}） → ${drinkSpec.summary}`;
+        state.extractedDrinkSpec = `${drinkSpec.multText}（${drinkSpec.sipsText}）`;
+        el.finalRoundCaption.textContent = "1ラウンド終了・飲む倍率/口数 抽出";
+        el.winnerNameText.textContent = `${drinkSpec.summary} ｜ 役：${topHand.label}`;
+        state.resultSummary = `${top ? top.name : ""}（${topHand.label}） → ${drinkSpec.summary}`;
 
         el.finalRankList.innerHTML = "";
         sorted.forEach((p, idx) => {
@@ -1921,7 +1924,7 @@
         renderMultiplierBattleResult();
 
         if (state.activeUsageRecordId) {
-          attachResultToRecord(state.activeUsageRecordId, state.resultSummary, state.extractedReiDrink);
+          attachResultToRecord(state.activeUsageRecordId, state.resultSummary, state.extractedDrinkSpec);
         }
       }
 
@@ -1946,18 +1949,18 @@
         el.standingsRoundInfo.textContent = roundLabel;
         renderActiveTicketBanner();
 
-        el.statusStrip.innerHTML = "";
-        state.players.forEach((p, idx) => {
-          const m = formatMultiplierBadge(p.hand);
-          const chip = document.createElement("div");
-          chip.className = "status-chip";
-          chip.innerHTML = `
-            <span>${escapeHtml(p.name)}</span>
-            ${idx === state.dealerIndex ? `<span class="badge-dealer">DEALER</span>` : ""}
-            <strong style="color: ${m.isPenalty ? "#fca5a5" : "var(--gold-bright)"};">${escapeHtml(m.text)}</strong>
-          `;
-          el.statusStrip.appendChild(chip);
-        });
+        el.statusStrip.innerHTML = state.players.length
+          ? state.players.map((p, idx) => {
+              const m = formatMultiplierBadge(p.hand);
+              return `
+                <div class="status-chip">
+                  <span>${escapeHtml(p.name)}</span>
+                  ${idx === state.dealerIndex ? `<span class="badge-dealer">DEALER</span>` : ""}
+                  <strong style="color: ${m.isPenalty ? "#fca5a5" : "var(--gold-bright)"};">${escapeHtml(m.text)}</strong>
+                </div>
+              `;
+            }).join("")
+          : `<span class="helper-note">参加プレイヤーはまだ登録されていません。「+ プレイヤーを追加」から追加してください。</span>`;
 
         const dealer = state.players[state.dealerIndex];
         const current = getCurrentPlayer();
@@ -1969,9 +1972,11 @@
 
         if (state.phase === "idle") {
           el.turnRoleText.textContent = dealer ? "DEALER READY" : "READY";
-          el.turnActorText.textContent = dealer ? `${dealer.name}（親）` : "参加者を追加してください";
+          el.turnActorText.textContent = dealer ? `${dealer.name}（親）` : "プレイヤーを追加してください";
           el.outcomeTitle.textContent = "勝負開始";
-          el.outcomeSub.textContent = "「ゲーム開始」または「ダイスを振る」を押してください";
+          el.outcomeSub.textContent = state.players.length
+            ? "「ゲーム開始」または「ダイスを振る」を押してください"
+            : "「+ プレイヤーを追加」から名前を入力して追加してください";
           el.rollDiceBtn.disabled = state.players.length < 1 || state.isAnimating;
           el.nextPlayerBtn.disabled = true;
           el.nextPlayerBtn.textContent = "次のプレイヤー";
@@ -1981,11 +1986,11 @@
           el.turnActorText.textContent = current ? current.name : "";
           el.rollDiceBtn.disabled = state.phase !== "rolling" || state.isAnimating;
           el.nextPlayerBtn.disabled = state.phase !== "decided" || state.isAnimating;
-          el.nextPlayerBtn.textContent = state.turnIndex + 1 >= state.players.length ? "零生 飲む倍率を抽出" : "次のプレイヤー";
+          el.nextPlayerBtn.textContent = state.turnIndex + 1 >= state.players.length ? "飲む倍率を抽出" : "次のプレイヤー";
         } else if (state.phase === "finished") {
           el.turnRoleText.textContent = "ROUND 1 FINISHED";
           el.turnActorText.textContent = "勝負確定";
-          el.outcomeTitle.textContent = state.extractedReiDrink || "1ラウンド終了";
+          el.outcomeTitle.textContent = state.extractedDrinkSpec || "1ラウンド終了";
           el.outcomeSub.textContent = state.resultSummary;
           el.rollDiceBtn.disabled = true;
           el.nextPlayerBtn.disabled = true;
@@ -1994,34 +1999,33 @@
 
         el.rollCounter.textContent = `ROLL ${state.rollsUsed} / 3`;
 
-        el.standingsList.innerHTML = "";
-        state.players.forEach((p, idx) => {
-          const isCurrent = current && p.id === current.id && (state.phase === "rolling" || state.phase === "decided");
-          const m = formatMultiplierBadge(p.hand);
-          const card = document.createElement("div");
-          card.className = `player-card ${isCurrent ? "active-turn" : ""}`;
-          card.innerHTML = `
-            <div>
-              <div class="player-name-row">
-                <span>${escapeHtml(p.name)}</span>
-                ${idx === state.dealerIndex ? `<span class="badge-dealer">親</span>` : ""}
-              </div>
-              <div class="player-sub">役目：${escapeHtml(p.statusText)}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="player-mult ${m.isPenalty ? "penalty" : ""}">${escapeHtml(m.text)}</span>
-              ${state.players.length > 1 && state.phase === "idle" ? `<button class="remove-btn" data-id="${p.id}">削除</button>` : ""}
-            </div>
-          `;
-          el.standingsList.appendChild(card);
-        });
+        el.standingsList.innerHTML = state.players.length
+          ? state.players.map((p, idx) => {
+              const isCurrent = current && p.id === current.id && (state.phase === "rolling" || state.phase === "decided");
+              const m = formatMultiplierBadge(p.hand);
+              return `
+                <div class="player-card ${isCurrent ? "active-turn" : ""}">
+                  <div>
+                    <div class="player-name-row">
+                      <span>${escapeHtml(p.name)}</span>
+                      ${idx === state.dealerIndex ? `<span class="badge-dealer">親</span>` : ""}
+                    </div>
+                    <div class="player-sub">役目：${escapeHtml(p.statusText)}</div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="player-mult ${m.isPenalty ? "penalty" : ""}">${escapeHtml(m.text)}</span>
+                    ${state.phase === "idle" ? `<button class="remove-btn" data-id="${p.id}">削除</button>` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<p class="helper-note">プレイヤーが登録されていません。</p>`;
 
         el.standingsList.querySelectorAll(".remove-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const id = Number(btn.dataset.id);
-            if (state.players.length <= 1) return;
             state.players = state.players.filter((p) => p.id !== id);
-            state.dealerIndex = state.dealerIndex % state.players.length;
+            state.dealerIndex = state.players.length ? state.dealerIndex % state.players.length : 0;
             render();
           });
         });
@@ -2035,9 +2039,9 @@
           .replace(/"/g, "&quot;");
       }
 
-      function startSingleRoundMatch() {
+      async function startSingleRoundMatch() {
         if (state.players.length < 1) {
-          showRoyaleDialog({ title: "確認", message: "プレイヤーが必要です。", mode: "alert" });
+          await showRoyaleDialog({ title: "確認", message: "先に「+ プレイヤーを追加」からプレイヤーを登録してください。", mode: "alert" });
           return;
         }
         state.currentRound = 1;
@@ -2055,7 +2059,7 @@
         state.phase = "rolling";
         state.isAnimating = false;
         state.resultSummary = "";
-        state.extractedReiDrink = "-";
+        state.extractedDrinkSpec = "-";
         highlightYakuCard(null);
 
         const current = getCurrentPlayer();
@@ -2081,21 +2085,25 @@
         if (!ok) return;
 
         if (state.activeUsageRecordId) {
-          attachResultToRecord(state.activeUsageRecordId, state.resultSummary, state.extractedReiDrink);
+          attachResultToRecord(state.activeUsageRecordId, state.resultSummary, state.extractedDrinkSpec);
         } else {
-          const targetName = state.players.find((p) => /かむくらぶ/.test(p.name))?.name || state.players[0]?.name || "零生";
-          addStandaloneBattleHistory(targetName, state.resultSummary, state.extractedReiDrink);
+          const targetName = state.players[0]?.name || "未指定";
+          addStandaloneBattleHistory(targetName, state.resultSummary, state.extractedDrinkSpec);
         }
         renderCoinsTab();
         await showRoyaleDialog({
           title: "保存完了",
-          message: "結果を履歴に保存し、完了として扱います。",
+          message: "保存して完了しました。",
           mode: "alert"
         });
       });
 
-      el.addPlayerBtn.addEventListener("click", () => {
-        const name = el.playerNameInput.value.trim() || `PLAYER ${state.players.length + 1}`;
+      el.addPlayerBtn.addEventListener("click", async () => {
+        const name = el.playerNameInput.value.trim();
+        if (!name) {
+          await showRoyaleDialog({ title: "確認", message: "プレイヤー名を入力してください。", mode: "alert" });
+          return;
+        }
         const nextId = state.players.reduce((m, p) => Math.max(m, p.id), 0) + 1;
         state.players.push({
           id: nextId,
@@ -2113,17 +2121,14 @@
       el.resetAllBtn.addEventListener("click", () => {
         state.currentRound = 1;
         state.maxRounds = MAX_ROUNDS;
-        state.players = [
-          { id: 1, name: "零生", hand: null, statusText: "待機中" },
-          { id: 2, name: "かむくらぶ", hand: null, statusText: "待機中" }
-        ];
+        state.players = [];
         state.dealerIndex = 0;
         state.turnIndex = 0;
         state.rollsUsed = 0;
         state.phase = "idle";
         state.isAnimating = false;
         state.resultSummary = "";
-        state.extractedReiDrink = "-";
+        state.extractedDrinkSpec = "-";
         state.activeUsageRecordId = null;
         el.finalResultPanel.classList.remove("visible");
         highlightYakuCard(null);
@@ -2230,7 +2235,7 @@
       // =========================================
       function createDefaultCoinStore() {
         return {
-          balances: { "零生": 1000, "かむくらぶ": 1000 },
+          balances: {},
           stepperCounts: {
             chinchiro_roll: 0,
             multiplier_boost: 0
@@ -2245,7 +2250,7 @@
           if (!raw) return createDefaultCoinStore();
           const parsed = JSON.parse(raw);
           return {
-            balances: parsed.balances || { "零生": 1000, "かむくらぶ": 1000 },
+            balances: parsed.balances || {},
             stepperCounts: Object.assign({ chinchiro_roll: 0, multiplier_boost: 0 }, parsed.stepperCounts || {}),
             records: Array.isArray(parsed.records) ? parsed.records : []
           };
@@ -2295,20 +2300,20 @@
         }, 0);
       }
 
-      function attachResultToRecord(recordId, resultText, reiDrinkText) {
+      function attachResultToRecord(recordId, resultText, drinkText) {
         const rec = coinStore.records.find((r) => r.id === recordId);
         if (!rec) return;
         rec.result = resultText;
-        rec.reiDrink = reiDrinkText || extractReiDrinkFromResultText(resultText);
+        rec.drinkSpec = drinkText || extractDrinkFromResultText(resultText);
         rec.status = "完了";
         rec.updatedAt = nowTimeLabel();
         saveCoinStore();
         renderCoinsTab();
       }
 
-      function addStandaloneBattleHistory(listenerName, resultText, reiDrinkText) {
-        const name = ensureListener(listenerName) || "かむくらぶ";
-        const extracted = reiDrinkText || extractReiDrinkFromResultText(resultText);
+      function addStandaloneBattleHistory(listenerName, resultText, drinkText) {
+        const name = ensureListener(listenerName) || "未指定";
+        const extracted = drinkText || extractDrinkFromResultText(resultText);
         coinStore.records.unshift({
           id: generateId("RES"),
           time: nowTimeLabel(),
@@ -2318,7 +2323,7 @@
           detail: el.battleTierSelect ? el.battleTierSelect.value : "",
           coinDelta: 0,
           status: "完了",
-          reiDrink: extracted,
+          drinkSpec: extracted,
           result: resultText
         });
         saveCoinStore();
@@ -2339,15 +2344,35 @@
                 <div class="status-chip">
                   <span>${escapeHtml(n)}</span>
                   <strong style="color:var(--gold-bright);">${coinStore.balances[n].toLocaleString()} コイン</strong>
+                  <button class="chip-del-btn" title="リストから削除" data-name="${escapeHtml(n)}">×</button>
                 </div>
               `).join("")
-            : `<span class="helper-note">登録済みリスナーはまだありません</span>`;
+            : `<span class="helper-note">登録済みリスナーはありません。上のフォームからコインを受け付けて追加してください。</span>`;
+
+          balStrip.querySelectorAll(".chip-del-btn").forEach((b) => {
+            b.addEventListener("click", async () => {
+              const targetName = b.dataset.name;
+              const ok = await showRoyaleDialog({
+                title: "リスナー削除確認",
+                message: `リストから「${targetName}」を削除しますか？`,
+                mode: "confirm",
+                confirmText: "削除する",
+                cancelText: "キャンセル"
+              });
+              if (!ok) return;
+              delete coinStore.balances[targetName];
+              saveCoinStore();
+              renderCoinsTab();
+            });
+          });
         }
 
         const sel = document.getElementById("useListenerSelect");
         if (sel) {
           const prevVal = sel.value;
-          sel.innerHTML = names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}（残高: ${coinStore.balances[n].toLocaleString()}）</option>`).join("");
+          sel.innerHTML = names.length
+            ? names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}（残高: ${coinStore.balances[n].toLocaleString()}）</option>`).join("")
+            : `<option value="">リスナーが未登録です</option>`;
           if (prevVal && coinStore.balances.hasOwnProperty(prevVal)) {
             sel.value = prevVal;
           }
@@ -2436,8 +2461,7 @@
               const rec = coinStore.records.find((x) => x.id === b.dataset.id);
               if (!rec) return;
               state.players = [
-                { id: 1, name: "零生", hand: null, statusText: "待機中" },
-                { id: 2, name: rec.listenerName, hand: null, statusText: "待機中" }
+                { id: 1, name: rec.listenerName, hand: null, statusText: "待機中" }
               ];
               state.dealerIndex = 0;
               state.turnIndex = 0;
@@ -2466,7 +2490,7 @@
               ensureListener(rec.listenerName);
               coinStore.balances[rec.listenerName] += refund;
               rec.status = "取消";
-              rec.reiDrink = "-";
+              rec.drinkSpec = "-";
               rec.result = `未実施取消（+${refund}コイン返還）`;
 
               coinStore.records.unshift({
@@ -2478,7 +2502,7 @@
                 detail: `対象ID: ${rec.id}`,
                 coinDelta: refund,
                 status: "完了",
-                reiDrink: "-",
+                drinkSpec: "-",
                 result: "残高へ返還済み"
               });
 
@@ -2513,7 +2537,7 @@
                     ? `${r.coinDelta.toLocaleString()}`
                     : "0";
                 const canRefund = r.kind === "使用" && r.status === "未実施";
-                const extracted = r.reiDrink || (r.result ? extractReiDrinkFromResultText(r.result) : "-");
+                const extracted = r.drinkSpec || (r.result ? extractDrinkFromResultText(r.result) : "-");
                 return `
                   <tr>
                     <td>${escapeHtml(r.id)}</td>
@@ -2567,13 +2591,18 @@
         }
       }
 
-      document.getElementById("addCoinIntakeBtn").addEventListener("click", () => {
+      document.getElementById("addCoinIntakeBtn").addEventListener("click", async () => {
         const nameInput = document.getElementById("intakeListenerInput");
         const coinInput = document.getElementById("intakeCoinInput");
         const noteInput = document.getElementById("intakeNoteInput");
 
-        const name = ensureListener(nameInput.value) || "零生";
-        const amount = Math.max(1, Math.floor(Number(coinInput.value) || 0));
+        const rawName = nameInput.value.trim();
+        if (!rawName) {
+          await showRoyaleDialog({ title: "確認", message: "リスナー名を入力してください。", mode: "alert" });
+          return;
+        }
+        const name = ensureListener(rawName);
+        const amount = Math.max(0, Math.floor(Number(coinInput.value) || 0));
         const note = noteInput.value.trim() || "コイン受付";
 
         coinStore.balances[name] += amount;
@@ -2586,7 +2615,7 @@
           detail: "",
           coinDelta: amount,
           status: "完了",
-          reiDrink: "-",
+          drinkSpec: "-",
           result: `残高 ${coinStore.balances[name].toLocaleString()}`
         });
 
@@ -2609,7 +2638,7 @@
       document.getElementById("confirmUseBtn").addEventListener("click", async () => {
         const listener = getSelectedUseListener();
         if (!listener) {
-          await showRoyaleDialog({ title: "確認", message: "リスナーを選択してください。", mode: "alert" });
+          await showRoyaleDialog({ title: "確認", message: "リスナーを登録・選択してください。", mode: "alert" });
           return;
         }
         const totalCost = calcSelectionCost();
@@ -2642,7 +2671,7 @@
               detail: detail ? `${detail}（${i + 1}/${cnt}）` : `${i + 1}/${cnt}${item.unit}`,
               coinDelta: -item.cost,
               status: "未実施",
-              reiDrink: "未実施",
+              drinkSpec: "未実施",
               result: ""
             });
           }
@@ -2674,7 +2703,7 @@
         });
         if (!ok) return;
 
-        const extracted = extractReiDrinkFromResultText(resultText);
+        const extracted = extractDrinkFromResultText(resultText);
         attachResultToRecord(targetId, resultText, extracted);
         document.getElementById("manualResultInput").value = "";
       });
@@ -2708,9 +2737,9 @@
           startSec: 0,
           endSec: 8,
           subtitleLines: [
-            "零生とかむくらぶがサイコロ3個で対決。勝てば回避、負けると飲みます。"
+            "プレイヤーを追加してサイコロ3個で対決。最大3回まで振れます。"
           ],
-          narration: "神座零生とかむくらぶがサイコロ3個でチンチロ対決を行います。かむくらぶが勝てば零生が飲み、零生が勝てば回避します。"
+          narration: "チンチロロワイヤルでは、サイコロ3個で対決します。役が出るまで最大3回まで振り直しができます。"
         },
         {
           title: "第2章：役と倍率（ピンゾロ×5）",
@@ -2723,13 +2752,13 @@
           narration: "ピンゾロは5倍、ゾロ目は3倍、シゴロは2倍、通常の目は1倍です。ヒフミは飲む口数を減らす救済となります。"
         },
         {
-          title: "第3章：参加枠・零生の飲む口数",
+          title: "第3章：参加枠・飲む口数",
           startSec: 16,
           endSec: 24,
           subtitleLines: [
             "300C/500Cは倍率＝口数、1000C以上は千の位×倍率、タワーは10×倍率。"
           ],
-          narration: "参加枠に応じて零生が飲む倍率と口数を算出し、実施結果から抽出して履歴に記録します。"
+          narration: "参加枠に応じて飲む倍率と口数を算出し、実施結果から抽出して履歴に記録します。"
         }
       ];
       const TOTAL_DURATION = 24;
@@ -2943,7 +2972,7 @@
 
           rCtx.fillStyle = "#fff0ad";
           rCtx.font = "bold 23px 'Noto Serif JP', serif";
-          rCtx.fillText("零生の飲む倍率・口数を実施結果から抽出", w / 2, 206, 630);
+          rCtx.fillText("飲む倍率・口数を実施結果から抽出", w / 2, 206, 630);
 
           rCtx.fillStyle = "#f8f5ec";
           rCtx.font = "19px 'Noto Serif JP', serif";
