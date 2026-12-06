@@ -208,12 +208,6 @@
       box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
     }
 
-    .field input[readonly] {
-      opacity: 0.75;
-      background: rgba(20, 18, 15, 0.75);
-      cursor: default;
-    }
-
     .action-row {
       display: flex;
       flex-wrap: wrap;
@@ -1041,6 +1035,61 @@
       color: var(--text-muted);
       line-height: 1.6;
     }
+
+    /* ラグジュアリーUIカスタムポップアップ（モーダル） */
+    .royale-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .royale-modal-backdrop.open {
+      display: flex;
+      animation: fadeTab 0.16s ease;
+    }
+
+    .royale-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(175deg, #211c15 0%, #100e0b 100%);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.85),
+        0 0 24px rgba(212, 175, 55, 0.22),
+        inset 0 1px 0 rgba(255, 240, 173, 0.2);
+    }
+
+    .royale-modal-title {
+      font-family: "Cinzel", "Noto Serif JP", serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .royale-modal-message {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .royale-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
@@ -1382,7 +1431,7 @@
       <!-- ⑥ 全履歴の確認 -->
       <section class="panel">
         <div class="panel-title">
-          <span>⑥ 全履歴の確認（零生 飲む倍率・口数 抽出付き）</span>
+          <span>⑥ 全履歴の確認（零生 飲む倍率・口数 抽出・任意削除対応）</span>
           <button id="clearAllCoinDataBtn" class="btn-danger">コイン履歴を初期化</button>
         </div>
         <div class="history-table-wrap">
@@ -1408,9 +1457,58 @@
     </div>
   </div>
 
+  <!-- ラグジュアリーUIカスタムポップアップ -->
+  <div class="royale-modal-backdrop" id="royaleModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="royaleModalTitle">
+    <div class="royale-modal-card">
+      <div class="royale-modal-title" id="royaleModalTitle">CHINCHIRO ROYALE</div>
+      <div class="royale-modal-message" id="royaleModalMessage"></div>
+      <div class="royale-modal-actions" id="royaleModalActions"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const STORAGE_KEY = "chinchiro_royale_coin_ledger_v2";
+
+      // =========================================
+      // ラグジュアリーUIポップアップ（alert / confirm 置換）
+      // =========================================
+      const modalEl = {
+        backdrop: document.getElementById("royaleModalBackdrop"),
+        title: document.getElementById("royaleModalTitle"),
+        message: document.getElementById("royaleModalMessage"),
+        actions: document.getElementById("royaleModalActions")
+      };
+
+      function showRoyaleDialog({ title = "CHINCHIRO ROYALE", message = "", mode = "alert", confirmText = "OK", cancelText = "キャンセル" }) {
+        return new Promise((resolve) => {
+          modalEl.title.textContent = title;
+          modalEl.message.textContent = message;
+          modalEl.actions.innerHTML = "";
+
+          const closeWith = (val) => {
+            modalEl.backdrop.classList.remove("open");
+            resolve(val);
+          };
+
+          if (mode === "confirm") {
+            const cancelBtn = document.createElement("button");
+            cancelBtn.className = "btn-dark";
+            cancelBtn.textContent = cancelText;
+            cancelBtn.addEventListener("click", () => closeWith(false));
+            modalEl.actions.appendChild(cancelBtn);
+          }
+
+          const okBtn = document.createElement("button");
+          okBtn.className = "btn-gold";
+          okBtn.textContent = confirmText;
+          okBtn.addEventListener("click", () => closeWith(true));
+          modalEl.actions.appendChild(okBtn);
+
+          modalEl.backdrop.classList.add("open");
+          okBtn.focus();
+        });
+      }
 
       const USAGE_CATALOG = [
         { id: "chinchiro_roll", name: "チンチロ対決", cost: 300, unit: "戦", desc: "300C枠のチンチロ対決（未実施一覧に追加）" },
@@ -1466,34 +1564,27 @@
         const [a, b, c] = sorted;
         const key = sorted.join("-");
 
-        // ピンゾロ (1・1・1) -> ×5
         if (a === 1 && b === 1 && c === 1) {
           return { type: "pinzoro", rank: 100, multiplier: 5, label: "ピンゾロ（×5）", detail: `出目【 ${dice.join(" ・ ")} 】— ×5役確定` };
         }
-        // ゾロ目 (2〜6三つ揃い) -> ×3
         if (a === b && b === c) {
           return { type: "zorome", rank: 80 + a, multiplier: 3, label: `${a}のゾロ目（×3）`, detail: `出目【 ${dice.join(" ・ ")} 】— ×3役確定` };
         }
-        // シゴロ (4・5・6) -> ×2
         if (key === "4-5-6") {
           return { type: "shigoro", rank: 70, multiplier: 2, label: "シゴロ（×2）", detail: `出目【 ${dice.join(" ・ ")} 】— ×2役確定` };
         }
-        // ヒフミ (1・2・3) -> 飲む口数を減らす救済
         if (key === "1-2-3") {
           return { type: "hifumi", rank: 0, multiplier: 0, isHifumiRelief: true, label: "ヒフミ（救済）", detail: `出目【 ${dice.join(" ・ ")} 】— 零生の飲む口数を減らす救済` };
         }
-        // 通常の目 (同じ数字2個＋残り1個) -> ×1
         if (a === b) {
           return { type: "point", rank: 10 + c, multiplier: 1, label: `${c}の目（×1）`, detail: `出目【 ${dice.join(" ・ ")} 】— ×1役確定` };
         }
         if (b === c) {
           return { type: "point", rank: 10 + a, multiplier: 1, label: `${a}の目（×1）`, detail: `出目【 ${dice.join(" ・ ")} 】— ×1役確定` };
         }
-        // 目なし -> 処理は未確定
         return { type: "none", rank: -1, multiplier: 0, isUndecided: true, label: "目なし（処理未確定）", detail: `出目【 ${dice.join(" ・ ")} 】— 役なし（処理未確定）` };
       }
 
-      // 参加枠と勝ち役倍率から「零生が飲む必要がある倍率・口数」を算出
       function calcReiDrinkSpec(tierCode, tierCoins, winningMult, isHifumiRelief, isUndecided, reiWon) {
         if (isUndecided) {
           return {
@@ -1568,7 +1659,6 @@
         };
       }
 
-      // 実施結果文字列（手入力・保存結果）から零生が飲む倍率/口数を抽出
       function extractReiDrinkFromResultText(resultText) {
         const txt = String(resultText || "");
         if (!txt.trim()) return "-";
@@ -1947,7 +2037,7 @@
 
       function startSingleRoundMatch() {
         if (state.players.length < 1) {
-          alert("プレイヤーが必要です。");
+          showRoyaleDialog({ title: "確認", message: "プレイヤーが必要です。", mode: "alert" });
           return;
         }
         state.currentRound = 1;
@@ -1979,17 +2069,29 @@
         render();
       });
 
-      el.saveBattleResultBtn.addEventListener("click", () => {
+      el.saveBattleResultBtn.addEventListener("click", async () => {
         if (!state.resultSummary) return;
+        const ok = await showRoyaleDialog({
+          title: "結果の保存確認",
+          message: "保存して完了しますか？",
+          mode: "confirm",
+          confirmText: "保存して完了",
+          cancelText: "キャンセル"
+        });
+        if (!ok) return;
+
         if (state.activeUsageRecordId) {
           attachResultToRecord(state.activeUsageRecordId, state.resultSummary, state.extractedReiDrink);
-          alert("紐づいた使用記録に結果を保存し、完了として扱います。");
         } else {
           const targetName = state.players.find((p) => /かむくらぶ/.test(p.name))?.name || state.players[0]?.name || "零生";
           addStandaloneBattleHistory(targetName, state.resultSummary, state.extractedReiDrink);
-          alert("全履歴にチンチロ結果と零生の飲む倍率・口数を記録しました。");
         }
         renderCoinsTab();
+        await showRoyaleDialog({
+          title: "保存完了",
+          message: "結果を履歴に保存し、完了として扱います。",
+          mode: "alert"
+        });
       });
 
       el.addPlayerBtn.addEventListener("click", () => {
@@ -2348,10 +2450,19 @@
           });
 
           pendingBox.querySelectorAll(".cancel-pending-btn").forEach((b) => {
-            b.addEventListener("click", () => {
+            b.addEventListener("click", async () => {
               const rec = coinStore.records.find((x) => x.id === b.dataset.id);
               if (!rec || rec.status !== "未実施") return;
               const refund = Math.abs(Number(rec.coinDelta) || 0);
+              const ok = await showRoyaleDialog({
+                title: "未実施の取消確認",
+                message: `この未実施項目を取り消し、${refund}コインを残高へ戻しますか？`,
+                mode: "confirm",
+                confirmText: "取り消して戻す",
+                cancelText: "キャンセル"
+              });
+              if (!ok) return;
+
               ensureListener(rec.listenerName);
               coinStore.balances[rec.listenerName] += refund;
               rec.status = "取消";
@@ -2414,7 +2525,12 @@
                     <td><span class="status-tag ${tagClass}">${escapeHtml(r.status)}</span></td>
                     <td style="color:var(--gold-bright); font-weight:700;">${escapeHtml(extracted)}</td>
                     <td>${escapeHtml(r.result || "-")}</td>
-                    <td>${canRefund ? `<button class="btn-danger row-cancel-btn" data-id="${escapeHtml(r.id)}">取消</button>` : "-"}</td>
+                    <td>
+                      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        ${canRefund ? `<button class="btn-dark row-cancel-btn" style="padding:5px 9px; font-size:0.74rem;" data-id="${escapeHtml(r.id)}">取消</button>` : ""}
+                        <button class="btn-danger row-delete-btn" data-id="${escapeHtml(r.id)}">削除</button>
+                      </div>
+                    </td>
                   </tr>
                 `;
               }).join("")
@@ -2424,6 +2540,28 @@
             b.addEventListener("click", () => {
               const btnInPending = document.querySelector(`.cancel-pending-btn[data-id="${CSS.escape(b.dataset.id)}"]`);
               if (btnInPending) btnInPending.click();
+            });
+          });
+
+          tbody.querySelectorAll(".row-delete-btn").forEach((b) => {
+            b.addEventListener("click", async () => {
+              const targetId = b.dataset.id;
+              const ok = await showRoyaleDialog({
+                title: "履歴の削除確認",
+                message: `履歴［${targetId}］を削除しますか？`,
+                mode: "confirm",
+                confirmText: "削除する",
+                cancelText: "キャンセル"
+              });
+              if (!ok) return;
+
+              coinStore.records = coinStore.records.filter((item) => item.id !== targetId);
+              if (state.activeUsageRecordId === targetId) {
+                state.activeUsageRecordId = null;
+              }
+              saveCoinStore();
+              renderCoinsTab();
+              render();
             });
           });
         }
@@ -2468,20 +2606,24 @@
         renderCoinsTab();
       });
 
-      document.getElementById("confirmUseBtn").addEventListener("click", () => {
+      document.getElementById("confirmUseBtn").addEventListener("click", async () => {
         const listener = getSelectedUseListener();
         if (!listener) {
-          alert("リスナーを選択してください。");
+          await showRoyaleDialog({ title: "確認", message: "リスナーを選択してください。", mode: "alert" });
           return;
         }
         const totalCost = calcSelectionCost();
         if (totalCost <= 0) {
-          alert("使い道の個数を1以上指定してください。");
+          await showRoyaleDialog({ title: "確認", message: "使い道の個数を1以上指定してください。", mode: "alert" });
           return;
         }
         const curBal = coinStore.balances[listener];
         if (curBal < totalCost) {
-          alert(`コイン残高が不足しています（残高：${curBal} / 必要：${totalCost}）。`);
+          await showRoyaleDialog({
+            title: "残高不足",
+            message: `コイン残高が不足しています（残高：${curBal} / 必要：${totalCost}）。`,
+            mode: "alert"
+          });
           return;
         }
 
@@ -2512,24 +2654,41 @@
         renderCoinsTab();
       });
 
-      document.getElementById("saveManualResultBtn").addEventListener("click", () => {
+      document.getElementById("saveManualResultBtn").addEventListener("click", async () => {
         const targetId = document.getElementById("manualTargetSelect").value;
         const resultText = document.getElementById("manualResultInput").value.trim();
         if (!targetId) {
-          alert("対象の使用記録を選択してください。");
+          await showRoyaleDialog({ title: "確認", message: "対象の使用記録を選択してください。", mode: "alert" });
           return;
         }
         if (!resultText) {
-          alert("実施結果を入力してください。");
+          await showRoyaleDialog({ title: "確認", message: "結果を入力してください。", mode: "alert" });
           return;
         }
+        const ok = await showRoyaleDialog({
+          title: "結果の保存確認",
+          message: "保存して完了しますか？",
+          mode: "confirm",
+          confirmText: "保存して完了",
+          cancelText: "キャンセル"
+        });
+        if (!ok) return;
+
         const extracted = extractReiDrinkFromResultText(resultText);
         attachResultToRecord(targetId, resultText, extracted);
         document.getElementById("manualResultInput").value = "";
       });
 
-      document.getElementById("clearAllCoinDataBtn").addEventListener("click", () => {
-        if (!confirm("コイン残高と履歴を初期状態に戻しますか？")) return;
+      document.getElementById("clearAllCoinDataBtn").addEventListener("click", async () => {
+        const ok = await showRoyaleDialog({
+          title: "履歴の初期化確認",
+          message: "コイン残高と全履歴を初期状態に戻しますか？",
+          mode: "confirm",
+          confirmText: "初期化する",
+          cancelText: "キャンセル"
+        });
+        if (!ok) return;
+
         const fresh = createDefaultCoinStore();
         coinStore.balances = fresh.balances;
         coinStore.stepperCounts = fresh.stepperCounts;
