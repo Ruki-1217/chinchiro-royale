@@ -1257,8 +1257,8 @@
           <div class="mahogany-frame">
             <div class="felt-stage">
               <div class="stage-content">
-                <div id="turnRoleText" class="turn-role">READY</div>
-                <div id="turnActorText" class="turn-actor">プレイヤーを追加してください</div>
+                <div id="turnRoleText" class="turn-role">DEALER READY</div>
+                <div id="turnActorText" class="turn-actor">零生（親）</div>
 
                 <div class="gold-bowl-wrap" id="goldBowl">
                   <div class="dice-row" id="diceRow"></div>
@@ -1266,13 +1266,13 @@
 
                 <div class="outcome-ribbon">
                   <div id="outcomeTitle" class="outcome-title">勝負開始</div>
-                  <div id="outcomeSub" class="outcome-sub">プレイヤーを追加してから「ゲーム開始」または「ダイスを振る」を押してください</div>
+                  <div id="outcomeSub" class="outcome-sub">「ゲーム開始」または「ダイスを振る」を押してください</div>
                 </div>
 
                 <div id="rollCounter" class="roll-counter">ROLL 0 / 3</div>
 
                 <div class="table-controls">
-                  <button id="rollDiceBtn" class="btn-emerald" disabled>ダイスを振る</button>
+                  <button id="rollDiceBtn" class="btn-emerald">ダイスを振る</button>
                   <button id="nextPlayerBtn" class="btn-gold" disabled>次のプレイヤー</button>
                 </div>
               </div>
@@ -1287,7 +1287,7 @@
             <span id="standingsRoundInfo" style="font-size: 0.74rem; color: var(--text-muted);">ROUND 1 / 1</span>
           </div>
           <div id="standingsList" class="standings-list"></div>
-          <button id="rotateDealerBtn" class="btn-dark" style="width: 100%;">親を次の人に交代（零生は親固定）</button>
+          <button id="rotateDealerBtn" class="btn-dark" style="width: 100%;">親固定：零生</button>
         </section>
       </div>
 
@@ -1483,7 +1483,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_royale_coin_ledger_v4";
+      const STORAGE_KEY = "chinchiro_royale_coin_ledger_v5";
 
       // =========================================
       // ラグジュアリーUIポップアップ（alert / confirm 置換）
@@ -1709,10 +1709,14 @@
       }
 
       // =========================================
-      // ゲーム状態管理（零生は常に親固定）
+      // ゲーム状態管理（零生は常時表示かつ親固定）
       // =========================================
+      function createReiPlayer() {
+        return { id: "rei-fixed", name: "零生", isRei: true, hand: null, statusText: "待機中" };
+      }
+
       const state = {
-        players: [],
+        players: [createReiPlayer()],
         currentRound: 1,
         maxRounds: MAX_ROUNDS,
         dealerIndex: 0,
@@ -1731,26 +1735,27 @@
         activeUsageRecordId: null
       };
 
-      function enforceReiAsDealer() {
-        if (!state.players.length) {
-          state.dealerIndex = 0;
-          return;
+      function ensureReiAlwaysPresentAndDealer() {
+        let reiIdx = state.players.findIndex((p) => p.name === "零生" || p.isRei);
+        if (reiIdx === -1) {
+          state.players.unshift(createReiPlayer());
+          reiIdx = 0;
+        } else {
+          state.players[reiIdx].name = "零生";
+          state.players[reiIdx].isRei = true;
         }
-        const reiIdx = state.players.findIndex((p) => p.name === "零生");
-        if (reiIdx !== -1) {
-          state.dealerIndex = reiIdx;
-        } else if (state.dealerIndex >= state.players.length) {
-          state.dealerIndex = 0;
-        }
+        state.dealerIndex = reiIdx;
       }
 
       function getDisplayOrderedPlayers() {
-        enforceReiAsDealer();
+        ensureReiAlwaysPresentAndDealer();
         return state.players
           .map((p, origIdx) => ({ p, origIdx }))
           .sort((a, b) => {
-            if (a.p.name === "零生" && b.p.name !== "零生") return -1;
-            if (b.p.name === "零生" && a.p.name !== "零生") return 1;
+            const aIsRei = a.p.name === "零生" || a.p.isRei;
+            const bIsRei = b.p.name === "零生" || b.p.isRei;
+            if (aIsRei && !bIsRei) return -1;
+            if (!aIsRei && bIsRei) return 1;
             return a.origIdx - b.origIdx;
           });
       }
@@ -1874,7 +1879,7 @@
       }
 
       function getTurnOrder() {
-        enforceReiAsDealer();
+        ensureReiAlwaysPresentAndDealer();
         const n = state.players.length;
         const order = [];
         for (let i = 0; i < n; i++) {
@@ -1890,7 +1895,7 @@
       }
 
       function renderMultiplierBattleResult() {
-        enforceReiAsDealer();
+        ensureReiAlwaysPresentAndDealer();
         const tierCode = el.battleTierSelect ? el.battleTierSelect.value : "300C_LOW";
         const tierCoins = el.tierCoinInput ? Number(el.tierCoinInput.value) : 1000;
 
@@ -1903,8 +1908,10 @@
           }))
           .sort((a, b) => {
             if (b.rankVal !== a.rankVal) return b.rankVal - a.rankVal;
-            if (a.name === "零生" || a.origIdx === state.dealerIndex) return -1;
-            if (b.name === "零生" || b.origIdx === state.dealerIndex) return 1;
+            const aIsRei = a.name === "零生" || a.isRei;
+            const bIsRei = b.name === "零生" || b.isRei;
+            if (aIsRei && !bIsRei) return -1;
+            if (!aIsRei && bIsRei) return 1;
             return 0;
           });
 
@@ -1922,12 +1929,12 @@
         state.extractedDrinkSpec = `${drinkSpec.multText}（${drinkSpec.sipsText}）`;
         el.finalRoundCaption.textContent = "1ラウンド終了・飲む倍率/口数 抽出";
         el.winnerNameText.textContent = `${drinkSpec.summary} ｜ 役：${topHand.label}`;
-        state.resultSummary = `${top ? top.name : ""}（${topHand.label}） → ${drinkSpec.summary}`;
+        state.resultSummary = `${top ? top.name : "零生"}（${topHand.label}） → ${drinkSpec.summary}`;
 
         el.finalRankList.innerHTML = "";
         sorted.forEach((p, idx) => {
           const m = formatMultiplierBadge(p.hand);
-          const isDealer = p.name === "零生" || p.origIdx === state.dealerIndex;
+          const isDealer = p.name === "零生" || p.isRei;
           const row = document.createElement("div");
           row.className = `rank-row ${idx === 0 ? "rank-1" : ""}`;
           row.innerHTML = `
@@ -1971,7 +1978,7 @@
       }
 
       function render() {
-        enforceReiAsDealer();
+        ensureReiAlwaysPresentAndDealer();
         const roundLabel = `ROUND 1 / ${MAX_ROUNDS}`;
         el.roundProgressBadge.textContent = roundLabel;
         el.standingsRoundInfo.textContent = roundLabel;
@@ -1979,19 +1986,17 @@
 
         const ordered = getDisplayOrderedPlayers();
 
-        el.statusStrip.innerHTML = ordered.length
-          ? ordered.map(({ p, origIdx }) => {
-              const m = formatMultiplierBadge(p.hand);
-              const isDealer = p.name === "零生" || origIdx === state.dealerIndex;
-              return `
-                <div class="status-chip">
-                  <span>${escapeHtml(p.name)}</span>
-                  ${isDealer ? `<span class="badge-dealer">DEALER</span>` : ""}
-                  <strong style="color: ${m.isPenalty ? "#fca5a5" : "var(--gold-bright)"};">${escapeHtml(m.text)}</strong>
-                </div>
-              `;
-            }).join("")
-          : `<span class="helper-note">参加プレイヤーはまだ登録されていません。「+ プレイヤーを追加」から追加してください。</span>`;
+        el.statusStrip.innerHTML = ordered.map(({ p }) => {
+          const m = formatMultiplierBadge(p.hand);
+          const isDealer = p.name === "零生" || p.isRei;
+          return `
+            <div class="status-chip">
+              <span>${escapeHtml(p.name)}</span>
+              ${isDealer ? `<span class="badge-dealer">DEALER</span>` : ""}
+              <strong style="color: ${m.isPenalty ? "#fca5a5" : "var(--gold-bright)"};">${escapeHtml(m.text)}</strong>
+            </div>
+          `;
+        }).join("");
 
         const dealer = state.players[state.dealerIndex];
         const current = getCurrentPlayer();
@@ -2002,18 +2007,16 @@
           state.phase.toUpperCase();
 
         if (state.phase === "idle") {
-          el.turnRoleText.textContent = dealer ? "DEALER READY" : "READY";
-          el.turnActorText.textContent = dealer ? `${dealer.name}（親）` : "プレイヤーを追加してください";
+          el.turnRoleText.textContent = "DEALER READY";
+          el.turnActorText.textContent = `${dealer ? dealer.name : "零生"}（親）`;
           el.outcomeTitle.textContent = "勝負開始";
-          el.outcomeSub.textContent = state.players.length
-            ? "「ゲーム開始」または「ダイスを振る」を押してください"
-            : "「+ プレイヤーを追加」から名前を入力して追加してください";
+          el.outcomeSub.textContent = "「ゲーム開始」または「ダイスを振る」を押してください";
           el.rollDiceBtn.disabled = state.players.length < 1 || state.isAnimating;
           el.nextPlayerBtn.disabled = true;
           el.nextPlayerBtn.textContent = "次のプレイヤー";
         } else if (state.phase === "rolling" || state.phase === "decided") {
-          const isDealerTurn = current && dealer && current.id === dealer.id;
-          el.turnRoleText.textContent = isDealerTurn ? "DEALER'S TURN" : "CHALLENGER'S TURN";
+          const isDealerTurn = current && (current.name === "零生" || current.isRei);
+          el.turnRoleText.textContent = isDealerTurn ? "DEALER'S TURN (親)" : "CHALLENGER'S TURN";
           el.turnActorText.textContent = current ? current.name : "";
           el.rollDiceBtn.disabled = state.phase !== "rolling" || state.isAnimating;
           el.nextPlayerBtn.disabled = state.phase !== "decided" || state.isAnimating;
@@ -2030,34 +2033,32 @@
 
         el.rollCounter.textContent = `ROLL ${state.rollsUsed} / 3`;
 
-        el.standingsList.innerHTML = ordered.length
-          ? ordered.map(({ p, origIdx }) => {
-              const isCurrent = current && p.id === current.id && (state.phase === "rolling" || state.phase === "decided");
-              const m = formatMultiplierBadge(p.hand);
-              const isDealer = p.name === "零生" || origIdx === state.dealerIndex;
-              return `
-                <div class="player-card ${isCurrent ? "active-turn" : ""}">
-                  <div>
-                    <div class="player-name-row">
-                      <span>${escapeHtml(p.name)}</span>
-                      ${isDealer ? `<span class="badge-dealer">親</span>` : ""}
-                    </div>
-                    <div class="player-sub">役目：${escapeHtml(p.statusText)}</div>
-                  </div>
-                  <div style="display:flex; align-items:center; gap:8px;">
-                    <span class="player-mult ${m.isPenalty ? "penalty" : ""}">${escapeHtml(m.text)}</span>
-                    ${state.phase === "idle" ? `<button class="remove-btn" data-id="${p.id}">削除</button>` : ""}
-                  </div>
+        el.standingsList.innerHTML = ordered.map(({ p }) => {
+          const isCurrent = current && p.id === current.id && (state.phase === "rolling" || state.phase === "decided");
+          const m = formatMultiplierBadge(p.hand);
+          const isDealer = p.name === "零生" || p.isRei;
+          return `
+            <div class="player-card ${isCurrent ? "active-turn" : ""}">
+              <div>
+                <div class="player-name-row">
+                  <span>${escapeHtml(p.name)}</span>
+                  ${isDealer ? `<span class="badge-dealer">親</span>` : ""}
                 </div>
-              `;
-            }).join("")
-          : `<p class="helper-note">プレイヤーが登録されていません。</p>`;
+                <div class="player-sub">役目：${escapeHtml(p.statusText)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="player-mult ${m.isPenalty ? "penalty" : ""}">${escapeHtml(m.text)}</span>
+                ${!isDealer && state.phase === "idle" ? `<button class="remove-btn" data-id="${escapeHtml(String(p.id))}">削除</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
 
         el.standingsList.querySelectorAll(".remove-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const id = Number(btn.dataset.id);
-            state.players = state.players.filter((p) => p.id !== id);
-            enforceReiAsDealer();
+            const id = btn.dataset.id;
+            state.players = state.players.filter((p) => String(p.id) !== id);
+            ensureReiAlwaysPresentAndDealer();
             render();
           });
         });
@@ -2072,13 +2073,9 @@
       }
 
       async function startSingleRoundMatch() {
-        if (state.players.length < 1) {
-          await showRoyaleDialog({ title: "確認", message: "先に「+ プレイヤーを追加」からプレイヤーを登録してください。", mode: "alert" });
-          return;
-        }
+        ensureReiAlwaysPresentAndDealer();
         state.currentRound = 1;
         state.maxRounds = MAX_ROUNDS;
-        enforceReiAsDealer();
         el.finalResultPanel.classList.remove("visible");
 
         state.players.forEach((p) => {
@@ -2119,7 +2116,7 @@
         if (state.activeUsageRecordId) {
           attachResultToRecord(state.activeUsageRecordId, state.resultSummary, state.extractedDrinkSpec);
         } else {
-          const targetName = state.players.find((p) => p.name !== "零生")?.name || state.players[0]?.name || "未指定";
+          const targetName = state.players.find((p) => p.name !== "零生" && !p.isRei)?.name || "零生";
           addStandaloneBattleHistory(targetName, state.resultSummary, state.extractedDrinkSpec);
         }
         renderCoinsTab();
@@ -2136,14 +2133,21 @@
           await showRoyaleDialog({ title: "確認", message: "プレイヤー名を入力してください。", mode: "alert" });
           return;
         }
-        const nextId = state.players.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+        if (name === "零生") {
+          ensureReiAlwaysPresentAndDealer();
+          el.playerNameInput.value = "";
+          render();
+          return;
+        }
+        const nextId = state.players.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1;
         state.players.push({
           id: nextId,
           name,
+          isRei: false,
           hand: null,
           statusText: "待機中"
         });
-        enforceReiAsDealer();
+        ensureReiAlwaysPresentAndDealer();
         el.playerNameInput.value = "";
         render();
       });
@@ -2154,7 +2158,7 @@
       el.resetAllBtn.addEventListener("click", () => {
         state.currentRound = 1;
         state.maxRounds = MAX_ROUNDS;
-        state.players = [];
+        state.players = [createReiPlayer()];
         state.dealerIndex = 0;
         state.turnIndex = 0;
         state.rollsUsed = 0;
@@ -2258,8 +2262,8 @@
       });
 
       el.rotateDealerBtn.addEventListener("click", () => {
-        if (state.players.length === 0 || state.isAnimating || state.phase === "finished") return;
-        enforceReiAsDealer();
+        if (state.isAnimating || state.phase === "finished") return;
+        ensureReiAlwaysPresentAndDealer();
         render();
       });
 
@@ -2493,12 +2497,12 @@
             b.addEventListener("click", () => {
               const rec = coinStore.records.find((x) => x.id === b.dataset.id);
               if (!rec) return;
-              const nextPlayers = [{ id: 1, name: "零生", hand: null, statusText: "待機中" }];
+              const nextPlayers = [createReiPlayer()];
               if (rec.listenerName !== "零生") {
-                nextPlayers.push({ id: 2, name: rec.listenerName, hand: null, statusText: "待機中" });
+                nextPlayers.push({ id: 2, name: rec.listenerName, isRei: false, hand: null, statusText: "待機中" });
               }
               state.players = nextPlayers;
-              enforceReiAsDealer();
+              ensureReiAlwaysPresentAndDealer();
               state.turnIndex = 0;
               state.rollsUsed = 0;
               state.phase = "idle";
