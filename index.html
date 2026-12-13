@@ -84,7 +84,7 @@
       letter-spacing: 0.12em;
     }
 
-    /* Split Workspace: 左＝配信画面（150%基準・余白解消）、右＝管理画面（100%基準） */
+    /* Split Workspace: 左＝配信画面（150%基準）、右＝管理画面（100%基準） */
     .split-workspace {
       display: grid;
       grid-template-columns: minmax(640px, 1.24fr) minmax(450px, 0.76fr);
@@ -475,6 +475,89 @@
       font-size: 0.74rem;
     }
 
+    /* 1. 結果管理：企画全体の集計表示＆救済内訳 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: rgba(9, 8, 7, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      border-radius: 8px;
+      padding: 6px 7px;
+      text-align: center;
+    }
+
+    .kpi-card.highlight-rem {
+      border-color: var(--gold-bright);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.18), rgba(9, 8, 7, 0.85));
+    }
+
+    .kpi-label {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .kpi-value {
+      font-family: "Cinzel", "Noto Serif JP", serif;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1.15;
+    }
+
+    .relief-breakdown-box {
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 7px;
+    }
+
+    .relief-breakdown-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .relief-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .relief-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .relief-item {
+      background: rgba(16, 14, 11, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 6px;
+      padding: 4px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      gap: 4px;
+    }
+
+    .relief-item strong {
+      font-family: "Cinzel", serif;
+      font-size: 0.84rem;
+      color: var(--gold-bright);
+    }
+
     /* 下部：コンパクト役目一覧 */
     .yaku-panel {
       padding: 6px 10px;
@@ -529,7 +612,7 @@
     </header>
 
     <div class="split-workspace">
-      <!-- 左側：配信画面（150%基準・余白解消＆月モチーフ） -->
+      <!-- 左側：配信画面（150%基準・月モチーフ） -->
       <section class="broadcast-column" aria-label="配信画面">
         <div class="broadcast-150-outer" id="broadcastOuter">
           <div class="broadcast-150-inner" id="broadcastInner">
@@ -731,9 +814,92 @@
           </section>
         </div>
 
+        <!-- 4. 結果（結果管理・全体集計・救済内訳・残口操作） -->
         <div class="admin-pane" id="pane-result">
           <section class="panel">
-            <div class="panel-title"><span>対戦結果の確認・確定</span></div>
+            <div class="panel-title">
+              <span>企画全体の集計表示</span>
+              <span class="helper-note">※ 残口数は企画上の未処理分（飲酒義務量ではなく本人判断で取消・代替・終了可）</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card highlight-rem">
+                <div class="kpi-label">残口数<br>（企画上未処理）</div>
+                <div class="kpi-value" id="kpiRemainingSips">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">済口数<br>（手動実施記録）</div>
+                <div class="kpi-value" id="kpiDoneSips">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">救済済数</div>
+                <div class="kpi-value" id="kpiReliefUsed">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">未使用の<br>救済ストック</div>
+                <div class="kpi-value" id="kpiReliefStock">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">中止・代替済数</div>
+                <div class="kpi-value" id="kpiCanceledOrAlt">0</div>
+              </div>
+            </div>
+
+            <!-- 救済の内訳 -->
+            <div class="relief-breakdown-box">
+              <div class="relief-breakdown-title">救済の内訳（種類別使用回数）</div>
+              <div class="relief-grid-3">
+                <div class="relief-item">
+                  <span>通常救済</span>
+                  <strong id="countNormalRelief">0回</strong>
+                </div>
+                <div class="relief-item">
+                  <span>水分補給監督官特典</span>
+                  <strong id="countHydrationPerk">0回</strong>
+                </div>
+                <div class="relief-item">
+                  <span>その他確定済特典</span>
+                  <strong id="countOtherPerk">0回</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 残口数・救済ストック操作（取消・代替・終了・手動実施登録・救済使用） -->
+            <div class="grid-3">
+              <div class="field">
+                <label for="mgmtCountInput">対象口数・回数</label>
+                <input id="mgmtCountInput" type="number" value="1" min="1" step="1" />
+              </div>
+              <div class="field">
+                <label for="reliefKindSel">救済種別（救済使用時）</label>
+                <select id="reliefKindSel">
+                  <option value="normal">通常救済</option>
+                  <option value="hydration">水分補給監督官の特典</option>
+                  <option value="other">その他、確定済みの特典</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mgmtNoteInput">処理メモ・代替内容</label>
+                <input id="mgmtNoteInput" type="text" placeholder="例：本人判断で代替・終了" />
+              </div>
+            </div>
+
+            <div class="action-row" style="margin-bottom:6px;">
+              <button class="btn-emerald" id="addRemainingSipsBtn">+ 残口追加</button>
+              <button class="btn-gold" id="recordDoneManualBtn">済口として手動登録</button>
+              <button class="btn-dark" id="cancelRemainingBtn">残口取消</button>
+              <button class="btn-dark" id="substituteRemainingBtn">残口代替</button>
+              <button class="btn-danger" id="endRemainingBtn">残口終了</button>
+            </div>
+
+            <div class="action-row">
+              <button class="btn-gold" id="addReliefStockBtn">+ 救済ストック追加</button>
+              <button class="btn-emerald" id="useReliefStockBtn">救済ストックを使用（内訳加算）</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title"><span>対戦結果の確認・履歴確定</span></div>
             <div class="field">
               <label for="resultPreviewInput">現在の対戦結果</label>
               <input id="resultPreviewInput" type="text" readonly />
@@ -761,7 +927,7 @@
         <div class="admin-pane" id="pane-history">
           <section class="panel">
             <div class="panel-title">
-              <span>対戦履歴</span>
+              <span>対戦・結果管理履歴</span>
               <button class="btn-danger" id="clearHistoryBtn">履歴クリア</button>
             </div>
             <div class="history-table-wrap">
@@ -773,7 +939,7 @@
                     <th>参加内容</th>
                     <th>神座役</th>
                     <th>リスナー役</th>
-                    <th>勝敗・演出</th>
+                    <th>勝敗・処理</th>
                   </tr>
                 </thead>
                 <tbody id="historyTbody"></tbody>
@@ -849,7 +1015,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v7";
+      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v8";
 
       const PIP_PATTERNS = {
         1: [4], 2: [2, 6], 3: [2, 4, 6],
@@ -861,7 +1027,6 @@
         4: { x: 0, y: 90, z: 0 }, 5: { x: -90, y: 0, z: 0 }, 6: { x: 0, y: 180, z: 0 }
       };
 
-      // 外枠幅に合わせて150%表示を赤枠余白なくフィットさせる
       function syncBroadcastFill() {
         const outer = document.getElementById("broadcastOuter");
         const inner = document.getElementById("broadcastInner");
@@ -903,7 +1068,20 @@
           intakeLogs: [],
           queue: [],
           history: [],
-          settings: { minCoin: 300, maxRoll: 3, finalCall: "open" }
+          settings: { minCoin: 300, maxRoll: 3, finalCall: "open" },
+          // 1. 結果管理：企画全体集計（救済済み・実施済み・代替済みを個別に集計）
+          resultStats: {
+            remainingSips: 0,     // 残口数（企画上の未処理分）
+            doneSips: 0,          // 済口数（本人が手動で登録した実施記録）
+            reliefUsed: 0,        // 救済済数
+            reliefStock: 0,       // 未使用の救済ストック
+            canceledOrAlt: 0,     // 中止・代替済数
+            reliefBreakdown: {
+              normal: 0,          // 通常救済の使用回数
+              hydration: 0,       // 水分補給監督官の特典使用回数
+              other: 0            // その他、確定済みの特典使用回数
+            }
+          }
         };
       }
 
@@ -913,8 +1091,15 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
-          return Object.assign(createDefaultState(), parsed, {
-            settings: Object.assign(createDefaultState().settings, parsed.settings || {})
+          const def = createDefaultState();
+          return Object.assign(def, parsed, {
+            settings: Object.assign(def.settings, parsed.settings || {}),
+            resultStats: Object.assign(def.resultStats, parsed.resultStats || {}, {
+              reliefBreakdown: Object.assign(
+                def.resultStats.reliefBreakdown,
+                (parsed.resultStats && parsed.resultStats.reliefBreakdown) || {}
+              )
+            })
           });
         } catch (_) {
           return createDefaultState();
@@ -1212,6 +1397,148 @@
         renderAll();
       });
 
+      // 1. 結果管理アクション（残口数・済口数・救済済数・未使用救済ストック・中止/代替済数を個別に集計）
+      function getMgmtCount() {
+        return Math.max(1, Math.floor(Number(document.getElementById("mgmtCountInput").value) || 1));
+      }
+
+      function getMgmtNote() {
+        return document.getElementById("mgmtNoteInput").value.trim();
+      }
+
+      document.getElementById("addRemainingSipsBtn").addEventListener("click", () => {
+        const cnt = getMgmtCount();
+        const note = getMgmtNote() || "企画上の残口追加";
+        data.resultStats.remainingSips += cnt;
+        data.history.unshift({
+          time: nowLabel(),
+          listenerName: "企画全体",
+          usageLabel: `残口 +${cnt}`,
+          dealerHand: "-",
+          listenerHand: "-",
+          outcome: `残口数登録（${note}）`
+        });
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("recordDoneManualBtn").addEventListener("click", () => {
+        const cnt = getMgmtCount();
+        const note = getMgmtNote() || "本人手動実施登録";
+        const deductRem = Math.min(data.resultStats.remainingSips, cnt);
+        data.resultStats.remainingSips -= deductRem;
+        data.resultStats.doneSips += cnt;
+        data.history.unshift({
+          time: nowLabel(),
+          listenerName: duel.listenerName !== "未選択リスナー" ? duel.listenerName : "神座零生",
+          usageLabel: `済口 +${cnt}`,
+          dealerHand: "-",
+          listenerHand: "-",
+          outcome: `実施済み登録（${note}）`
+        });
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("cancelRemainingBtn").addEventListener("click", () => {
+        const cnt = Math.min(data.resultStats.remainingSips, getMgmtCount());
+        if (cnt <= 0) return;
+        const note = getMgmtNote() || "本人判断で取消";
+        data.resultStats.remainingSips -= cnt;
+        data.resultStats.canceledOrAlt += cnt;
+        data.history.unshift({
+          time: nowLabel(),
+          listenerName: "企画全体",
+          usageLabel: `取消 ${cnt}`,
+          dealerHand: "-",
+          listenerHand: "-",
+          outcome: `中止・代替済（取消：${note}）`
+        });
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("substituteRemainingBtn").addEventListener("click", () => {
+        const cnt = Math.min(data.resultStats.remainingSips, getMgmtCount());
+        if (cnt <= 0) return;
+        const note = getMgmtNote() || "本人判断で代替";
+        data.resultStats.remainingSips -= cnt;
+        data.resultStats.canceledOrAlt += cnt;
+        data.history.unshift({
+          time: nowLabel(),
+          listenerName: "企画全体",
+          usageLabel: `代替 ${cnt}`,
+          dealerHand: "-",
+          listenerHand: "-",
+          outcome: `中止・代替済（代替：${note}）`
+        });
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("endRemainingBtn").addEventListener("click", () => {
+        const cnt = Math.min(data.resultStats.remainingSips, getMgmtCount());
+        if (cnt <= 0) return;
+        const note = getMgmtNote() || "本人判断で終了";
+        data.resultStats.remainingSips -= cnt;
+        data.resultStats.canceledOrAlt += cnt;
+        data.history.unshift({
+          time: nowLabel(),
+          listenerName: "企画全体",
+          usageLabel: `残口終了 ${cnt}`,
+          dealerHand: "-",
+          listenerHand: "-",
+          outcome: `中止・代替済（終了：${note}）`
+        });
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("addReliefStockBtn").addEventListener("click", () => {
+        const cnt = getMgmtCount();
+        data.resultStats.reliefStock += cnt;
+        data.history.unshift({
+          time: nowLabel(),
+          listenerName: "企画全体",
+          usageLabel: `救済ストック +${cnt}`,
+          dealerHand: "-",
+          listenerHand: "-",
+          outcome: getMgmtNote() || "未使用救済ストック追加"
+        });
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("useReliefStockBtn").addEventListener("click", () => {
+        const cnt = Math.min(data.resultStats.reliefStock, getMgmtCount());
+        if (cnt <= 0) {
+          alert("未使用の救済ストックがありません。");
+          return;
+        }
+        const kind = document.getElementById("reliefKindSel").value;
+        const kindLabel =
+          kind === "normal" ? "通常救済" :
+          kind === "hydration" ? "水分補給監督官の特典" : "その他、確定済みの特典";
+
+        data.resultStats.reliefStock -= cnt;
+        data.resultStats.reliefUsed += cnt;
+        data.resultStats.reliefBreakdown[kind] = (data.resultStats.reliefBreakdown[kind] || 0) + cnt;
+
+        const deductRem = Math.min(data.resultStats.remainingSips, cnt);
+        data.resultStats.remainingSips -= deductRem;
+
+        data.history.unshift({
+          time: nowLabel(),
+          listenerName: duel.listenerName !== "未選択リスナー" ? duel.listenerName : "企画全体",
+          usageLabel: `救済使用 ${cnt}回`,
+          dealerHand: "-",
+          listenerHand: "-",
+          outcome: `救済済（${kindLabel}${getMgmtNote() ? ` / ${getMgmtNote()}` : ""}）`
+        });
+        saveState();
+        renderAll();
+      });
+
       function buildDiceRow(el, prefix) {
         el.innerHTML = "";
         for (let i = 0; i < 3; i++) {
@@ -1443,7 +1770,23 @@
         document.getElementById("resultMemoInput").value = "";
       });
 
+      function renderResultStats() {
+        const st = data.resultStats;
+        const br = st.reliefBreakdown || { normal: 0, hydration: 0, other: 0 };
+        document.getElementById("kpiRemainingSips").textContent = st.remainingSips.toLocaleString();
+        document.getElementById("kpiDoneSips").textContent = st.doneSips.toLocaleString();
+        document.getElementById("kpiReliefUsed").textContent = st.reliefUsed.toLocaleString();
+        document.getElementById("kpiReliefStock").textContent = st.reliefStock.toLocaleString();
+        document.getElementById("kpiCanceledOrAlt").textContent = st.canceledOrAlt.toLocaleString();
+
+        document.getElementById("countNormalRelief").textContent = `${(br.normal || 0).toLocaleString()}回`;
+        document.getElementById("countHydrationPerk").textContent = `${(br.hydration || 0).toLocaleString()}回`;
+        document.getElementById("countOtherPerk").textContent = `${(br.other || 0).toLocaleString()}回`;
+      }
+
       function renderAdmin() {
+        renderResultStats();
+
         const fb = document.getElementById("fallbackBox");
         if (wsState.fallbackItem) {
           fb.style.display = "flex";
