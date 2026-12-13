@@ -84,7 +84,7 @@
       letter-spacing: 0.12em;
     }
 
-    /* Split Workspace: 左＝配信画面（150%基準）、右＝管理画面（100%基準） */
+    /* Split Workspace: 左＝配信画面（150%基準・余白解消）、右＝管理画面（100%基準） */
     .split-workspace {
       display: grid;
       grid-template-columns: minmax(640px, 1.24fr) minmax(450px, 0.76fr);
@@ -612,7 +612,7 @@
     </header>
 
     <div class="split-workspace">
-      <!-- 左側：配信画面（150%基準・月モチーフ） -->
+      <!-- 左側：配信画面（150%基準・余白解消＆月モチーフ） -->
       <section class="broadcast-column" aria-label="配信画面">
         <div class="broadcast-150-outer" id="broadcastOuter">
           <div class="broadcast-150-inner" id="broadcastInner">
@@ -632,7 +632,7 @@
                 <span>神座零生</span>
               </div>
               <div id="obsDuelSub" style="font-size:0.64rem; color:var(--gold-bright); margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                300C以上参加／引き分け時は決着まで振り直し
+                300C以上参加／役なし同士は合計値決着・同合計のみ振り直し
               </div>
 
               <div class="duel-grid">
@@ -814,7 +814,6 @@
           </section>
         </div>
 
-        <!-- 4. 結果（結果管理・全体集計・救済内訳・残口操作） -->
         <div class="admin-pane" id="pane-result">
           <section class="panel">
             <div class="panel-title">
@@ -845,7 +844,6 @@
               </div>
             </div>
 
-            <!-- 救済の内訳 -->
             <div class="relief-breakdown-box">
               <div class="relief-breakdown-title">救済の内訳（種類別使用回数）</div>
               <div class="relief-grid-3">
@@ -864,7 +862,6 @@
               </div>
             </div>
 
-            <!-- 残口数・救済ストック操作（取消・代替・終了・手動実施登録・救済使用） -->
             <div class="grid-3">
               <div class="field">
                 <label for="mgmtCountInput">対象口数・回数</label>
@@ -982,7 +979,7 @@
     <section class="panel yaku-panel">
       <div class="panel-title">
         <span>☾ HAND RANKINGS / 役目一覧</span>
-        <span class="helper-note">※ 役の順位・役なし・振り直し条件の詳細は既存仕様・企画書に合わせて運用</span>
+        <span class="helper-note">※ 役なし同士は出目合計値で勝敗判定（同合計のみ振り直し）</span>
       </div>
       <div class="yaku-grid">
         <div class="yaku-card">
@@ -1002,8 +999,8 @@
           <div class="yaku-ex">【 ペア＋残り1個 】</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">5. 役なし</span><span class="yaku-mult">未確定</span></div>
-          <div class="yaku-ex">【 役が成立しない 】</div>
+          <div class="yaku-top"><span class="yaku-name">5. 役なし</span><span class="yaku-mult">合計勝負</span></div>
+          <div class="yaku-ex">【 出目合計で判定 】</div>
         </div>
         <div class="yaku-card">
           <div class="yaku-top"><span class="yaku-name">6. ヒフミ</span><span class="yaku-mult penalty">救済</span></div>
@@ -1015,7 +1012,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v8";
+      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v9";
 
       const PIP_PATTERNS = {
         1: [4], 2: [2, 6], 3: [2, 4, 6],
@@ -1043,17 +1040,32 @@
       }
       window.addEventListener("resize", syncBroadcastFill);
 
+      // パターンB：役評価＋3個の出目合計値（sum）を算出
       function evaluateHand(dice) {
+        const sum = dice[0] + dice[1] + dice[2];
         const sorted = [...dice].sort((a, b) => a - b);
         const [a, b, c] = sorted;
         const key = sorted.join("-");
-        if (a === 1 && b === 1 && c === 1) return { type: "pinzoro", power: 1000, label: "ピンゾロ（1・1・1）" };
-        if (a === b && b === c) return { type: "zorome", power: 800 + a * 10, label: `${a}のゾロ目` };
-        if (key === "4-5-6") return { type: "shigoro", power: 700, label: "シゴロ（4・5・6）" };
-        if (a === b) return { type: "point", power: 500 + c * 10, label: `${c}の目` };
-        if (b === c) return { type: "point", power: 500 + a * 10, label: `${a}の目` };
-        if (key === "1-2-3") return { type: "hifumi", power: 100, label: "ヒフミ（1・2・3）" };
-        return { type: "none", power: 0, label: "役なし" };
+
+        if (a === 1 && b === 1 && c === 1) {
+          return { type: "pinzoro", isNoRole: false, power: 1000, sum, label: `ピンゾロ（1・1・1 / 合計${sum}）` };
+        }
+        if (a === b && b === c) {
+          return { type: "zorome", isNoRole: false, power: 800 + a * 10, sum, label: `${a}のゾロ目（合計${sum}）` };
+        }
+        if (key === "4-5-6") {
+          return { type: "shigoro", isNoRole: false, power: 700, sum, label: `シゴロ（4・5・6 / 合計${sum}）` };
+        }
+        if (a === b) {
+          return { type: "point", isNoRole: false, power: 500 + c * 10, sum, label: `${c}の目（合計${sum}）` };
+        }
+        if (b === c) {
+          return { type: "point", isNoRole: false, power: 500 + a * 10, sum, label: `${a}の目（合計${sum}）` };
+        }
+        if (key === "1-2-3") {
+          return { type: "hifumi", isNoRole: false, power: 100, sum, label: `ヒフミ（1・2・3 / 合計${sum}）` };
+        }
+        return { type: "none", isNoRole: true, power: 0, sum, label: `役なし（合計${sum}）` };
       }
 
       function nowLabel() {
@@ -1069,17 +1081,16 @@
           queue: [],
           history: [],
           settings: { minCoin: 300, maxRoll: 3, finalCall: "open" },
-          // 1. 結果管理：企画全体集計（救済済み・実施済み・代替済みを個別に集計）
           resultStats: {
-            remainingSips: 0,     // 残口数（企画上の未処理分）
-            doneSips: 0,          // 済口数（本人が手動で登録した実施記録）
-            reliefUsed: 0,        // 救済済数
-            reliefStock: 0,       // 未使用の救済ストック
-            canceledOrAlt: 0,     // 中止・代替済数
+            remainingSips: 0,
+            doneSips: 0,
+            reliefUsed: 0,
+            reliefStock: 0,
+            canceledOrAlt: 0,
             reliefBreakdown: {
-              normal: 0,          // 通常救済の使用回数
-              hydration: 0,       // 水分補給監督官の特典使用回数
-              other: 0            // その他、確定済みの特典使用回数
+              normal: 0,
+              hydration: 0,
+              other: 0
             }
           }
         };
@@ -1397,7 +1408,6 @@
         renderAll();
       });
 
-      // 1. 結果管理アクション（残口数・済口数・救済済数・未使用救済ストック・中止/代替済数を個別に集計）
       function getMgmtCount() {
         return Math.max(1, Math.floor(Number(document.getElementById("mgmtCountInput").value) || 1));
       }
@@ -1600,18 +1610,48 @@
           title.textContent = "♛ 神座零生 勝利！対戦終了";
           body.textContent = `神座 ${duel.dealerHand.label} VS ${duel.listenerName} ${duel.listenerHand.label}`;
         } else {
-          tag.textContent = "☾ DRAW • 決着まで振り直し";
+          tag.textContent = "☾ DRAW • 合計同値のため振り直し";
           title.textContent = "⚖ 引き分け！振り直し";
-          body.textContent = "同等の役のため、決着がつくまで振り直します。";
+          body.textContent = `合計値（神座${duel.dealerHand.sum} / ${duel.listenerName}${duel.listenerHand.sum}）が同値のため振り直します。`;
         }
         ov.classList.add("show");
+      }
+
+      // パターンB：役なし同士のときは出目合計値で勝敗判定、合計まで同じ場合のみ引き分け
+      function resolveDuelOutcome(dealerHand, listenerHand) {
+        if (dealerHand.isNoRole && listenerHand.isNoRole) {
+          if (listenerHand.sum > dealerHand.sum) {
+            return {
+              type: "listener_win",
+              text: `${duel.listenerName} 勝利（役なし合計 ${listenerHand.sum} > ${dealerHand.sum}・乾杯）`
+            };
+          }
+          if (dealerHand.sum > listenerHand.sum) {
+            return {
+              type: "dealer_win",
+              text: `神座零生 勝利（役なし合計 ${dealerHand.sum} > ${listenerHand.sum}・終了）`
+            };
+          }
+          return {
+            type: "draw",
+            text: `引き分け（役なし合計 ${dealerHand.sum} 同値・決着まで振り直し）`
+          };
+        }
+
+        if (listenerHand.power > dealerHand.power) {
+          return { type: "listener_win", text: `${duel.listenerName} 勝利（乾杯演出）` };
+        }
+        if (dealerHand.power > listenerHand.power) {
+          return { type: "dealer_win", text: "神座零生 勝利（対戦終了）" };
+        }
+        return { type: "draw", text: "引き分け（決着まで振り直し）" };
       }
 
       function renderBroadcast() {
         document.getElementById("obsListenerName").textContent = duel.listenerName;
         document.getElementById("listenerBoxTitle").textContent = `✦ ${duel.listenerName}`;
         document.getElementById("obsDuelSub").textContent =
-          duel.queueId ? `${duel.usageLabel}（${duel.coins}C）` : `300C以上参加／引き分け時は決着まで振り直し`;
+          duel.queueId ? `${duel.usageLabel}（${duel.coins}C）` : `300C以上参加／役なし同士は合計値決着・同合計のみ振り直し`;
 
         document.getElementById("dealerHandLabel").textContent = duel.dealerHand ? `役：${duel.dealerHand.label}` : "役：未確定";
         document.getElementById("listenerHandLabel").textContent = duel.listenerHand ? `役：${duel.listenerHand.label}` : "役：未確定";
@@ -1687,16 +1727,9 @@
           } else {
             duel.listenerHand = hand;
             duel.turn = "resolved";
-            if (duel.listenerHand.power > duel.dealerHand.power) {
-              duel.outcomeType = "listener_win";
-              duel.outcomeText = `${duel.listenerName} 勝利（乾杯演出）`;
-            } else if (duel.dealerHand.power > duel.listenerHand.power) {
-              duel.outcomeType = "dealer_win";
-              duel.outcomeText = "神座零生 勝利（対戦終了）";
-            } else {
-              duel.outcomeType = "draw";
-              duel.outcomeText = "引き分け（決着まで振り直し）";
-            }
+            const judged = resolveDuelOutcome(duel.dealerHand, duel.listenerHand);
+            duel.outcomeType = judged.type;
+            duel.outcomeText = judged.text;
             showBroadcastPopup(duel.outcomeType);
           }
           renderBroadcast();
