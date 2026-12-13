@@ -35,7 +35,7 @@
     }
 
     .app-container {
-      max-width: 1840px;
+      max-width: 1920px;
       margin: 0 auto;
     }
 
@@ -84,10 +84,10 @@
       letter-spacing: 0.12em;
     }
 
-    /* Split Workspace: 左＝配信画面（150%基準・余白最小化）、右＝管理画面（100%基準） */
+    /* Split Workspace: 左＝配信画面（150%基準・余白解消）、右＝管理画面（100%基準） */
     .split-workspace {
       display: grid;
-      grid-template-columns: minmax(640px, 1.22fr) minmax(460px, 0.78fr);
+      grid-template-columns: minmax(640px, 1.24fr) minmax(450px, 0.76fr);
       gap: 10px;
       align-items: start;
       margin-bottom: 6px;
@@ -116,9 +116,10 @@
     }
 
     .broadcast-150-inner {
-      zoom: 1.5;
+      --base-zoom: 1.5;
+      zoom: var(--base-zoom);
       transform-origin: top left;
-      width: calc(100% / 1.5);
+      width: 100%;
     }
 
     .felt-stage {
@@ -528,10 +529,10 @@
     </header>
 
     <div class="split-workspace">
-      <!-- 左側：配信画面（150%基準・余白最小化＆月モチーフ） -->
+      <!-- 左側：配信画面（150%基準・余白解消＆月モチーフ） -->
       <section class="broadcast-column" aria-label="配信画面">
-        <div class="broadcast-150-outer">
-          <div class="broadcast-150-inner">
+        <div class="broadcast-150-outer" id="broadcastOuter">
+          <div class="broadcast-150-inner" id="broadcastInner">
             <div class="felt-stage">
               <div class="obs-top-row">
                 <span>☾ OBS 150%</span>
@@ -848,7 +849,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v6";
+      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v7";
 
       const PIP_PATTERNS = {
         1: [4], 2: [2, 6], 3: [2, 4, 6],
@@ -859,6 +860,23 @@
         1: { x: 0, y: 0, z: 0 }, 2: { x: 90, y: 0, z: 0 }, 3: { x: 0, y: -90, z: 0 },
         4: { x: 0, y: 90, z: 0 }, 5: { x: -90, y: 0, z: 0 }, 6: { x: 0, y: 180, z: 0 }
       };
+
+      // 外枠幅に合わせて150%表示を赤枠余白なくフィットさせる
+      function syncBroadcastFill() {
+        const outer = document.getElementById("broadcastOuter");
+        const inner = document.getElementById("broadcastInner");
+        if (!outer || !inner) return;
+        const availW = Math.max(240, outer.clientWidth - 6);
+        inner.style.zoom = "1.5";
+        inner.style.width = `${(availW / 1.5).toFixed(2)}px`;
+      }
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(syncBroadcastFill);
+        const outerEl = document.getElementById("broadcastOuter");
+        if (outerEl) ro.observe(outerEl);
+      }
+      window.addEventListener("resize", syncBroadcastFill);
 
       function evaluateHand(dice) {
         const sorted = [...dice].sort((a, b) => a - b);
@@ -1577,6 +1595,7 @@
         renderBroadcast();
         renderAdmin();
         updateWsBadge();
+        syncBroadcastFill();
       }
 
       buildDiceRow(document.getElementById("dealerDiceRow"), "dealer");
