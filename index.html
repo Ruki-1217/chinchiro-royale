@@ -18,8 +18,8 @@
       --gold-border: rgba(212, 175, 55, 0.45);
       --text-main: #f8f5ec;
       --text-muted: #b0a89a;
-      --die-size: 40px;
-      --die-half: 20px;
+      --die-size: 46px;
+      --die-half: 23px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,17 +31,17 @@
       color: var(--text-main);
       font-family: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
       min-height: 100vh;
-      padding: 18px 16px 48px;
+      padding: 14px 16px 44px;
     }
 
-    .app-container { max-width: 1560px; margin: 0 auto; }
+    .app-container { max-width: 1640px; margin: 0 auto; }
 
     /* Header */
     .header {
       position: relative;
       text-align: center;
-      margin-bottom: 14px;
-      padding: 14px 16px 16px;
+      margin-bottom: 12px;
+      padding: 12px 16px 14px;
       background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.09), transparent);
       border-top: 1px solid rgba(212, 175, 55, 0.35);
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
@@ -57,7 +57,7 @@
 
     .header h1 {
       font-family: "Cinzel", serif;
-      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      font-size: clamp(1.5rem, 3.2vw, 2.3rem);
       font-weight: 900;
       letter-spacing: 0.16em;
       background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-main) 52%, var(--gold-dark) 100%);
@@ -69,10 +69,10 @@
     .header .subtitle {
       font-family: "Cinzel", "Noto Serif JP", serif;
       font-size: 0.74rem;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       color: var(--gold-bright);
       opacity: 0.88;
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     /* Top Mode Tabs */
@@ -80,12 +80,12 @@
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
     .tab-btn {
-      padding: 9px 18px;
+      padding: 8px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 700;
@@ -114,37 +114,25 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Split Workspace: 左＝配信画面（150%基準・見切れ防止）、右＝管理画面（100%基準） */
+    /* Split Workspace: 左＝配信画面（150%基準・枠いっぱい拡張）、右＝管理画面（100%基準） */
     .split-workspace {
       display: grid;
-      grid-template-columns: minmax(540px, 1.08fr) minmax(480px, 0.92fr);
-      gap: 18px;
+      grid-template-columns: minmax(580px, 1.15fr) minmax(460px, 0.85fr);
+      gap: 16px;
       align-items: start;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 1180px) {
       .split-workspace { grid-template-columns: 1fr; }
     }
 
-    .broadcast-column { position: sticky; top: 14px; }
+    .broadcast-column { position: sticky; top: 12px; }
 
     .broadcast-150-outer {
+      width: 100%;
       border-radius: 14px;
       border: 1px solid var(--gold-border);
-      background: rgba(12, 10, 8, 0.96);
-      overflow: hidden;
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.78);
-    }
-
-    /* 150%表示を基準としつつ内部がはみ出さないようスケール計算 */
-    .broadcast-150-inner {
-      zoom: 1.5;
-      transform-origin: top left;
-      width: calc(100% / 1.5);
-    }
-
-    .mahogany-frame {
       background:
         repeating-linear-gradient(
           92deg,
@@ -154,41 +142,62 @@
           rgba(0, 0, 0, 0.18) 8px
         ),
         linear-gradient(145deg, #4a2b18 0%, #2c170c 48%, #180c05 100%);
-      padding: 8px;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.48);
+      padding: 7px;
+      overflow: hidden;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.78);
+    }
+
+    /* 150%表示を基準としつつ外枠いっぱいへ広がるよう設計 */
+    .broadcast-150-inner {
+      zoom: 1.5;
+      transform-origin: top left;
+      width: calc(100% / 1.5);
+    }
+
+    .mahogany-frame {
+      width: 100%;
+      background: transparent;
+      border-radius: 10px;
     }
 
     .felt-stage {
       position: relative;
-      border-radius: 8px;
+      width: 100%;
+      border-radius: 9px;
       padding: 10px 10px 12px;
       text-align: center;
       overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.36);
       background:
-        radial-gradient(circle at 86% 18%, rgba(255, 240, 173, 0.14) 0%, transparent 28%),
-        radial-gradient(ellipse 78% 68% at 50% 48%, #1b5a3c 0%, #103c27 56%, #071e13 100%);
-      box-shadow: inset 0 0 44px rgba(0, 0, 0, 0.84);
+        radial-gradient(circle at 88% 14%, rgba(255, 240, 173, 0.14) 0%, transparent 26%),
+        radial-gradient(ellipse 82% 72% at 50% 50%, #1d6342 0%, #103e28 58%, #071e13 100%);
+      box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.84);
     }
 
-    /* 月・星の装飾レイヤー */
-    .lunar-decor {
-      position: absolute;
-      top: 6px;
-      right: 10px;
-      pointer-events: none;
+    .obs-top-row {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 4px;
-      opacity: 0.72;
+      font-size: 0.68rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+
+    .obs-top-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .crescent-moon {
-      width: 22px;
-      height: 22px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      box-shadow: -5px 2px 0 0 var(--gold-bright), 0 0 12px rgba(255, 240, 173, 0.45);
-      transform: rotate(-18deg);
+      box-shadow: -3px 1px 0 0 var(--gold-bright), 0 0 8px rgba(255, 240, 173, 0.45);
+      transform: rotate(-16deg);
+      display: inline-block;
     }
 
     .star-sparkle {
@@ -207,15 +216,15 @@
 
     .duel-box {
       min-width: 0;
-      background: linear-gradient(180deg, rgba(10, 24, 17, 0.82), rgba(5, 13, 9, 0.88));
-      border: 1px solid rgba(212, 175, 55, 0.34);
+      background: linear-gradient(180deg, rgba(10, 26, 18, 0.84), rgba(5, 13, 9, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.36);
       border-radius: 9px;
       padding: 8px 6px;
     }
 
     .duel-box.active-turn {
       border-color: var(--gold-bright);
-      box-shadow: 0 0 12px rgba(255, 240, 173, 0.3);
+      box-shadow: 0 0 12px rgba(255, 240, 173, 0.32);
     }
 
     .duel-box-title {
@@ -244,9 +253,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 5px;
-      perspective: 600px;
-      height: 46px;
+      gap: 6px;
+      perspective: 650px;
+      height: 52px;
     }
 
     .die-slot {
@@ -263,7 +272,7 @@
 
     @keyframes dieJump {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      35% { transform: translate3d(0, -14px, 16px) scale(1.1); }
+      35% { transform: translate3d(0, -15px, 16px) scale(1.1); }
       70% { transform: translate3d(0, -4px, 6px) scale(1.02); }
       100% { transform: translate3d(0, 0, 0) scale(1); }
     }
@@ -274,11 +283,11 @@
     }
 
     .die-face {
-      position: absolute; width: var(--die-size); height: var(--die-size); border-radius: 7px;
+      position: absolute; width: var(--die-size); height: var(--die-size); border-radius: 8px;
       background: radial-gradient(circle at 28% 24%, #ffffff 0%, #f4ede0 56%, #d9ccb6 100%);
       border: 1px solid rgba(255, 255, 255, 0.92);
       display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-      padding: 4px; backface-visibility: hidden;
+      padding: 5px; backface-visibility: hidden;
     }
 
     .face-1 { transform: rotateY(0deg) translateZ(var(--die-half)); }
@@ -288,9 +297,9 @@
     .face-5 { transform: rotateX(90deg) translateZ(var(--die-half)); }
     .face-2 { transform: rotateX(-90deg) translateZ(var(--die-half)); }
 
-    .pip { width: 6px; height: 6px; border-radius: 50%; background: #181512; align-self: center; justify-self: center; opacity: 0; }
+    .pip { width: 7px; height: 7px; border-radius: 50%; background: #181512; align-self: center; justify-self: center; opacity: 0; }
     .pip.active { opacity: 1; }
-    .pip.red { width: 8.5px; height: 8.5px; background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b); }
+    .pip.red { width: 10px; height: 10px; background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b); }
 
     .outcome-ribbon {
       padding: 7px 10px;
@@ -300,7 +309,7 @@
       border: 1px solid rgba(212, 175, 55, 0.34);
     }
 
-    .outcome-title { font-size: 0.92rem; font-weight: 700; color: var(--gold-bright); }
+    .outcome-title { font-size: 0.94rem; font-weight: 700; color: var(--gold-bright); }
     .outcome-sub { font-size: 0.7rem; color: var(--text-main); margin-top: 2px; }
 
     .broadcast-popup-overlay {
@@ -319,7 +328,7 @@
 
     .broadcast-popup-card {
       width: 100%;
-      max-width: 300px;
+      max-width: 320px;
       background: linear-gradient(175deg, #241e14 0%, #100e0b 100%);
       border: 2px solid var(--gold-bright);
       border-radius: 12px;
@@ -553,29 +562,27 @@
 
     <div id="mode-live" class="tab-panel active">
       <div class="split-workspace">
-        <!-- 左側：配信画面（150%基準・見切れ防止＆月モチーフ） -->
+        <!-- 左側：配信画面（150%基準・枠いっぱい拡張＆月モチーフ） -->
         <section class="broadcast-column" aria-label="配信画面">
           <div class="broadcast-150-outer">
             <div class="broadcast-150-inner">
               <div class="mahogany-frame">
                 <div class="felt-stage">
-                  <div class="lunar-decor" aria-hidden="true">
-                    <span class="star-sparkle">✦</span>
-                    <span class="crescent-moon"></span>
-                    <span class="star-sparkle">✦</span>
-                  </div>
-
-                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.68rem; color:var(--gold-bright); margin-bottom:4px; padding-right:34px;">
+                  <div class="obs-top-row">
                     <span>☾ OBS 150%</span>
-                    <span id="obsDuelBadge">STANDBY</span>
+                    <div class="obs-top-right">
+                      <span class="star-sparkle">✦</span>
+                      <span class="crescent-moon" aria-hidden="true"></span>
+                      <span id="obsDuelBadge">STANDBY</span>
+                    </div>
                   </div>
 
-                  <div style="font-size:0.92rem; font-weight:700; color:#ffffff; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  <div style="font-size:0.94rem; font-weight:700; color:#ffffff; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                     <span id="obsListenerName">未選択リスナー</span>
-                    <span style="color:var(--gold-bright); margin:0 5px;">VS</span>
+                    <span style="color:var(--gold-bright); margin:0 6px;">VS</span>
                     <span>神座零生</span>
                   </div>
-                  <div id="obsDuelSub" style="font-size:0.68rem; color:var(--gold-bright); margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  <div id="obsDuelSub" style="font-size:0.7rem; color:var(--gold-bright); margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                     300C以上参加／引き分け時は決着まで振り直し
                   </div>
 
@@ -586,7 +593,7 @@
                       <div class="duel-box-hand" id="dealerHandLabel">役：未確定</div>
                     </div>
                     <div class="duel-box" id="boxListener">
-                      <div class="duel-box-title" id="listenerBoxTitle">✦ リスナー</div>
+                      <div class="duel-box-title" id="listenerBoxTitle">✦ 未選択リスナー</div>
                       <div class="dice-row" id="listenerDiceRow"></div>
                       <div class="duel-box-hand" id="listenerHandLabel">役：未確定</div>
                     </div>
@@ -918,7 +925,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v2";
+      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v3";
 
       const PIP_PATTERNS = {
         1: [4], 2: [2, 6], 3: [2, 4, 6],
@@ -1680,7 +1687,6 @@
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
         ctx.strokeStyle = "rgba(255, 240, 173, 0.45)"; ctx.lineWidth = 3; ctx.strokeRect(20, 20, w - 40, h - 40);
 
-        // 月モチーフ描画
         ctx.save();
         ctx.fillStyle = "#fff0ad";
         ctx.beginPath();
