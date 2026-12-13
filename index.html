@@ -3,24 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2周年チンチロ企画 — 配信管理ツール（KAMUKURA REI 2ND ANNIVERSARY）</title>
+  <title>CHINCHIRO ROYALE — 2周年チンチロ配信管理ツール</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #0b0714;
-      --panel-top: rgba(34, 20, 62, 0.92);
-      --panel-bot: rgba(18, 10, 36, 0.95);
-      --lavender-soft: #d8c7ff;
-      --purple-accent: #8b5cf6;
-      --purple-glow: rgba(167, 139, 250, 0.35);
+      --bg-dark: #070605;
+      --panel-top: #1a1713;
+      --panel-bot: #100e0b;
       --gold-bright: #fff0ad;
-      --gold-main: #e2b84b;
-      --border-main: rgba(196, 167, 255, 0.34);
-      --border-gold: rgba(226, 184, 75, 0.5);
-      --text-main: #f7f3ff;
-      --text-muted: #b7add1;
+      --gold-main: #d4af37;
+      --gold-dark: #885d10;
+      --gold-border: rgba(212, 175, 55, 0.45);
+      --text-main: #f8f5ec;
+      --text-muted: #b0a89a;
       --die-size: 56px;
       --die-half: 28px;
     }
@@ -29,141 +26,219 @@
 
     body {
       background:
-        radial-gradient(circle at 18% 12%, rgba(167, 139, 250, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 82% 8%, rgba(226, 184, 75, 0.14) 0%, transparent 38%),
-        radial-gradient(ellipse at 50% 100%, #1d1038 0%, var(--bg-deep) 80%);
+        radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 58%),
+        radial-gradient(circle at 50% 100%, #17110a 0%, var(--bg-dark) 82%);
       color: var(--text-main);
-      font-family: "Noto Sans JP", "Noto Serif JP", sans-serif;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
       min-height: 100vh;
-      padding: 14px 16px 36px;
+      padding: 18px 16px 48px;
     }
 
-    .app-shell { max-width: 1520px; margin: 0 auto; }
+    .app-container { max-width: 1520px; margin: 0 auto; }
 
-    .event-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 12px 18px;
+    /* Header */
+    .header {
+      text-align: center;
       margin-bottom: 14px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, rgba(139, 92, 246, 0.16), rgba(34, 20, 62, 0.85), rgba(226, 184, 75, 0.14));
-      border: 1px solid var(--border-main);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      padding: 14px 14px 16px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.08), transparent);
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     }
 
-    .brand-block { display: flex; align-items: center; gap: 12px; }
-
-    .moon-badge {
-      width: 40px; height: 40px; border-radius: 50%;
-      display: grid; place-items: center; font-size: 1.2rem;
-      color: var(--gold-bright);
-      background: radial-gradient(circle at 35% 30%, rgba(255, 240, 173, 0.28), rgba(109, 40, 217, 0.65));
-      border: 1px solid var(--border-gold);
-      box-shadow: 0 0 16px var(--purple-glow);
+    .emblem-line {
+      color: var(--gold-main);
+      font-size: 0.95rem;
+      letter-spacing: 0.35em;
+      margin-bottom: 4px;
+      text-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
     }
 
-    .brand-title {
+    .header h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-main) 52%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    .header .subtitle {
       font-family: "Cinzel", "Noto Serif JP", serif;
-      font-size: 1.25rem; font-weight: 900; letter-spacing: 0.1em;
-      background: linear-gradient(180deg, #ffffff 0%, var(--lavender-soft) 55%, var(--gold-bright) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: 0.74rem;
+      letter-spacing: 0.24em;
+      color: var(--gold-bright);
+      opacity: 0.88;
+      margin-top: 5px;
     }
 
-    .brand-sub { font-size: 0.75rem; color: var(--text-muted); }
-
-    .header-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; }
-
-    .meta-pill {
-      padding: 5px 11px; border-radius: 999px;
-      background: rgba(11, 7, 20, 0.72); border: 1px solid var(--border-main);
-      color: var(--lavender-soft);
+    /* Top Mode Tabs */
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
     }
 
-    .meta-pill.gold { border-color: var(--border-gold); color: var(--gold-bright); }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(24, 21, 17, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
+    .tab-btn:hover { color: var(--gold-bright); border-color: rgba(212, 175, 55, 0.65); }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, #f3d678 0%, #c89b2b 55%, #966b12 100%);
+      color: #181104;
+      border-color: var(--gold-bright);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeTab 0.22s ease; }
+
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Split Workspace: 左＝配信画面（150%基準）、右＝管理画面（100%基準） */
     .split-workspace {
       display: grid;
-      grid-template-columns: minmax(480px, 1.05fr) minmax(520px, 1fr);
+      grid-template-columns: minmax(470px, 1.04fr) minmax(520px, 1fr);
       gap: 18px;
       align-items: start;
+      margin-bottom: 18px;
     }
 
-    @media (max-width: 1120px) { .split-workspace { grid-template-columns: 1fr; } }
+    @media (max-width: 1120px) {
+      .split-workspace { grid-template-columns: 1fr; }
+    }
 
     .broadcast-column { position: sticky; top: 14px; }
 
-    .broadcast-frame-outer {
-      border-radius: 16px; padding: 12px;
-      background: linear-gradient(160deg, rgba(167, 139, 250, 0.28), rgba(226, 184, 75, 0.22));
-      border: 1px solid var(--border-gold);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75);
+    .broadcast-150-outer {
+      border-radius: 14px;
+      border: 1px solid var(--gold-border);
+      background: rgba(12, 10, 8, 0.95);
       overflow: hidden;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.75);
     }
 
-    .broadcast-150-scale { zoom: 1.5; transform-origin: top left; width: calc(100% / 1.5); }
+    .broadcast-150-inner {
+      zoom: 1.5;
+      transform-origin: top left;
+      width: calc(100% / 1.5);
+    }
 
-    .obs-stage {
-      position: relative; border-radius: 12px; padding: 14px 16px;
+    .mahogany-frame {
       background:
-        radial-gradient(circle at 50% 18%, rgba(167, 139, 250, 0.24) 0%, transparent 55%),
-        linear-gradient(180deg, #1a0f33 0%, #0e081d 100%);
-      border: 1px solid rgba(255, 240, 173, 0.35);
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 190, 130, 0.04) 0px,
+          rgba(255, 190, 130, 0.04) 3px,
+          rgba(0, 0, 0, 0.18) 3px,
+          rgba(0, 0, 0, 0.18) 8px
+        ),
+        linear-gradient(145deg, #4a2b18 0%, #2c170c 48%, #180c05 100%);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .felt-stage {
+      position: relative;
+      border-radius: 8px;
+      padding: 14px 14px 16px;
+      text-align: center;
       overflow: hidden;
+      background: radial-gradient(ellipse 78% 68% at 50% 48%, #1b5a3c 0%, #103c27 56%, #071e13 100%);
+      box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.82);
     }
 
-    .obs-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.74rem; }
-
-    .obs-tag {
-      padding: 2px 8px; border-radius: 999px;
-      background: rgba(139, 92, 246, 0.28); border: 1px solid rgba(216, 199, 255, 0.45);
-      color: var(--lavender-soft); font-weight: 700;
+    .duel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 12px;
     }
 
-    .versus-banner {
-      text-align: center; padding: 8px 10px; margin-bottom: 10px; border-radius: 10px;
-      background: rgba(10, 6, 20, 0.68); border: 1px solid var(--border-gold);
+    .duel-box {
+      background: rgba(6, 16, 11, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 10px;
+      padding: 10px 8px;
     }
 
-    .versus-names {
-      font-size: 1rem; font-weight: 700; color: #ffffff;
-      display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
+    .duel-box.active-turn {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(255, 240, 173, 0.28);
     }
 
-    .vs-gold { font-family: "Cinzel", serif; color: var(--gold-bright); font-size: 0.85rem; }
-
-    .duel-lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-
-    .lane-box {
-      padding: 10px 8px; border-radius: 10px;
-      background: rgba(13, 8, 26, 0.78); border: 1px solid var(--border-main); text-align: center;
+    .duel-box-title {
+      font-size: 0.76rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
-    .lane-box.active-lane { border-color: var(--gold-bright); box-shadow: 0 0 14px rgba(255, 240, 173, 0.28); }
-    .lane-label { font-size: 0.74rem; color: var(--lavender-soft); margin-bottom: 6px; font-weight: 700; }
-    .lane-yaku { margin-top: 6px; font-size: 0.8rem; font-weight: 700; color: var(--gold-bright); min-height: 1.2em; }
+    .duel-box-hand {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      min-height: 1.2em;
+    }
 
-    .dice-row { display: flex; justify-content: center; align-items: center; gap: 8px; perspective: 700px; height: 64px; }
-    .die-slot { position: relative; width: var(--die-size); height: var(--die-size); transform-style: preserve-3d; flex-shrink: 0; }
+    /* 3D Dice */
+    .dice-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      perspective: 750px;
+      height: 62px;
+    }
+
+    .die-slot {
+      position: relative;
+      width: var(--die-size);
+      height: var(--die-size);
+      transform-style: preserve-3d;
+      flex-shrink: 0;
+    }
+
     .die-bounce { width: 100%; height: 100%; transform-style: preserve-3d; }
 
-    .die-slot.is-rolling .die-bounce { animation: dieHop 0.72s cubic-bezier(0.25, 0.85, 0.35, 1) forwards; }
+    .die-slot.is-rolling .die-bounce { animation: dieJump 0.72s cubic-bezier(0.25, 0.85, 0.35, 1) forwards; }
 
-    @keyframes dieHop {
+    @keyframes dieJump {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      35% { transform: translate3d(0, -18px, 20px) scale(1.12); }
-      70% { transform: translate3d(0, -5px, 8px) scale(1.03); }
+      35% { transform: translate3d(0, -20px, 22px) scale(1.12); }
+      70% { transform: translate3d(0, -6px, 8px) scale(1.03); }
       100% { transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    .die-cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.14, 0.92, 0.28, 1); }
+    .die-cube {
+      width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.14, 0.92, 0.28, 1);
+    }
 
     .die-face {
       position: absolute; width: var(--die-size); height: var(--die-size); border-radius: 9px;
-      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f4ecff 60%, #d8ccf0 100%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: radial-gradient(circle at 28% 24%, #ffffff 0%, #f4ede0 56%, #d9ccb6 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
       padding: 6px; backface-visibility: hidden;
     }
@@ -175,441 +250,644 @@
     .face-5 { transform: rotateX(90deg) translateZ(var(--die-half)); }
     .face-2 { transform: rotateX(-90deg) translateZ(var(--die-half)); }
 
-    .pip { width: 8px; height: 8px; border-radius: 50%; background: #1d152e; align-self: center; justify-self: center; opacity: 0; }
+    .pip { width: 8px; height: 8px; border-radius: 50%; background: #181512; align-self: center; justify-self: center; opacity: 0; }
     .pip.active { opacity: 1; }
-    .pip.red { width: 11px; height: 11px; background: #dc2626; }
+    .pip.red { width: 11px; height: 11px; background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b); }
 
-    .obs-status-box {
-      padding: 8px 10px; border-radius: 10px;
-      background: rgba(10, 6, 20, 0.78); border: 1px solid var(--border-main);
-      text-align: center; margin-bottom: 8px;
+    .outcome-ribbon {
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      background: rgba(8, 14, 11, 0.82);
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
     }
 
-    .obs-headline { font-size: 0.92rem; font-weight: 700; color: var(--gold-bright); }
-    .obs-subline { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .outcome-title { font-size: 1rem; font-weight: 700; color: var(--gold-bright); }
+    .outcome-sub { font-size: 0.76rem; color: var(--text-main); margin-top: 2px; }
 
-    .result-popup-overlay {
-      position: absolute; inset: 0; background: rgba(9, 5, 18, 0.86); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 20;
+    /* 配信画面内 結果ポップアップ */
+    .broadcast-popup-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 6, 5, 0.85);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 25;
     }
 
-    .result-popup-overlay.show { display: flex; animation: popIn 0.25s ease; }
+    .broadcast-popup-overlay.show { display: flex; animation: fadeTab 0.2s ease; }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
+    .broadcast-popup-card {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(175deg, #241e14 0%, #100e0b 100%);
+      border: 2px solid var(--gold-bright);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.35);
     }
 
-    .result-popup-card {
-      width: 100%; max-width: 360px; padding: 16px; border-radius: 14px; text-align: center;
-      background: linear-gradient(170deg, #2d1854 0%, #140b29 100%);
-      border: 2px solid var(--gold-bright); box-shadow: 0 0 28px rgba(226, 184, 75, 0.4);
-    }
-
-    .popup-badge {
-      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
-      margin-bottom: 6px; background: rgba(255, 240, 173, 0.18); color: var(--gold-bright); border: 1px solid var(--border-gold);
-    }
-
-    .popup-title { font-size: 1.15rem; font-weight: 900; color: #ffffff; margin-bottom: 6px; }
-    .popup-desc { font-size: 0.8rem; color: var(--lavender-soft); margin-bottom: 12px; line-height: 1.45; }
-
+    /* Panels & Admin Tabs (100% scale) */
     .admin-column { font-size: 100%; }
-    .admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    @media (min-width: 680px) { .admin-tabs { grid-template-columns: repeat(6, 1fr); } }
+
+    .admin-tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .admin-tab-bar { grid-template-columns: repeat(6, 1fr); }
+    }
 
     .admin-tab-btn {
-      padding: 9px 6px; border-radius: 10px; font-size: 0.8rem; font-weight: 700;
-      background: var(--panel-bot); border: 1px solid var(--border-main); color: var(--text-muted); cursor: pointer;
+      padding: 9px 6px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(24, 21, 17, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: var(--text-muted);
+      cursor: pointer;
     }
 
     .admin-tab-btn.active {
-      background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 60%, #5b21b6 100%);
-      color: #ffffff; border-color: var(--gold-bright); box-shadow: 0 4px 14px var(--purple-glow);
+      background: linear-gradient(180deg, #f3d678 0%, #c89b2b 55%, #966b12 100%);
+      color: #181104;
+      border-color: var(--gold-bright);
     }
 
     .admin-pane { display: none; }
     .admin-pane.active { display: block; }
 
-    .card {
+    .panel {
       background: linear-gradient(175deg, var(--panel-top) 0%, var(--panel-bot) 100%);
-      border: 1px solid var(--border-main); border-radius: 14px; padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 240, 173, 0.16);
+      margin-bottom: 14px;
     }
 
-    .card-title {
-      font-size: 0.92rem; font-weight: 700; color: var(--gold-bright); margin-bottom: 12px; padding-bottom: 8px;
-      border-bottom: 1px solid rgba(196, 167, 255, 0.2); display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 8px;
+    .panel-title {
+      font-family: "Cinzel", "Noto Serif JP", serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 0.76rem; color: var(--lavender-soft); margin-bottom: 4px; }
+    .field label { display: block; font-size: 0.76rem; color: var(--gold-bright); opacity: 0.9; margin-bottom: 5px; }
 
     .field input, .field select {
-      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-main);
-      background: rgba(11, 7, 20, 0.85); color: var(--text-main); font-family: inherit; font-size: 0.86rem;
+      width: 100%;
+      background: rgba(9, 8, 7, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
     }
 
-    .field input:focus, .field select:focus { outline: none; border-color: var(--gold-bright); }
+    .field input:focus, .field select:focus { border-color: var(--gold-bright); }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--gold-bright);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gold-main);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 
     button {
-      border: 1px solid transparent; border-radius: 8px; padding: 8px 13px;
-      font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.2s ease;
     }
 
-    button:hover:not(:disabled) { filter: brightness(1.08); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    button:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
 
-    .btn-primary { background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%); color: #ffffff; border-color: rgba(216, 199, 255, 0.45); }
-    .btn-gold { background: linear-gradient(180deg, #ffe58f 0%, #d4a437 60%, #966b14 100%); color: #191004; border-color: var(--gold-bright); }
-    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--lavender-soft); border-color: var(--border-main); }
-    .btn-danger { background: rgba(220, 38, 38, 0.22); color: #fecaca; border-color: rgba(248, 113, 113, 0.45); }
+    .btn-gold {
+      background: linear-gradient(180deg, #e6c667 0%, #bd8e24 55%, #8a6010 100%);
+      color: #181104;
+      border-color: rgba(255, 240, 173, 0.55);
+    }
 
-    .conn-badge { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
-    .conn-off { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
-    .conn-on { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.5); }
-    .conn-reconn { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.5); }
+    .btn-emerald {
+      background: linear-gradient(180deg, #15803d 0%, #0f5132 100%);
+      color: #ffffff;
+      border-color: rgba(167, 243, 208, 0.35);
+    }
 
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-    th, td { padding: 8px; border-bottom: 1px solid rgba(196, 167, 255, 0.16); text-align: left; white-space: nowrap; }
-    th { color: var(--gold-bright); background: rgba(11, 7, 20, 0.65); }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(212, 175, 55, 0.32);
+      color: var(--gold-bright);
+    }
 
-    .queue-item {
-      padding: 10px 12px; border-radius: 10px; background: rgba(11, 7, 20, 0.65);
-      border: 1px solid var(--border-main); margin-bottom: 8px;
+    .btn-danger {
+      background: rgba(185, 28, 28, 0.22);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+
+    .helper-note { font-size: 0.74rem; color: var(--text-muted); line-height: 1.5; }
+
+    .conn-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .conn-off { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .conn-on { background: rgba(21, 128, 61, 0.28); color: #86efac; border: 1px solid rgba(110, 231, 183, 0.5); }
+    .conn-reconn { background: rgba(212, 175, 55, 0.22); color: var(--gold-bright); border: 1px solid var(--gold-bright); }
+
+    .fallback-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-table-wrap { overflow-x: auto; }
+    table.history-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    table.history-table th, table.history-table td {
+      padding: 8px 9px; border-bottom: 1px solid rgba(212, 175, 55, 0.16); text-align: left; white-space: nowrap;
+    }
+    table.history-table th { color: var(--gold-bright); background: rgba(0, 0, 0, 0.45); }
+
+    .queue-row {
+      padding: 10px 12px; border-radius: 9px; background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(212, 175, 55, 0.22); margin-bottom: 8px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
 
-    .note { font-size: 0.74rem; color: var(--text-muted); line-height: 1.5; }
-    .checkbox-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--lavender-soft); cursor: pointer; }
-    .fallback-banner {
-      padding: 8px 10px; border-radius: 8px; margin-bottom: 10px;
-      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fde68a; font-size: 0.78rem; display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    /* 役目カード一覧（以前のデザイン復元） */
+    .yaku-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
     }
+
+    .yaku-card {
+      background: linear-gradient(180deg, #1c1812 0%, #100e0b 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      padding: 12px 13px;
+    }
+
+    .yaku-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .yaku-name { font-weight: 700; font-size: 0.92rem; color: var(--gold-bright); }
+    .yaku-mult {
+      font-family: "Cinzel", serif; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-bright);
+    }
+    .yaku-mult.penalty { background: rgba(220, 38, 38, 0.2); border-color: rgba(248, 113, 113, 0.5); color: #fca5a5; }
+    .yaku-ex { font-size: 0.76rem; color: #e7e5e4; margin-bottom: 4px; }
+    .yaku-desc { font-size: 0.71rem; color: var(--text-muted); line-height: 1.42; }
+
+    /* ゲーム説明ムービー（以前のデザイン復元） */
+    .video-stage-box {
+      background: #080706; border: 2px solid rgba(212, 175, 55, 0.45); border-radius: 12px;
+      overflow: hidden; margin-bottom: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+    }
+    #ruleVideoCanvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b2318; }
+    .video-scrubber-wrap { padding: 10px 14px; background: rgba(18, 15, 12, 0.95); border-top: 1px solid rgba(212, 175, 55, 0.2); }
+    .video-progress-bar { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; margin-bottom: 8px; cursor: pointer; }
+    .video-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold-main), var(--gold-bright)); }
+    .video-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); gap: 10px; flex-wrap: wrap; }
+    .chapter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chapter-pill { padding: 7px 13px; font-size: 0.78rem; border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(212, 175, 55, 0.28); color: var(--text-muted); }
+    .chapter-pill.active { background: rgba(212, 175, 55, 0.2); border-color: var(--gold-bright); color: var(--gold-bright); }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="event-header">
-      <div class="brand-block">
-        <div class="moon-badge">☾✦</div>
-        <div>
-          <div class="brand-title">2ND ANNIVERSARY — CHINCHIRO DUEL</div>
-          <div class="brand-sub">神座零生 2周年記念企画｜配信・進行一元管理ツール（2026/12/25 20:00〜）</div>
-        </div>
-      </div>
-      <div class="header-meta">
-        <span class="meta-pill gold">参加基準：300C以上</span>
-        <span class="meta-pill">形式：リスナー1名 VS 神座零生</span>
-        <span class="meta-pill" id="headerAutoStatus">自動受付：停止中</span>
-      </div>
+  <div class="app-container">
+    <header class="header">
+      <div class="emblem-line">♔ ✦ ♔</div>
+      <h1>CHINCHIRO ROYALE</h1>
+      <div class="subtitle">2ND ANNIVERSARY — KAMUKURA REI STREAM CONTROL</div>
     </header>
 
-    <div class="split-workspace">
-      <!-- 左側：配信画面（150%基準・OBS取込構成） -->
-      <section class="broadcast-column" aria-label="配信画面">
-        <div class="broadcast-frame-outer">
-          <div class="broadcast-150-scale">
-            <div class="obs-stage" id="obsStage">
-              <div class="obs-top-bar">
-                <span class="obs-tag">OBS OVERLAY • 150% BASE</span>
-                <span id="obsRoundInfo" style="color: var(--gold-bright); font-weight: 700;">待機中</span>
-              </div>
+    <nav class="tab-bar" aria-label="表示モード切替">
+      <button class="tab-btn active" data-mode-tab="live">🎲 配信・管理画面</button>
+      <button class="tab-btn" data-mode-tab="rules">🎬 ゲーム説明</button>
+    </nav>
 
-              <div class="versus-banner">
-                <div class="versus-names">
-                  <span id="obsListenerName">未選択リスナー</span>
-                  <span class="vs-gold">VS</span>
-                  <span>神座零生</span>
-                </div>
-                <div class="obs-subline" id="obsEntryInfo">参加枠：300C以上（引き分け時は決着まで振り直し）</div>
-              </div>
+    <!-- モード1：配信・管理一体型（左：配信画面150% / 右：管理画面100%） -->
+    <div id="mode-live" class="tab-panel active">
+      <div class="split-workspace">
+        <!-- 左側：配信画面（150%基準） -->
+        <section class="broadcast-column" aria-label="配信画面">
+          <div class="broadcast-150-outer">
+            <div class="broadcast-150-inner">
+              <div class="mahogany-frame">
+                <div class="felt-stage">
+                  <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--gold-bright); margin-bottom:6px;">
+                    <span>OBS CAPTURE • 150% BASE</span>
+                    <span id="obsDuelBadge">STANDBY</span>
+                  </div>
 
-              <div class="duel-lanes">
-                <div class="lane-box" id="laneDealer">
-                  <div class="lane-label">♛ 神座零生</div>
-                  <div class="dice-row" id="dealerDiceRow"></div>
-                  <div class="lane-yaku" id="dealerYakuText">役：未確定</div>
-                </div>
+                  <div style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:4px;">
+                    <span id="obsListenerName">未選択リスナー</span>
+                    <span style="color:var(--gold-bright); margin:0 6px;">VS</span>
+                    <span>神座零生</span>
+                  </div>
+                  <div id="obsDuelSub" style="font-size:0.74rem; color:var(--gold-bright); margin-bottom:8px;">
+                    300C以上参加／引き分け時は決着まで振り直し
+                  </div>
 
-                <div class="lane-box" id="laneListener">
-                  <div class="lane-label">✦ <span id="laneListenerTitle">リスナー</span></div>
-                  <div class="dice-row" id="listenerDiceRow"></div>
-                  <div class="lane-yaku" id="listenerYakuText">役：未確定</div>
-                </div>
-              </div>
+                  <div class="duel-grid">
+                    <div class="duel-box" id="boxDealer">
+                      <div class="duel-box-title">神座零生（親）</div>
+                      <div class="dice-row" id="dealerDiceRow"></div>
+                      <div class="duel-box-hand" id="dealerHandLabel">役：未確定</div>
+                    </div>
+                    <div class="duel-box" id="boxListener">
+                      <div class="duel-box-title" id="listenerBoxTitle">リスナー</div>
+                      <div class="dice-row" id="listenerDiceRow"></div>
+                      <div class="duel-box-hand" id="listenerHandLabel">役：未確定</div>
+                    </div>
+                  </div>
 
-              <div class="obs-status-box">
-                <div class="obs-headline" id="obsHeadline">対戦待機中</div>
-                <div class="obs-subline" id="obsSubline">管理画面の「対戦実施待ち」から対戦を開始してください</div>
-              </div>
+                  <div class="outcome-ribbon">
+                    <div class="outcome-title" id="obsOutcomeTitle">対戦待機中</div>
+                    <div class="outcome-sub" id="obsOutcomeSub">右の「3. 対戦実施待ち」から対戦を開始してください</div>
+                  </div>
 
-              <div class="btn-row" style="justify-content: center;">
-                <button class="btn-gold" id="obsRollBtn" disabled>🎲 サイコロ抽選</button>
-                <button class="btn-ghost" id="obsRerollBtn" style="display:none;">↻ 引き分け再戦</button>
-                <button class="btn-primary" id="obsFinishMatchBtn" disabled>✓ 勝敗確定・記録</button>
-              </div>
+                  <div class="action-row" style="justify-content:center;">
+                    <button class="btn-emerald" id="obsRollBtn" disabled>ダイスを振る</button>
+                    <button class="btn-dark" id="obsRerollBtn" style="display:none;">引き分け再戦</button>
+                    <button class="btn-gold" id="obsCommitBtn" disabled>結果を確定・履歴へ</button>
+                  </div>
 
-              <div class="result-popup-overlay" id="resultPopupOverlay">
-                <div class="result-popup-card">
-                  <div class="popup-badge" id="popupBadge">MATCH RESULT</div>
-                  <div class="popup-title" id="popupTitle">勝敗確定</div>
-                  <div class="popup-desc" id="popupDesc">結果詳細</div>
-                  <button class="btn-gold" id="closePopupBtn">閉じる</button>
+                  <!-- 結果ポップアップ -->
+                  <div class="broadcast-popup-overlay" id="broadcastPopupOverlay">
+                    <div class="broadcast-popup-card">
+                      <div style="font-size:0.74rem; color:var(--gold-bright); margin-bottom:4px;" id="bPopupTag">RESULT</div>
+                      <div style="font-size:1.1rem; font-weight:700; color:#ffffff; margin-bottom:6px;" id="bPopupTitle">勝敗確定</div>
+                      <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;" id="bPopupBody">---</div>
+                      <button class="btn-gold" id="closeBPopupBtn">閉じる</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- 右側：管理画面（通常100%表示・6タブ） -->
+        <aside class="admin-column" aria-label="管理画面">
+          <nav class="admin-tab-bar" role="tablist">
+            <button class="admin-tab-btn active" data-admin="intake">1. 受付</button>
+            <button class="admin-tab-btn" data-admin="usage">2. 使い道</button>
+            <button class="admin-tab-btn" data-admin="queue">3. 対戦実施待ち</button>
+            <button class="admin-tab-btn" data-admin="result">4. 結果</button>
+            <button class="admin-tab-btn" data-admin="history">5. 履歴</button>
+            <button class="admin-tab-btn" data-admin="settings">6. 設定</button>
+          </nav>
+
+          <!-- 1. 受付 -->
+          <div class="admin-pane active" id="pane-intake">
+            <section class="panel">
+              <div class="panel-title">
+                <span>REALITY ギフト自動受付（WebSocket）</span>
+                <span class="conn-pill conn-off" id="wsBadge">停止中</span>
+              </div>
+              <div class="field">
+                <label for="commentUrlInput">REALITY コメントURL（永続保存されません）</label>
+                <input id="commentUrlInput" type="url" placeholder="https://reality.app/comments/... または wss://..." autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="pastEventsCheckbox" />
+                  <span>過去通知を取り込む（初期状態：OFF）</span>
+                </label>
+              </div>
+              <div class="action-row">
+                <button class="btn-emerald" id="startWsBtn">▶ 自動受付開始</button>
+                <button class="btn-dark" id="stopWsBtn" disabled>■ 自動受付停止</button>
+                <button class="btn-gold" id="simGiftBtn">模擬ギフト受信（単価×個数）</button>
+                <button class="btn-dark" id="simUnknownGiftBtn">読取不能ギフトを模擬</button>
+              </div>
+              <p class="helper-note" id="wsInfoText" style="margin-top:8px;">
+                ※ コメントURLは永続保存しません。切断時は自動再接続し、通知IDで二重加算を防止します。過去通知取込は初期OFFです。
+              </p>
+            </section>
+
+            <section class="panel">
+              <div class="panel-title">
+                <span>手動受付・読取不能引継ぎ・残高調整</span>
+                <span class="helper-note">300C以上で参加対象</span>
+              </div>
+              <div class="fallback-box" id="fallbackBox">
+                <span id="fallbackText">読み取れないギフトが検知されました。</span>
+                <button class="btn-gold" id="applyFallbackToManualBtn" style="padding:5px 10px; font-size:0.75rem;">手動入力へ反映</button>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="manualNameInput">リスナー名</label>
+                  <input id="manualNameInput" type="text" placeholder="リスナー名" />
+                </div>
+                <div class="field">
+                  <label for="manualCoinInput">コイン数（＋加算 / －減算）</label>
+                  <input id="manualCoinInput" type="number" value="300" step="50" />
+                </div>
+                <div class="field">
+                  <label for="manualNoteInput">理由・メモ</label>
+                  <input id="manualNoteInput" type="text" placeholder="手動受付 / 誤登録訂正" />
+                </div>
+              </div>
+              <div class="action-row">
+                <button class="btn-gold" id="saveManualCoinBtn">残高へ反映</button>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-title"><span>受付履歴</span></div>
+              <div class="history-table-wrap">
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th>時刻</th>
+                      <th>方式</th>
+                      <th>リスナー</th>
+                      <th>内容</th>
+                      <th>コイン</th>
+                    </tr>
+                  </thead>
+                  <tbody id="intakeLogTbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- 2. 使い道 -->
+          <div class="admin-pane" id="pane-usage">
+            <section class="panel">
+              <div class="panel-title"><span>リスナー残高・使い道確定</span></div>
+              <div class="history-table-wrap" style="margin-bottom:12px;">
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th>リスナー名</th>
+                      <th>累計受取</th>
+                      <th>使用済み</th>
+                      <th>訂正差分</th>
+                      <th>現在残高</th>
+                      <th>未実施</th>
+                    </tr>
+                  </thead>
+                  <tbody id="balanceTbody"></tbody>
+                </table>
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="usageListenerSel">対象リスナー</label>
+                  <select id="usageListenerSel"></select>
+                </div>
+                <div class="field">
+                  <label for="usageKindSel">使い道</label>
+                  <select id="usageKindSel">
+                    <option value="duel_300">チンチロ対戦参加（300C）</option>
+                    <option value="duel_custom">チンチロ対戦参加（指定C・300C以上）</option>
+                    <option value="relief">救済対応</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="usageCostInput">消費コイン数</label>
+                  <input id="usageCostInput" type="number" value="300" min="1" step="50" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="usageDetailInput">参加内容・メモ</label>
+                <input id="usageDetailInput" type="text" placeholder="例：1on1対戦 / 救済対応" />
+              </div>
+              <div class="action-row">
+                <button class="btn-emerald" id="confirmUsageBtn">✓ 使い道を確定して実施待ちへ</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- 3. 対戦実施待ち -->
+          <div class="admin-pane" id="pane-queue">
+            <section class="panel">
+              <div class="panel-title">
+                <span>対戦実施待ち一覧</span>
+                <span id="queueCountText" class="helper-note">0件</span>
+              </div>
+              <div id="queueListBox"></div>
+            </section>
+          </div>
+
+          <!-- 4. 結果 -->
+          <div class="admin-pane" id="pane-result">
+            <section class="panel">
+              <div class="panel-title"><span>対戦結果の確認・確定</span></div>
+              <div class="field">
+                <label for="resultPreviewInput">現在の対戦結果</label>
+                <input id="resultPreviewInput" type="text" readonly />
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="resultOutcomeSel">勝敗ステータス</label>
+                  <select id="resultOutcomeSel">
+                    <option value="listener_win">リスナー勝利（乾杯演出）</option>
+                    <option value="dealer_win">神座勝利（対戦終了）</option>
+                    <option value="draw">引き分け（決着まで振り直し）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="resultMemoInput">メモ</label>
+                  <input id="resultMemoInput" type="text" placeholder="例：乾杯完了" />
+                </div>
+              </div>
+              <div class="action-row">
+                <button class="btn-gold" id="commitResultBtn">✓ 結果を履歴へ登録</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- 5. 履歴 -->
+          <div class="admin-pane" id="pane-history">
+            <section class="panel">
+              <div class="panel-title">
+                <span>対戦履歴</span>
+                <button class="btn-danger" id="clearHistoryBtn">履歴クリア</button>
+              </div>
+              <div class="history-table-wrap">
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th>日時</th>
+                      <th>リスナー</th>
+                      <th>参加内容</th>
+                      <th>神座役</th>
+                      <th>リスナー役</th>
+                      <th>勝敗・演出</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyTbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- 6. 設定 -->
+          <div class="admin-pane" id="pane-settings">
+            <section class="panel">
+              <div class="panel-title"><span>企画・進行設定</span></div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="minCoinInput">最低参加コイン（初期：300）</label>
+                  <input id="minCoinInput" type="number" value="300" min="0" step="50" />
+                </div>
+                <div class="field">
+                  <label for="maxRollInput">最大振り直し回数（初期：3）</label>
+                  <input id="maxRollInput" type="number" value="3" min="1" max="10" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="finalCallSel">最終受付ステータス（神座判断）</label>
+                <select id="finalCallSel">
+                  <option value="open">受付中</option>
+                  <option value="closing">まもなく締切</option>
+                  <option value="closed">受付終了</option>
+                </select>
+              </div>
+              <div class="action-row">
+                <button class="btn-gold" id="applySettingsBtn">設定を適用</button>
+                <button class="btn-danger" id="resetAllBtn">全データ初期化</button>
+              </div>
+            </section>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 下段：役目一覧（以前のデザイン復元） -->
+      <section class="panel">
+        <div class="panel-title">
+          <span>HAND RANKINGS / 役目一覧</span>
+          <span class="helper-note">※ 役の順位・役なし・振り直し条件の詳細は既存仕様・企画書に合わせて運用</span>
+        </div>
+        <div class="yaku-grid">
+          <div class="yaku-card">
+            <div class="yaku-top"><span class="yaku-name">1. ピンゾロ</span><span class="yaku-mult">上位役</span></div>
+            <div class="yaku-ex">出目：【 1 ・ 1 ・ 1 】</div>
+            <div class="yaku-desc">1が3つ揃った役。役による倍率は使用しません。</div>
+          </div>
+          <div class="yaku-card">
+            <div class="yaku-top"><span class="yaku-name">2. ゾロ目</span><span class="yaku-mult">上位役</span></div>
+            <div class="yaku-ex">出目：【 2〜6 三つ揃い 】</div>
+            <div class="yaku-desc">同じ数字3つ揃い。</div>
+          </div>
+          <div class="yaku-card">
+            <div class="yaku-top"><span class="yaku-name">3. シゴロ</span><span class="yaku-mult">上位役</span></div>
+            <div class="yaku-ex">出目：【 4 ・ 5 ・ 6 】</div>
+            <div class="yaku-desc">4・5・6の順目。</div>
+          </div>
+          <div class="yaku-card">
+            <div class="yaku-top"><span class="yaku-name">4. 通常の目</span><span class="yaku-mult">通常役</span></div>
+            <div class="yaku-ex">出目：【 同じ数字2個＋残り1個 】</div>
+            <div class="yaku-desc">ペア以外の残り1個の数字で比較。</div>
+          </div>
+          <div class="yaku-card">
+            <div class="yaku-top"><span class="yaku-name">5. 役なし</span><span class="yaku-mult">未確定</span></div>
+            <div class="yaku-ex">出目：【 役が成立しない 】</div>
+            <div class="yaku-desc">役なし・振り直し条件は既存仕様を確認してください。</div>
+          </div>
+          <div class="yaku-card">
+            <div class="yaku-top"><span class="yaku-name">6. ヒフミ</span><span class="yaku-mult penalty">救済</span></div>
+            <div class="yaku-ex">出目：【 1 ・ 2 ・ 3 】</div>
+            <div class="yaku-desc">1・2・3の出目。</div>
           </div>
         </div>
       </section>
+    </div>
 
-      <!-- 右側：管理画面（通常100%表示・6タブ） -->
-      <aside class="admin-column" aria-label="管理画面">
-        <nav class="admin-tabs" role="tablist">
-          <button class="admin-tab-btn active" data-admin-tab="intake">1. 受付</button>
-          <button class="admin-tab-btn" data-admin-tab="usage">2. 使い道</button>
-          <button class="admin-tab-btn" data-admin-tab="queue">3. 対戦実施待ち</button>
-          <button class="admin-tab-btn" data-admin-tab="result">4. 結果</button>
-          <button class="admin-tab-btn" data-admin-tab="history">5. 履歴</button>
-          <button class="admin-tab-btn" data-admin-tab="settings">6. 設定</button>
-        </nav>
+    <!-- モード2：ゲーム説明ムービー＆音声案内（以前のデザイン復元） -->
+    <div id="mode-rules" class="tab-panel">
+      <section class="panel">
+        <div class="panel-title">
+          <span>RULES MOVIE / ゲーム説明ムービー</span>
+          <span id="voiceBadge" class="helper-note">音声案内：対応ブラウザで再生</span>
+        </div>
 
-        <!-- 1. 受付タブ -->
-        <div class="admin-pane active" id="pane-intake">
-          <div class="card">
-            <div class="card-title">
-              <span>REALITY ギフト自動受付（WebSocket）</span>
-              <span class="conn-badge conn-off" id="autoConnBadge">停止中</span>
-            </div>
-            <div class="field">
-              <label for="obsCommentUrlInput">REALITY コメントURL（永続保存されません）</label>
-              <input
-                id="obsCommentUrlInput"
-                type="url"
-                placeholder="https://reality.app/comments/... または wss://..."
-                autocomplete="off"
-              />
-            </div>
-            <div class="field">
-              <label class="checkbox-inline">
-                <input type="checkbox" id="includePastEventsCheckbox" />
-                <span>過去通知を取り込む（初期状態：OFF）</span>
-              </label>
-            </div>
-            <div class="btn-row">
-              <button class="btn-primary" id="startAutoIntakeBtn">▶ 自動受付開始</button>
-              <button class="btn-ghost" id="stopAutoIntakeBtn" disabled>■ 自動受付停止</button>
-              <button class="btn-ghost" id="simulateGiftBtn">模擬ギフト受信（単価×個数）</button>
-              <button class="btn-ghost" id="simulateUnreadableGiftBtn">読取不能ギフトを模擬</button>
-            </div>
-            <p class="note" id="wsStatusDetail" style="margin-top:8px;">
-              ※ コメントURLは永続保存しません。切断時は自動再接続し、通知IDで二重加算を防止します。過去通知取込は初期OFFです。
-            </p>
-          </div>
+        <div class="chapter-pills" id="chapterPills">
+          <button class="chapter-pill active" data-ch="0">① 企画概要・1VS1対戦</button>
+          <button class="chapter-pill" data-ch="1">② 役目と勝敗判定</button>
+          <button class="chapter-pill" data-ch="2">③ 受付・使い道・進行</button>
+        </div>
 
-          <div class="card">
-            <div class="card-title">
-              <span>手動受付（フォールバック・読取不能引継ぎ・残高調整）</span>
-              <span class="note">300C以上で参加対象</span>
+        <div class="video-stage-box">
+          <canvas id="ruleVideoCanvas" width="960" height="540"></canvas>
+          <div class="video-scrubber-wrap">
+            <div class="video-progress-bar" id="videoProgressBar">
+              <div class="video-progress-fill" id="videoProgressFill"></div>
             </div>
-            <div class="fallback-banner" id="unreadableFallbackBanner">
-              <span id="unreadableFallbackText">読み取れないギフトが検知されました。手動受付へ引き継ぎ可能です。</span>
-              <button class="btn-gold" id="focusManualFromFallbackBtn" style="padding:5px 10px; font-size:0.75rem;">手動入力に反映</button>
-            </div>
-            <div class="grid-3">
-              <div class="field">
-                <label for="manualListenerName">リスナー名</label>
-                <input id="manualListenerName" type="text" placeholder="リスナー名" />
-              </div>
-              <div class="field">
-                <label for="manualCoinDelta">コイン数（＋加算 / －減算）</label>
-                <input id="manualCoinDelta" type="number" value="300" step="50" />
-              </div>
-              <div class="field">
-                <label for="manualReasonInput">理由・メモ</label>
-                <input id="manualReasonInput" type="text" placeholder="例：読取不能ギフト手入力 / 誤登録訂正" />
-              </div>
-            </div>
-            <div class="btn-row">
-              <button class="btn-gold" id="applyManualCoinBtn">残高へ反映（加算/減算）</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title"><span>受付ログ（直近）</span></div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>時刻</th>
-                    <th>方式</th>
-                    <th>リスナー</th>
-                    <th>内容</th>
-                    <th>コイン</th>
-                  </tr>
-                </thead>
-                <tbody id="intakeLogBody"></tbody>
-              </table>
+            <div class="video-meta-row">
+              <span id="videoChapterText">第1章：企画概要・1VS1対戦（1/3）</span>
+              <span id="videoTimeText">00:00 / 00:24</span>
             </div>
           </div>
         </div>
 
-        <!-- 2. 使い道タブ -->
-        <div class="admin-pane" id="pane-usage">
-          <div class="card">
-            <div class="card-title"><span>リスナー残高・使い道確定</span></div>
-            <div class="table-wrap" style="margin-bottom: 14px;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>リスナー名</th>
-                    <th>累計受取</th>
-                    <th>使用済み</th>
-                    <th>訂正差分</th>
-                    <th>現在残高</th>
-                    <th>未実施</th>
-                  </tr>
-                </thead>
-                <tbody id="balanceSummaryBody"></tbody>
-              </table>
-            </div>
-
-            <div class="grid-3">
-              <div class="field">
-                <label for="usageListenerSelect">対象リスナー</label>
-                <select id="usageListenerSelect"></select>
-              </div>
-              <div class="field">
-                <label for="usageTypeSelect">使い道</label>
-                <select id="usageTypeSelect">
-                  <option value="duel_300">チンチロ対戦参加（300C）</option>
-                  <option value="duel_custom">チンチロ対戦参加（指定コイン・300C以上）</option>
-                  <option value="relief_support">救済枠・サポート反映</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="usageCoinCostInput">消費コイン数</label>
-                <input id="usageCoinCostInput" type="number" value="300" min="1" step="50" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="usageMemoInput">参加内容・メモ</label>
-              <input id="usageMemoInput" type="text" placeholder="例：1on1対戦 / 救済対応" />
-            </div>
-            <div class="btn-row">
-              <button class="btn-primary" id="confirmUsageBtn">✓ 使い道を確定して実施待ちへ</button>
-            </div>
-          </div>
+        <div class="action-row">
+          <button id="playVideoBtn" class="btn-emerald">▶ 動画を再生</button>
+          <button id="pauseVideoBtn" class="btn-dark" disabled>⏸ 一時停止</button>
+          <button id="replayVideoBtn" class="btn-dark">↺ 最初から</button>
+          <button id="toggleVoiceBtn" class="btn-gold">🔊 音声案内：ON</button>
         </div>
-
-        <!-- 3. 対戦実施待ちタブ -->
-        <div class="admin-pane" id="pane-queue">
-          <div class="card">
-            <div class="card-title">
-              <span>対戦実施待ち一覧</span>
-              <span id="queueCountLabel" class="note">0件</span>
-            </div>
-            <div id="queueListContainer"></div>
-          </div>
-        </div>
-
-        <!-- 4. 結果タブ -->
-        <div class="admin-pane" id="pane-result">
-          <div class="card">
-            <div class="card-title"><span>現在の対戦結果・手動結果確定</span></div>
-            <div class="field">
-              <label for="resultSummaryPreview">直近の判定内容</label>
-              <input id="resultSummaryPreview" type="text" readonly />
-            </div>
-            <div class="grid-2">
-              <div class="field">
-                <label for="manualOutcomeSelect">勝敗ステータス</label>
-                <select id="manualOutcomeSelect">
-                  <option value="listener_win">リスナー勝利（乾杯演出）</option>
-                  <option value="dealer_win">神座勝利（対戦終了）</option>
-                  <option value="draw">引き分け（決着まで振り直し）</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="manualOutcomeNote">補足メモ</label>
-                <input id="manualOutcomeNote" type="text" placeholder="例：乾杯完了 / 引き分け再戦" />
-              </div>
-            </div>
-            <div class="btn-row">
-              <button class="btn-gold" id="commitResultToHistoryBtn">✓ 結果を履歴へ確定登録</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. 履歴タブ -->
-        <div class="admin-pane" id="pane-history">
-          <div class="card">
-            <div class="card-title">
-              <span>対戦・運営履歴</span>
-              <button class="btn-danger" id="clearHistoryBtn">履歴クリア</button>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>日時</th>
-                    <th>リスナー名</th>
-                    <th>参加内容</th>
-                    <th>神座役</th>
-                    <th>リスナー役</th>
-                    <th>勝敗・演出</th>
-                  </tr>
-                </thead>
-                <tbody id="matchHistoryBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. 設定タブ -->
-        <div class="admin-pane" id="pane-settings">
-          <div class="card">
-            <div class="card-title"><span>企画・進行設定</span></div>
-            <div class="grid-2">
-              <div class="field">
-                <label for="minEntryCoinInput">最低参加コイン（初期：300）</label>
-                <input id="minEntryCoinInput" type="number" value="300" min="0" step="50" />
-              </div>
-              <div class="field">
-                <label for="maxRerollInput">1ターンの最大振り直し回数（初期：3）</label>
-                <input id="maxRerollInput" type="number" value="3" min="1" max="10" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="finalIntakeStatusSelect">当日最終受付ステータス</label>
-              <select id="finalIntakeStatusSelect">
-                <option value="open">受付中（神座判断）</option>
-                <option value="closing_soon">まもなく締切（神座判断）</option>
-                <option value="closed">受付終了</option>
-              </select>
-            </div>
-            <div class="btn-row">
-              <button class="btn-primary" id="saveSettingsBtn">設定を適用</button>
-              <button class="btn-danger" id="resetAllStateBtn">全状態初期化</button>
-            </div>
-          </div>
-        </div>
-      </aside>
+      </section>
     </div>
   </div>
 
   <script>
     (function () {
-      const STORAGE_KEY = "kamukura_2nd_chinchiro_tool_v2";
+      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v1";
 
       const PIP_PATTERNS = {
         1: [4], 2: [2, 6], 3: [2, 4, 6],
@@ -621,11 +899,10 @@
         4: { x: 0, y: 90, z: 0 }, 5: { x: -90, y: 0, z: 0 }, 6: { x: 0, y: 180, z: 0 }
       };
 
-      function evaluateDice(dice) {
+      function evaluateHand(dice) {
         const sorted = [...dice].sort((a, b) => a - b);
         const [a, b, c] = sorted;
         const key = sorted.join("-");
-
         if (a === 1 && b === 1 && c === 1) return { type: "pinzoro", power: 1000, label: "ピンゾロ（1・1・1）" };
         if (a === b && b === c) return { type: "zorome", power: 800 + a * 10, label: `${a}のゾロ目` };
         if (key === "4-5-6") return { type: "shigoro", power: 700, label: "シゴロ（4・5・6）" };
@@ -641,50 +918,51 @@
         return `${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
       }
 
-      function createDefaultStore() {
+      function createDefaultState() {
         return {
           listeners: {},
           intakeLogs: [],
           queue: [],
           history: [],
-          settings: { minEntryCoin: 300, maxReroll: 3, finalIntakeStatus: "open" }
+          settings: { minCoin: 300, maxRoll: 3, finalCall: "open" }
         };
       }
 
-      let store = loadStore();
-      function loadStore() {
+      let data = loadState();
+      function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createDefaultStore();
+          if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
-          return Object.assign(createDefaultStore(), parsed, {
-            settings: Object.assign(createDefaultStore().settings, parsed.settings || {})
+          return Object.assign(createDefaultState(), parsed, {
+            settings: Object.assign(createDefaultState().settings, parsed.settings || {})
           });
         } catch (_) {
-          return createDefaultStore();
+          return createDefaultState();
         }
       }
 
-      function saveStore() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
       }
 
-      // WebSocket自動受付セッション（URLは永続保存しない・過去通知取込は初期OFF）
-      const wsSession = {
+      // WebSocket自動受付（URL非永続・過去通知取込初期OFF・通知ID重複防止・自動再接続）
+      const wsState = {
         running: false,
-        status: "stopped", // stopped | connecting | connected | reconnecting
-        rawUrl: "", // メモリのみ保持
+        status: "stopped",
+        rawUrl: "",
         includePast: false,
-        startedAtMs: 0,
+        startedAt: 0,
         socket: null,
         reconnectTimer: null,
-        reconnectAttempts: 0,
-        seenNotificationIds: new Set(),
-        pendingFallback: null
+        attempts: 0,
+        seenIds: new Set(),
+        fallbackItem: null
       };
 
+      // 対戦状態
       const duel = {
-        activeQueueId: null,
+        queueId: null,
         listenerName: "未選択リスナー",
         usageLabel: "チンチロ対戦参加",
         coins: 0,
@@ -695,269 +973,271 @@
         listenerHand: null,
         outcomeType: null,
         outcomeText: "",
-        isRolling: false
+        rolling: false
       };
 
-      function resolveWsEndpoint(inputUrl) {
-        const trimmed = String(inputUrl || "").trim();
-        if (!trimmed) return null;
-        if (trimmed.startsWith("wss://") || trimmed.startsWith("ws://")) {
-          return trimmed;
+      function ensureListener(name) {
+        const clean = String(name || "").trim();
+        if (!clean) return null;
+        if (!data.listeners[clean]) {
+          data.listeners[clean] = { received: 0, used: 0, adjustment: 0, balance: 0 };
         }
-        // https://reality.app/comments/<id>.<token> 形式からWS接続先候補を生成
+        return clean;
+      }
+
+      function recordCoin(name, coins, source, detail, notifId) {
+        if (notifId && wsState.seenIds.has(notifId)) return;
+        if (notifId) wsState.seenIds.add(notifId);
+
+        const clean = ensureListener(name);
+        if (!clean) return;
+        const val = Math.max(0, Math.floor(Number(coins) || 0));
+        data.listeners[clean].received += val;
+        data.listeners[clean].balance += val;
+
+        data.intakeLogs.unshift({
+          time: nowLabel(),
+          source,
+          listener: clean,
+          detail,
+          coins: `+${val.toLocaleString()}C`
+        });
+        saveState();
+        renderAll();
+      }
+
+      function resolveWsUrl(input) {
+        const trimmed = String(input || "").trim();
+        if (!trimmed) return null;
+        if (trimmed.startsWith("wss://") || trimmed.startsWith("ws://")) return trimmed;
         try {
-          const parsed = new URL(trimmed);
-          const match = parsed.pathname.match(/\/comments\/([^/?#]+)/);
-          if (match && match[1]) {
-            const streamKey = match[1];
-            return `wss://${parsed.host}/comments/${encodeURIComponent(streamKey)}`;
-          }
-          return `wss://${parsed.host}${parsed.pathname}${parsed.search}`;
+          const u = new URL(trimmed);
+          const m = u.pathname.match(/\/comments\/([^/?#]+)/);
+          if (m && m[1]) return `wss://${u.host}/comments/${encodeURIComponent(m[1])}`;
+          return `wss://${u.host}${u.pathname}${u.search}`;
         } catch (_) {
           return null;
         }
       }
 
-      function ensureListenerRecord(name) {
-        const clean = String(name || "").trim();
-        if (!clean) return null;
-        if (!store.listeners[clean]) {
-          store.listeners[clean] = { received: 0, used: 0, adjustment: 0, balance: 0 };
-        }
-        return clean;
-      }
-
-      function addCoinIntake(name, coins, sourceLabel, detailText, notificationId) {
-        if (notificationId && wsSession.seenNotificationIds.has(notificationId)) {
-          return; // 通知IDによる二重加算防止
-        }
-        if (notificationId) wsSession.seenNotificationIds.add(notificationId);
-
-        const clean = ensureListenerRecord(name);
-        if (!clean) return;
-        const val = Math.max(0, Math.floor(Number(coins) || 0));
-        store.listeners[clean].received += val;
-        store.listeners[clean].balance += val;
-
-        store.intakeLogs.unshift({
-          time: nowLabel(),
-          source: sourceLabel,
-          listener: clean,
-          detail: detailText,
-          coins: `+${val.toLocaleString()}C`
-        });
-        saveStore();
-        renderAll();
-      }
-
-      function triggerUnreadableGiftFallback(listenerName, rawInfo) {
-        wsSession.pendingFallback = {
-          listenerName: listenerName || "",
-          reason: rawInfo || "読取不能ギフト（手入力引継ぎ）"
-        };
-        store.intakeLogs.unshift({
-          time: nowLabel(),
-          source: "自動受付(要確認)",
-          listener: listenerName || "不明リスナー",
-          detail: `読取不能ギフト：${rawInfo || "単価/個数不明"}`,
-          coins: "要手入力"
-        });
-        saveStore();
-        renderAll();
-      }
-
-      function handleIncomingWsPayload(rawData) {
-        let msg;
-        try {
-          msg = typeof rawData === "string" ? JSON.parse(rawData) : rawData;
-        } catch (_) {
-          return;
-        }
-        if (!msg || typeof msg !== "object") return;
-
-        // 過去通知取込OFF時は接続開始以前のタイムスタンプを除外
-        const ts = Number(msg.timestamp || msg.created_at || msg.sent_at || 0);
-        if (!wsSession.includePast && wsSession.startedAtMs > 0 && ts > 0 && ts < wsSession.startedAtMs) {
-          return;
-        }
-
-        const notifId = String(msg.notification_id || msg.id || msg.event_id || "");
-        if (notifId && wsSession.seenNotificationIds.has(notifId)) return;
-
-        const eventKind = String(msg.type || msg.event || msg.kind || "").toLowerCase();
-        const isGiftEvent = eventKind.includes("gift") || Boolean(msg.gift || msg.gift_name || msg.unit_price || msg.price);
-        if (!isGiftEvent) return;
-
-        const listenerName = String(
-          msg.listener_name || msg.user_name || msg.sender_name || (msg.user && msg.user.name) || ""
-        ).trim();
-        const giftName = String(msg.gift_name || (msg.gift && msg.gift.name) || "ギフト").trim();
-        const unitPrice = Number(msg.unit_price ?? msg.coin ?? (msg.gift && (msg.gift.price || msg.gift.coins)) ?? NaN);
-        const quantity = Number(msg.quantity ?? msg.count ?? msg.amount ?? 1);
-
-        if (!Number.isFinite(unitPrice) || unitPrice <= 0 || !Number.isFinite(quantity) || quantity <= 0) {
-          triggerUnreadableGiftFallback(listenerName, `${giftName}（数量/単価読取不能）`);
-          return;
-        }
-
-        const totalCoins = Math.floor(unitPrice * quantity);
-        addCoinIntake(
-          listenerName || "リスナー",
-          totalCoins,
-          "自動受付(WS)",
-          `${giftName} ×${quantity}（${unitPrice}C×${quantity}）`,
-          notifId || null
-        );
-      }
-
-      function updateWsStatusUI(detailText) {
-        const badge = document.getElementById("autoConnBadge");
-        const headerBadge = document.getElementById("headerAutoStatus");
-        const detailEl = document.getElementById("wsStatusDetail");
-
-        if (wsSession.status === "connected") {
-          badge.className = "conn-badge conn-on";
+      function updateWsBadge(msg) {
+        const badge = document.getElementById("wsBadge");
+        const info = document.getElementById("wsInfoText");
+        if (wsState.status === "connected") {
+          badge.className = "conn-pill conn-on";
           badge.textContent = "WS接続中";
-          headerBadge.textContent = "自動受付：WS接続中";
-        } else if (wsSession.status === "reconnecting" || wsSession.status === "connecting") {
-          badge.className = "conn-badge conn-reconn";
-          badge.textContent = wsSession.status === "connecting" ? "WS接続試行中" : "自動再接続中...";
-          headerBadge.textContent = "自動受付：再接続中";
+        } else if (wsState.status === "reconnecting") {
+          badge.className = "conn-pill conn-reconn";
+          badge.textContent = "自動再接続中";
         } else {
-          badge.className = "conn-badge conn-off";
+          badge.className = "conn-pill conn-off";
           badge.textContent = "停止中";
-          headerBadge.textContent = "自動受付：停止中";
         }
-
-        if (detailText && detailEl) {
-          detailEl.textContent = detailText;
-        }
+        if (msg && info) info.textContent = msg;
       }
 
-      function scheduleAutoReconnect() {
-        if (!wsSession.running) return;
-        clearTimeout(wsSession.reconnectTimer);
-        wsSession.status = "reconnecting";
-        wsSession.reconnectAttempts += 1;
-        const delayMs = Math.min(8000, 1500 * wsSession.reconnectAttempts);
-        updateWsStatusUI(`切断を検知しました。${Math.round(delayMs / 1000)}秒後に自動再接続します（試行 #${wsSession.reconnectAttempts}）...`);
-
-        wsSession.reconnectTimer = setTimeout(() => {
-          if (wsSession.running) {
-            connectWebSocket();
-          }
-        }, delayMs);
+      function scheduleReconnect() {
+        if (!wsState.running) return;
+        clearTimeout(wsState.reconnectTimer);
+        wsState.status = "reconnecting";
+        wsState.attempts += 1;
+        const delay = Math.min(8000, 1500 * wsState.attempts);
+        updateWsBadge(`切断を検知しました。${Math.round(delay / 1000)}秒後に自動再接続します（試行 #${wsState.attempts}）...`);
+        wsState.reconnectTimer = setTimeout(() => {
+          if (wsState.running) openWs();
+        }, delay);
       }
 
-      function connectWebSocket() {
-        if (!wsSession.running) return;
-        const endpoint = resolveWsEndpoint(wsSession.rawUrl);
-        if (!endpoint) {
-          updateWsStatusUI("有効なコメントURL（https://reality.app/comments/... または wss://...）を入力してください。");
-          scheduleAutoReconnect();
+      function handleWsMessage(raw) {
+        let obj;
+        try { obj = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) { return; }
+        if (!obj || typeof obj !== "object") return;
+
+        const ts = Number(obj.timestamp || obj.created_at || 0);
+        if (!wsState.includePast && wsState.startedAt > 0 && ts > 0 && ts < wsState.startedAt) return;
+
+        const nid = String(obj.notification_id || obj.id || "");
+        if (nid && wsState.seenIds.has(nid)) return;
+
+        const kind = String(obj.type || obj.event || "").toLowerCase();
+        const isGift = kind.includes("gift") || Boolean(obj.gift_name || obj.unit_price || obj.price);
+        if (!isGift) return;
+
+        const lName = String(obj.listener_name || obj.user_name || "").trim();
+        const gName = String(obj.gift_name || "ギフト").trim();
+        const unit = Number(obj.unit_price ?? obj.price ?? NaN);
+        const qty = Number(obj.quantity ?? obj.count ?? 1);
+
+        if (!Number.isFinite(unit) || unit <= 0 || !Number.isFinite(qty) || qty <= 0) {
+          wsState.fallbackItem = { listenerName: lName, reason: `${gName}（読取不能・手入力引継ぎ）` };
+          data.intakeLogs.unshift({
+            time: nowLabel(),
+            source: "自動受付(要確認)",
+            listener: lName || "不明リスナー",
+            detail: `${gName}（単価/個数読取不能）`,
+            coins: "要手入力"
+          });
+          saveState();
+          renderAll();
           return;
         }
 
-        try {
-          if (wsSession.socket && wsSession.socket.readyState < 2) {
-            wsSession.socket.close();
-          }
-          wsSession.status = "connecting";
-          updateWsStatusUI(`WebSocket接続中：${endpoint}`);
+        recordCoin(lName || "リスナー", Math.floor(unit * qty), "自動受付(WS)", `${gName} ×${qty}（${unit}C×${qty}）`, nid || null);
+      }
 
-          const ws = new WebSocket(endpoint);
-          wsSession.socket = ws;
+      function openWs() {
+        if (!wsState.running) return;
+        const ep = resolveWsUrl(wsState.rawUrl);
+        if (!ep) {
+          updateWsBadge("コメントURL（https://reality.app/comments/... または wss://...）を確認してください。");
+          scheduleReconnect();
+          return;
+        }
+        try {
+          if (wsState.socket && wsState.socket.readyState < 2) wsState.socket.close();
+          wsState.status = "reconnecting";
+          updateWsBadge(`接続中：${ep}`);
+          const ws = new WebSocket(ep);
+          wsState.socket = ws;
 
           ws.onopen = () => {
-            if (!wsSession.running) return;
-            wsSession.status = "connected";
-            wsSession.reconnectAttempts = 0;
-            updateWsStatusUI(`WebSocket接続中（過去通知取込：${wsSession.includePast ? "ON" : "OFF"} / URL非永続）`);
+            if (!wsState.running) return;
+            wsState.status = "connected";
+            wsState.attempts = 0;
+            updateWsBadge(`WebSocket接続中（過去通知取込：${wsState.includePast ? "ON" : "OFF"} / URL非永続）`);
           };
-
-          ws.onmessage = (event) => {
-            if (!wsSession.running) return;
-            handleIncomingWsPayload(event.data);
-          };
-
-          ws.onerror = () => {
-            if (!wsSession.running) return;
-            scheduleAutoReconnect();
-          };
-
-          ws.onclose = () => {
-            if (!wsSession.running) return;
-            scheduleAutoReconnect();
-          };
+          ws.onmessage = (ev) => { if (wsState.running) handleWsMessage(ev.data); };
+          ws.onerror = () => { if (wsState.running) scheduleReconnect(); };
+          ws.onclose = () => { if (wsState.running) scheduleReconnect(); };
         } catch (_) {
-          scheduleAutoReconnect();
+          scheduleReconnect();
         }
       }
 
-      document.getElementById("startAutoIntakeBtn").addEventListener("click", () => {
-        wsSession.rawUrl = document.getElementById("obsCommentUrlInput").value.trim();
-        wsSession.includePast = document.getElementById("includePastEventsCheckbox").checked;
-        wsSession.startedAtMs = Date.now();
-        wsSession.running = true;
-        wsSession.reconnectAttempts = 0;
-
-        document.getElementById("startAutoIntakeBtn").disabled = true;
-        document.getElementById("stopAutoIntakeBtn").disabled = false;
-        connectWebSocket();
+      document.getElementById("startWsBtn").addEventListener("click", () => {
+        wsState.rawUrl = document.getElementById("commentUrlInput").value.trim();
+        wsState.includePast = document.getElementById("pastEventsCheckbox").checked;
+        wsState.startedAt = Date.now();
+        wsState.running = true;
+        wsState.attempts = 0;
+        document.getElementById("startWsBtn").disabled = true;
+        document.getElementById("stopWsBtn").disabled = false;
+        openWs();
       });
 
-      document.getElementById("stopAutoIntakeBtn").addEventListener("click", () => {
-        wsSession.running = false;
-        wsSession.status = "stopped";
-        clearTimeout(wsSession.reconnectTimer);
-        if (wsSession.socket) {
-          try { wsSession.socket.close(); } catch (_) {}
-          wsSession.socket = null;
-        }
-        document.getElementById("startAutoIntakeBtn").disabled = false;
-        document.getElementById("stopAutoIntakeBtn").disabled = true;
-        updateWsStatusUI("自動受付を停止しました。コメントURLは永続保存されません。");
+      document.getElementById("stopWsBtn").addEventListener("click", () => {
+        wsState.running = false;
+        wsState.status = "stopped";
+        clearTimeout(wsState.reconnectTimer);
+        if (wsState.socket) { try { wsState.socket.close(); } catch (_) {} wsState.socket = null; }
+        document.getElementById("startWsBtn").disabled = false;
+        document.getElementById("stopWsBtn").disabled = true;
+        updateWsBadge("停止中。コメントURLは永続保存されません。");
       });
 
-      document.getElementById("simulateGiftBtn").addEventListener("click", () => {
-        const sampleListeners = ["星屑リスナー", "月影の旅人", "紫苑", "夜空ノ民"];
-        const name = sampleListeners[Math.floor(Math.random() * sampleListeners.length)];
-        const unitPrice = 100;
-        const qty = [3, 5, 10][Math.floor(Math.random() * 3)];
-        const notifId = `ws-gift-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-        handleIncomingWsPayload({
+      document.getElementById("simGiftBtn").addEventListener("click", () => {
+        const names = ["星屑リスナー", "月影の旅人", "紫苑", "夜空ノ民"];
+        const n = names[Math.floor(Math.random() * names.length)];
+        const u = 100;
+        const q = [3, 5, 10][Math.floor(Math.random() * 3)];
+        handleWsMessage({
           type: "gift",
-          notification_id: notifId,
+          notification_id: `sim-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
           timestamp: Date.now(),
-          listener_name: name,
-          gift_name: "2周年ムーンギフト",
-          unit_price: unitPrice,
-          quantity: qty
+          listener_name: n,
+          gift_name: "2周年スターギフト",
+          unit_price: u,
+          quantity: q
         });
       });
 
-      document.getElementById("simulateUnreadableGiftBtn").addEventListener("click", () => {
-        handleIncomingWsPayload({
+      document.getElementById("simUnknownGiftBtn").addEventListener("click", () => {
+        handleWsMessage({
           type: "gift",
-          notification_id: `ws-unknown-${Date.now()}`,
+          notification_id: `unk-${Date.now()}`,
           timestamp: Date.now(),
           listener_name: "未確認リスナー",
-          gift_name: "限定シークレットギフト",
+          gift_name: "限定ギフト",
           unit_price: null,
           quantity: 1
         });
       });
 
-      document.getElementById("focusManualFromFallbackBtn").addEventListener("click", () => {
-        if (!wsSession.pendingFallback) return;
-        document.getElementById("manualListenerName").value = wsSession.pendingFallback.listenerName;
-        document.getElementById("manualReasonInput").value = wsSession.pendingFallback.reason;
-        document.getElementById("manualCoinDelta").focus();
+      document.getElementById("applyFallbackToManualBtn").addEventListener("click", () => {
+        if (!wsState.fallbackItem) return;
+        document.getElementById("manualNameInput").value = wsState.fallbackItem.listenerName;
+        document.getElementById("manualNoteInput").value = wsState.fallbackItem.reason;
+        document.getElementById("manualCoinInput").focus();
       });
 
-      // サイコロ・対戦・管理画面ロジック
-      function buildDiceRow(containerEl, prefix) {
-        containerEl.innerHTML = "";
+      document.getElementById("saveManualCoinBtn").addEventListener("click", () => {
+        const name = document.getElementById("manualNameInput").value.trim();
+        const delta = Math.floor(Number(document.getElementById("manualCoinInput").value) || 0);
+        const note = document.getElementById("manualNoteInput").value.trim() || "手動受付";
+        if (!name || delta === 0) return;
+
+        const clean = ensureListener(name);
+        const rec = data.listeners[clean];
+        if (delta > 0) rec.received += delta;
+        else rec.adjustment += delta;
+        rec.balance += delta;
+
+        data.intakeLogs.unshift({
+          time: nowLabel(),
+          source: "手動受付",
+          listener: clean,
+          detail: note,
+          coins: `${delta > 0 ? "+" : ""}${delta.toLocaleString()}C`
+        });
+
+        wsState.fallbackItem = null;
+        document.getElementById("manualNameInput").value = "";
+        document.getElementById("manualNoteInput").value = "";
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("confirmUsageBtn").addEventListener("click", () => {
+        const name = document.getElementById("usageListenerSel").value;
+        const kind = document.getElementById("usageKindSel").value;
+        const cost = Math.floor(Number(document.getElementById("usageCostInput").value) || 0);
+        const detail = document.getElementById("usageDetailInput").value.trim();
+        if (!name || !data.listeners[name]) return;
+
+        if (kind.startsWith("duel_") && cost < data.settings.minCoin) {
+          alert(`参加基準（${data.settings.minCoin}C以上）を満たしていません。`);
+          return;
+        }
+        if (cost <= 0 || data.listeners[name].balance < cost) {
+          alert("コイン残高が不足しています。");
+          return;
+        }
+
+        data.listeners[name].balance -= cost;
+        data.listeners[name].used += cost;
+
+        const label =
+          kind === "duel_300" ? "チンチロ対戦参加（300C）" :
+          kind === "duel_custom" ? `チンチロ対戦参加（${cost}C）` : "救済対応";
+
+        data.queue.push({
+          id: `q-${Date.now()}-${Math.floor(Math.random() * 100)}`,
+          listenerName: name,
+          usageLabel: label,
+          coins: cost,
+          detail: detail || "-",
+          createdAt: nowLabel(),
+          status: "実施待ち"
+        });
+
+        document.getElementById("usageDetailInput").value = "";
+        saveState();
+        renderAll();
+      });
+
+      // サイコロ＆対戦
+      function buildDiceRow(el, prefix) {
+        el.innerHTML = "";
         for (let i = 0; i < 3; i++) {
           const slot = document.createElement("div");
           slot.className = "die-slot";
@@ -970,11 +1250,11 @@
           [1, 2, 3, 4, 5, 6].forEach((val) => {
             const face = document.createElement("div");
             face.className = `die-face face-${val}`;
-            const activeSet = new Set(PIP_PATTERNS[val]);
+            const set = new Set(PIP_PATTERNS[val]);
             for (let p = 0; p < 9; p++) {
               const pip = document.createElement("span");
               pip.className = "pip";
-              if (activeSet.has(p)) {
+              if (set.has(p)) {
                 pip.classList.add("active");
                 if (val === 1) pip.classList.add("red");
               }
@@ -984,160 +1264,144 @@
           });
           bounce.appendChild(cube);
           slot.appendChild(bounce);
-          containerEl.appendChild(slot);
+          el.appendChild(slot);
         }
       }
 
-      function setDiceVisual(prefix, diceValues, animate = true) {
-        diceValues.forEach((val, idx) => {
-          const cube = document.getElementById(`${prefix}-cube-${idx}`);
-          const slot = document.getElementById(`${prefix}-slot-${idx}`);
+      function rollVisual(prefix, dice) {
+        dice.forEach((val, i) => {
+          const cube = document.getElementById(`${prefix}-cube-${i}`);
+          const slot = document.getElementById(`${prefix}-slot-${i}`);
           if (!cube || !slot) return;
           const ang = FACE_ANGLES[val] || FACE_ANGLES[1];
-          const extraSpin = animate ? (Math.floor(Math.random() * 2) + 2) * 360 : 0;
-          cube.style.transition = animate ? "transform 0.68s cubic-bezier(0.14, 0.92, 0.28, 1)" : "none";
-          cube.style.transform = `rotateX(${ang.x + extraSpin}deg) rotateY(${ang.y + extraSpin}deg) rotateZ(${ang.z}deg)`;
-          if (animate) {
-            slot.classList.remove("is-rolling");
-            void slot.offsetWidth;
-            slot.classList.add("is-rolling");
-          }
+          const spin = (Math.floor(Math.random() * 2) + 2) * 360;
+          cube.style.transition = "transform 0.68s cubic-bezier(0.14, 0.92, 0.28, 1)";
+          cube.style.transform = `rotateX(${ang.x + spin}deg) rotateY(${ang.y + spin}deg) rotateZ(${ang.z}deg)`;
+          slot.classList.remove("is-rolling");
+          void slot.offsetWidth;
+          slot.classList.add("is-rolling");
         });
+      }
+
+      function showBroadcastPopup(type) {
+        const ov = document.getElementById("broadcastPopupOverlay");
+        const tag = document.getElementById("bPopupTag");
+        const title = document.getElementById("bPopupTitle");
+        const body = document.getElementById("bPopupBody");
+        if (type === "listener_win") {
+          tag.textContent = "LISTENER WIN • 乾杯演出";
+          title.textContent = `🥂 ${duel.listenerName} 勝利！乾杯！`;
+          body.textContent = `${duel.listenerHand.label} VS 神座 ${duel.dealerHand.label}`;
+        } else if (type === "dealer_win") {
+          tag.textContent = "KAMUKURA WIN • 対戦終了";
+          title.textContent = "♛ 神座零生 勝利！対戦終了";
+          body.textContent = `神座 ${duel.dealerHand.label} VS ${duel.listenerName} ${duel.listenerHand.label}`;
+        } else {
+          tag.textContent = "DRAW • 決着まで振り直し";
+          title.textContent = "⚖ 引き分け！振り直し";
+          body.textContent = "同等の役のため、決着がつくまで振り直します。";
+        }
+        ov.classList.add("show");
       }
 
       function renderBroadcast() {
         document.getElementById("obsListenerName").textContent = duel.listenerName;
-        document.getElementById("laneListenerTitle").textContent = duel.listenerName;
-        document.getElementById("obsEntryInfo").textContent =
-          duel.activeQueueId
-            ? `${duel.usageLabel}（${duel.coins}C）`
-            : `参加基準：${store.settings.minEntryCoin}C以上`;
+        document.getElementById("listenerBoxTitle").textContent = duel.listenerName;
+        document.getElementById("obsDuelSub").textContent =
+          duel.queueId ? `${duel.usageLabel}（${duel.coins}C）` : `300C以上参加／引き分け時は決着まで振り直し`;
 
-        document.getElementById("dealerYakuText").textContent =
-          duel.dealerHand ? `役：${duel.dealerHand.label}` : "役：未確定";
-        document.getElementById("listenerYakuText").textContent =
-          duel.listenerHand ? `役：${duel.listenerHand.label}` : "役：未確定";
+        document.getElementById("dealerHandLabel").textContent = duel.dealerHand ? `役：${duel.dealerHand.label}` : "役：未確定";
+        document.getElementById("listenerHandLabel").textContent = duel.listenerHand ? `役：${duel.listenerHand.label}` : "役：未確定";
 
-        document.getElementById("laneDealer").classList.toggle("active-lane", duel.turn === "dealer");
-        document.getElementById("laneListener").classList.toggle("active-lane", duel.turn === "listener");
+        document.getElementById("boxDealer").classList.toggle("active-turn", duel.turn === "dealer");
+        document.getElementById("boxListener").classList.toggle("active-turn", duel.turn === "listener");
 
         const rollBtn = document.getElementById("obsRollBtn");
         const rerollBtn = document.getElementById("obsRerollBtn");
-        const finishBtn = document.getElementById("obsFinishMatchBtn");
+        const commitBtn = document.getElementById("obsCommitBtn");
 
-        if (!duel.activeQueueId) {
-          document.getElementById("obsRoundInfo").textContent = "待機中";
-          document.getElementById("obsHeadline").textContent = "対戦待機中";
-          document.getElementById("obsSubline").textContent = "「3. 対戦実施待ち」から対戦を開始してください";
+        if (!duel.queueId) {
+          document.getElementById("obsDuelBadge").textContent = "STANDBY";
+          document.getElementById("obsOutcomeTitle").textContent = "対戦待機中";
+          document.getElementById("obsOutcomeSub").textContent = "右の「3. 対戦実施待ち」から対戦を開始してください";
           rollBtn.disabled = true;
           rerollBtn.style.display = "none";
-          finishBtn.disabled = true;
+          commitBtn.disabled = true;
         } else if (duel.turn === "dealer") {
-          document.getElementById("obsRoundInfo").textContent = `神座ターン（${duel.dealerRolls}/${store.settings.maxReroll}）`;
-          document.getElementById("obsHeadline").textContent = "神座零生のサイコロ抽選";
-          document.getElementById("obsSubline").textContent = "「サイコロ抽選」を押してください";
-          rollBtn.disabled = duel.isRolling;
+          document.getElementById("obsDuelBadge").textContent = `神座 (${duel.dealerRolls}/${data.settings.maxRoll})`;
+          document.getElementById("obsOutcomeTitle").textContent = "神座零生のターン";
+          document.getElementById("obsOutcomeSub").textContent = "「ダイスを振る」を押してください";
+          rollBtn.disabled = duel.rolling;
           rerollBtn.style.display = "none";
-          finishBtn.disabled = true;
+          commitBtn.disabled = true;
         } else if (duel.turn === "listener") {
-          document.getElementById("obsRoundInfo").textContent = `${duel.listenerName}ターン（${duel.listenerRolls}/${store.settings.maxReroll}）`;
-          document.getElementById("obsHeadline").textContent = `${duel.listenerName} のサイコロ抽選`;
-          document.getElementById("obsSubline").textContent = "「サイコロ抽選」を押してください";
-          rollBtn.disabled = duel.isRolling;
+          document.getElementById("obsDuelBadge").textContent = `${duel.listenerName} (${duel.listenerRolls}/${data.settings.maxRoll})`;
+          document.getElementById("obsOutcomeTitle").textContent = `${duel.listenerName} のターン`;
+          document.getElementById("obsOutcomeSub").textContent = "「ダイスを振る」を押してください";
+          rollBtn.disabled = duel.rolling;
           rerollBtn.style.display = "none";
-          finishBtn.disabled = true;
+          commitBtn.disabled = true;
         } else {
-          document.getElementById("obsRoundInfo").textContent = "勝敗判定完了";
-          document.getElementById("obsHeadline").textContent = duel.outcomeText;
-          document.getElementById("obsSubline").textContent = "必要に応じて再戦または結果確定を行ってください";
+          document.getElementById("obsDuelBadge").textContent = "DECIDED";
+          document.getElementById("obsOutcomeTitle").textContent = duel.outcomeText;
+          document.getElementById("obsOutcomeSub").textContent = "結果を確認し、履歴へ確定登録してください";
           rollBtn.disabled = true;
           rerollBtn.style.display = duel.outcomeType === "draw" ? "inline-block" : "none";
-          finishBtn.disabled = duel.outcomeType === "draw";
+          commitBtn.disabled = duel.outcomeType === "draw";
         }
 
-        document.getElementById("resultSummaryPreview").value =
-          duel.activeQueueId
+        document.getElementById("resultPreviewInput").value =
+          duel.queueId
             ? `${duel.listenerName} VS 神座零生｜神座:${duel.dealerHand ? duel.dealerHand.label : "-"} / リスナー:${duel.listenerHand ? duel.listenerHand.label : "-"}｜${duel.outcomeText || "進行中"}`
             : "進行中の対戦はありません";
       }
 
-      function openResultPopup(outcomeType) {
-        const overlay = document.getElementById("resultPopupOverlay");
-        const badge = document.getElementById("popupBadge");
-        const title = document.getElementById("popupTitle");
-        const desc = document.getElementById("popupDesc");
-
-        if (outcomeType === "listener_win") {
-          badge.textContent = "LISTENER WIN • 乾杯演出";
-          title.textContent = `🥂 ${duel.listenerName} 勝利！乾杯！`;
-          desc.textContent = `${duel.listenerHand.label} VS 神座 ${duel.dealerHand.label}`;
-        } else if (outcomeType === "dealer_win") {
-          badge.textContent = "KAMUKURA WIN • 対戦終了";
-          title.textContent = "♛ 神座零生 勝利！対戦終了";
-          desc.textContent = `神座 ${duel.dealerHand.label} VS ${duel.listenerName} ${duel.listenerHand.label}`;
-        } else {
-          badge.textContent = "DRAW • 決着まで振り直し";
-          title.textContent = "⚖ 引き分け！決着がつくまで振り直し";
-          desc.textContent = "同等の役のため、決着がつくまで再抽選を行います。";
-        }
-        overlay.classList.add("show");
-      }
-
-      function judgeDuel() {
-        if (!duel.dealerHand || !duel.listenerHand) return;
-        duel.turn = "resolved";
-        if (duel.listenerHand.power > duel.dealerHand.power) {
-          duel.outcomeType = "listener_win";
-          duel.outcomeText = `${duel.listenerName} 勝利（乾杯演出）`;
-        } else if (duel.dealerHand.power > duel.listenerHand.power) {
-          duel.outcomeType = "dealer_win";
-          duel.outcomeText = "神座零生 勝利（対戦終了）";
-        } else {
-          duel.outcomeType = "draw";
-          duel.outcomeText = "引き分け（決着まで振り直し）";
-        }
-        openResultPopup(duel.outcomeType);
-        renderBroadcast();
-      }
-
       document.getElementById("obsRollBtn").addEventListener("click", () => {
-        if (duel.isRolling || !duel.activeQueueId) return;
-        if (duel.turn !== "dealer" && duel.turn !== "listener") return;
-
-        duel.isRolling = true;
+        if (duel.rolling || !duel.queueId) return;
+        duel.rolling = true;
         renderBroadcast();
 
-        const rolled = [
+        const dice = [
           Math.floor(Math.random() * 6) + 1,
           Math.floor(Math.random() * 6) + 1,
           Math.floor(Math.random() * 6) + 1
         ];
-        const hand = evaluateDice(rolled);
+        const hand = evaluateHand(dice);
 
         if (duel.turn === "dealer") {
           duel.dealerRolls += 1;
-          setDiceVisual("dealer", rolled, true);
+          rollVisual("dealer", dice);
         } else {
           duel.listenerRolls += 1;
-          setDiceVisual("listener", rolled, true);
+          rollVisual("listener", dice);
         }
 
         setTimeout(() => {
-          duel.isRolling = false;
+          duel.rolling = false;
           if (duel.turn === "dealer") {
             duel.dealerHand = hand;
             duel.turn = "listener";
           } else {
             duel.listenerHand = hand;
-            judgeDuel();
+            duel.turn = "resolved";
+            if (duel.listenerHand.power > duel.dealerHand.power) {
+              duel.outcomeType = "listener_win";
+              duel.outcomeText = `${duel.listenerName} 勝利（乾杯演出）`;
+            } else if (duel.dealerHand.power > duel.listenerHand.power) {
+              duel.outcomeType = "dealer_win";
+              duel.outcomeText = "神座零生 勝利（対戦終了）";
+            } else {
+              duel.outcomeType = "draw";
+              duel.outcomeText = "引き分け（決着まで振り直し）";
+            }
+            showBroadcastPopup(duel.outcomeType);
           }
           renderBroadcast();
-        }, 740);
+        }, 720);
       });
 
       document.getElementById("obsRerollBtn").addEventListener("click", () => {
-        if (!duel.activeQueueId) return;
-        document.getElementById("resultPopupOverlay").classList.remove("show");
+        document.getElementById("broadcastPopupOverlay").classList.remove("show");
         duel.turn = "dealer";
         duel.dealerRolls = 0;
         duel.listenerRolls = 0;
@@ -1148,312 +1412,330 @@
         renderBroadcast();
       });
 
-      document.getElementById("closePopupBtn").addEventListener("click", () => {
-        document.getElementById("resultPopupOverlay").classList.remove("show");
+      document.getElementById("closeBPopupBtn").addEventListener("click", () => {
+        document.getElementById("broadcastPopupOverlay").classList.remove("show");
       });
 
-      function finalizeCurrentMatchToHistory(overrideOutcomeText) {
-        if (!duel.activeQueueId) return;
-        const idx = store.queue.findIndex((q) => q.id === duel.activeQueueId);
-        store.history.unshift({
+      function finishMatch(overrideText) {
+        if (!duel.queueId) return;
+        const idx = data.queue.findIndex((q) => q.id === duel.queueId);
+        data.history.unshift({
           time: nowLabel(),
           listenerName: duel.listenerName,
           usageLabel: `${duel.usageLabel}（${duel.coins}C）`,
           dealerHand: duel.dealerHand ? duel.dealerHand.label : "-",
           listenerHand: duel.listenerHand ? duel.listenerHand.label : "-",
-          outcome: overrideOutcomeText || duel.outcomeText || "完了"
+          outcome: overrideText || duel.outcomeText || "完了"
         });
-        if (idx >= 0) store.queue.splice(idx, 1);
+        if (idx >= 0) data.queue.splice(idx, 1);
 
-        duel.activeQueueId = null;
+        duel.queueId = null;
         duel.turn = "dealer";
         duel.dealerHand = null;
         duel.listenerHand = null;
         duel.outcomeType = null;
         duel.outcomeText = "";
-        document.getElementById("resultPopupOverlay").classList.remove("show");
-
-        saveStore();
+        document.getElementById("broadcastPopupOverlay").classList.remove("show");
+        saveState();
         renderAll();
       }
 
-      document.getElementById("obsFinishMatchBtn").addEventListener("click", () => finalizeCurrentMatchToHistory());
+      document.getElementById("obsCommitBtn").addEventListener("click", () => finishMatch());
 
-      document.getElementById("commitResultToHistoryBtn").addEventListener("click", () => {
-        const mode = document.getElementById("manualOutcomeSelect").value;
-        const note = document.getElementById("manualOutcomeNote").value.trim();
-        const baseLabel =
-          mode === "listener_win"
-            ? "リスナー勝利（乾杯演出）"
-            : mode === "dealer_win"
-              ? "神座勝利（対戦終了）"
-              : "引き分け（決着まで振り直し）";
-        const finalText = note ? `${baseLabel}｜${note}` : baseLabel;
+      document.getElementById("commitResultBtn").addEventListener("click", () => {
+        const mode = document.getElementById("resultOutcomeSel").value;
+        const memo = document.getElementById("resultMemoInput").value.trim();
+        const base =
+          mode === "listener_win" ? "リスナー勝利（乾杯演出）" :
+          mode === "dealer_win" ? "神座勝利（対戦終了）" : "引き分け（決着まで振り直し）";
+        const text = memo ? `${base}｜${memo}` : base;
 
-        if (duel.activeQueueId) {
-          finalizeCurrentMatchToHistory(finalText);
+        if (duel.queueId) {
+          finishMatch(text);
         } else {
-          store.history.unshift({
+          data.history.unshift({
             time: nowLabel(),
             listenerName: duel.listenerName || "未指定",
-            usageLabel: "手動結果登録",
+            usageLabel: "結果登録",
             dealerHand: duel.dealerHand ? duel.dealerHand.label : "-",
             listenerHand: duel.listenerHand ? duel.listenerHand.label : "-",
-            outcome: finalText
+            outcome: text
           });
-          saveStore();
+          saveState();
           renderAll();
         }
-        document.getElementById("manualOutcomeNote").value = "";
+        document.getElementById("resultMemoInput").value = "";
       });
 
-      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.dataset.adminTab;
-          document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-          document.querySelectorAll(".admin-pane").forEach((p) => p.classList.toggle("active", p.id === `pane-${target}`));
-        });
-      });
-
-      document.getElementById("applyManualCoinBtn").addEventListener("click", () => {
-        const name = document.getElementById("manualListenerName").value.trim();
-        const delta = Math.floor(Number(document.getElementById("manualCoinDelta").value) || 0);
-        const reason = document.getElementById("manualReasonInput").value.trim() || "手動受付";
-        if (!name || delta === 0) return;
-
-        const clean = ensureListenerRecord(name);
-        const rec = store.listeners[clean];
-        if (delta > 0) rec.received += delta;
-        else rec.adjustment += delta;
-        rec.balance += delta;
-
-        store.intakeLogs.unshift({
-          time: nowLabel(),
-          source: "手動受付",
-          listener: clean,
-          detail: reason,
-          coins: `${delta > 0 ? "+" : ""}${delta.toLocaleString()}C`
-        });
-
-        wsSession.pendingFallback = null;
-        document.getElementById("manualListenerName").value = "";
-        document.getElementById("manualReasonInput").value = "";
-        saveStore();
-        renderAll();
-      });
-
-      document.getElementById("confirmUsageBtn").addEventListener("click", () => {
-        const name = document.getElementById("usageListenerSelect").value;
-        const type = document.getElementById("usageTypeSelect").value;
-        const cost = Math.floor(Number(document.getElementById("usageCoinCostInput").value) || 0);
-        const memo = document.getElementById("usageMemoInput").value.trim();
-        if (!name || !store.listeners[name]) return;
-
-        const minCoin = store.settings.minEntryCoin;
-        if (type.startsWith("duel_") && cost < minCoin) {
-          alert(`参加基準（${minCoin}C以上）を満たしていません。`);
-          return;
-        }
-        if (cost <= 0 || store.listeners[name].balance < cost) {
-          alert("コイン残高が不足しています。");
-          return;
-        }
-
-        store.listeners[name].balance -= cost;
-        store.listeners[name].used += cost;
-
-        const usageTitle =
-          type === "duel_300"
-            ? "チンチロ対戦参加（300C）"
-            : type === "duel_custom"
-              ? `チンチロ対戦参加（${cost}C）`
-              : "救済・サポート反映";
-
-        store.queue.push({
-          id: `q-${Date.now()}-${Math.floor(Math.random() * 100)}`,
-          listenerName: name,
-          usageLabel: usageTitle,
-          coins: cost,
-          memo: memo || "-",
-          createdAt: nowLabel(),
-          status: "実施待ち"
-        });
-
-        document.getElementById("usageMemoInput").value = "";
-        saveStore();
-        renderAll();
-      });
-
-      function startQueueDuel(id) {
-        const item = store.queue.find((q) => q.id === id);
-        if (!item) return;
-        duel.activeQueueId = item.id;
-        duel.listenerName = item.listenerName;
-        duel.usageLabel = item.usageLabel;
-        duel.coins = item.coins;
-        duel.turn = "dealer";
-        duel.dealerRolls = 0;
-        duel.listenerRolls = 0;
-        duel.dealerHand = null;
-        duel.listenerHand = null;
-        duel.outcomeType = null;
-        duel.outcomeText = "";
-        document.getElementById("resultPopupOverlay").classList.remove("show");
-        renderBroadcast();
-      }
-
-      function moveQueueItem(index, delta) {
-        const target = index + delta;
-        if (target < 0 || target >= store.queue.length) return;
-        const copy = [...store.queue];
-        const [moved] = copy.splice(index, 1);
-        copy.splice(target, 0, moved);
-        store.queue = copy;
-        saveStore();
-        renderAll();
-      }
-
-      function cancelQueueItem(id) {
-        const idx = store.queue.findIndex((q) => q.id === id);
-        if (idx < 0) return;
-        const item = store.queue[idx];
-        if (store.listeners[item.listenerName]) {
-          store.listeners[item.listenerName].balance += item.coins;
-          store.listeners[item.listenerName].used = Math.max(0, store.listeners[item.listenerName].used - item.coins);
-        }
-        if (duel.activeQueueId === id) {
-          duel.activeQueueId = null;
-          duel.listenerName = "未選択リスナー";
-        }
-        store.queue.splice(idx, 1);
-        saveStore();
-        renderAll();
-      }
-
-      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
-        store.history = [];
-        saveStore();
-        renderAll();
-      });
-
-      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-        store.settings.minEntryCoin = Math.max(0, Math.floor(Number(document.getElementById("minEntryCoinInput").value) || 300));
-        store.settings.maxReroll = Math.max(1, Math.floor(Number(document.getElementById("maxRerollInput").value) || 3));
-        store.settings.finalIntakeStatus = document.getElementById("finalIntakeStatusSelect").value;
-        saveStore();
-        renderAll();
-      });
-
-      document.getElementById("resetAllStateBtn").addEventListener("click", () => {
-        store = createDefaultStore();
-        duel.activeQueueId = null;
-        duel.listenerName = "未選択リスナー";
-        saveStore();
-        renderAll();
-      });
-
+      // 管理画面描画
       function renderAdmin() {
-        const fbBanner = document.getElementById("unreadableFallbackBanner");
-        if (wsSession.pendingFallback) {
-          fbBanner.style.display = "flex";
-          document.getElementById("unreadableFallbackText").textContent =
-            `読取不能ギフト検知（${wsSession.pendingFallback.listenerName || "不明"} / ${wsSession.pendingFallback.reason}）`;
+        const fb = document.getElementById("fallbackBox");
+        if (wsState.fallbackItem) {
+          fb.style.display = "flex";
+          document.getElementById("fallbackText").textContent =
+            `読取不能ギフト：${wsState.fallbackItem.listenerName || "不明"} / ${wsState.fallbackItem.reason}`;
         } else {
-          fbBanner.style.display = "none";
+          fb.style.display = "none";
         }
 
-        const logBody = document.getElementById("intakeLogBody");
-        logBody.innerHTML = store.intakeLogs.length
-          ? store.intakeLogs.slice(0, 20).map((l) => `
-              <tr>
-                <td>${l.time}</td>
-                <td>${l.source}</td>
-                <td>${l.listener}</td>
-                <td>${l.detail}</td>
-                <td style="color: var(--gold-bright); font-weight: 700;">${l.coins}</td>
-              </tr>
+        const logTbody = document.getElementById("intakeLogTbody");
+        logTbody.innerHTML = data.intakeLogs.length
+          ? data.intakeLogs.slice(0, 20).map((r) => `
+              <tr><td>${r.time}</td><td>${r.source}</td><td>${r.listener}</td><td>${r.detail}</td><td style="color:var(--gold-bright);font-weight:700;">${r.coins}</td></tr>
             `).join("")
-          : `<tr><td colspan="5" class="note">受付データはまだありません</td></tr>`;
+          : `<tr><td colspan="5" class="helper-note">受付データはまだありません</td></tr>`;
 
-        const names = Object.keys(store.listeners);
-        const balBody = document.getElementById("balanceSummaryBody");
-        balBody.innerHTML = names.length
+        const names = Object.keys(data.listeners);
+        const balTbody = document.getElementById("balanceTbody");
+        balTbody.innerHTML = names.length
           ? names.map((n) => {
-              const r = store.listeners[n];
-              const pendingCnt = store.queue.filter((q) => q.listenerName === n).length;
-              return `
-                <tr>
-                  <td><strong>${n}</strong></td>
-                  <td>${r.received.toLocaleString()}C</td>
-                  <td>${r.used.toLocaleString()}C</td>
-                  <td>${r.adjustment.toLocaleString()}C</td>
-                  <td style="color: var(--gold-bright); font-weight: 700;">${r.balance.toLocaleString()}C</td>
-                  <td>${pendingCnt}件</td>
-                </tr>
-              `;
+              const r = data.listeners[n];
+              const qCnt = data.queue.filter((q) => q.listenerName === n).length;
+              return `<tr><td><strong>${n}</strong></td><td>${r.received}C</td><td>${r.used}C</td><td>${r.adjustment}C</td><td style="color:var(--gold-bright);font-weight:700;">${r.balance}C</td><td>${qCnt}件</td></tr>`;
             }).join("")
-          : `<tr><td colspan="6" class="note">リスナー残高データはありません</td></tr>`;
+          : `<tr><td colspan="6" class="helper-note">リスナー残高データはありません</td></tr>`;
 
-        const usageSel = document.getElementById("usageListenerSelect");
-        const prevSel = usageSel.value;
-        usageSel.innerHTML = names.length
-          ? names.map((n) => `<option value="${n}">${n}（残高: ${store.listeners[n].balance}C）</option>`).join("")
+        const sel = document.getElementById("usageListenerSel");
+        const prev = sel.value;
+        sel.innerHTML = names.length
+          ? names.map((n) => `<option value="${n}">${n}（残高: ${data.listeners[n].balance}C）</option>`).join("")
           : `<option value="">リスナー未登録</option>`;
-        if (prevSel && store.listeners[prevSel]) usageSel.value = prevSel;
+        if (prev && data.listeners[prev]) sel.value = prev;
 
-        document.getElementById("queueCountLabel").textContent = `${store.queue.length}件`;
-        const qContainer = document.getElementById("queueListContainer");
-        qContainer.innerHTML = store.queue.length
-          ? store.queue.map((q, idx) => `
-              <div class="queue-item">
+        document.getElementById("queueCountText").textContent = `${data.queue.length}件`;
+        const qBox = document.getElementById("queueListBox");
+        qBox.innerHTML = data.queue.length
+          ? data.queue.map((q, i) => `
+              <div class="queue-row">
                 <div>
-                  <div><strong>#${idx + 1} ${q.listenerName}</strong> — <span style="color: var(--gold-bright);">${q.usageLabel}</span></div>
-                  <div class="note">受付: ${q.createdAt} ／ メモ: ${q.memo} ／ 状態: ${q.status}</div>
+                  <div><strong>#${i + 1} ${q.listenerName}</strong> — <span style="color:var(--gold-bright);">${q.usageLabel}</span></div>
+                  <div class="helper-note">受付: ${q.createdAt} ／ メモ: ${q.detail} ／ ${q.status}</div>
                 </div>
-                <div class="btn-row" style="margin-top:0;">
-                  <button class="btn-gold" data-start-id="${q.id}">▶ 対戦開始</button>
-                  <button class="btn-ghost" data-move-idx="${idx}" data-delta="-1">↑</button>
-                  <button class="btn-ghost" data-move-idx="${idx}" data-delta="1">↓</button>
-                  <button class="btn-danger" data-cancel-id="${q.id}">取消</button>
+                <div class="action-row" style="margin-top:0;">
+                  <button class="btn-gold" data-q-start="${q.id}">対戦開始</button>
+                  <button class="btn-dark" data-q-move="${i}" data-q-dir="-1">↑</button>
+                  <button class="btn-dark" data-q-move="${i}" data-q-dir="1">↓</button>
+                  <button class="btn-danger" data-q-cancel="${q.id}">取消</button>
                 </div>
               </div>
             `).join("")
-          : `<p class="note">対戦実施待ちのリスナーはありません。</p>`;
+          : `<p class="helper-note">対戦実施待ちはありません。</p>`;
 
-        qContainer.querySelectorAll("[data-start-id]").forEach((b) => b.addEventListener("click", () => startQueueDuel(b.dataset.startId)));
-        qContainer.querySelectorAll("[data-move-idx]").forEach((b) => b.addEventListener("click", () => moveQueueItem(Number(b.dataset.moveIdx), Number(b.dataset.delta))));
-        qContainer.querySelectorAll("[data-cancel-id]").forEach((b) => b.addEventListener("click", () => cancelQueueItem(b.dataset.cancelId)));
+        qBox.querySelectorAll("[data-q-start]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const item = data.queue.find((x) => x.id === b.dataset.qStart);
+            if (!item) return;
+            duel.queueId = item.id;
+            duel.listenerName = item.listenerName;
+            duel.usageLabel = item.usageLabel;
+            duel.coins = item.coins;
+            duel.turn = "dealer";
+            duel.dealerRolls = 0;
+            duel.listenerRolls = 0;
+            duel.dealerHand = null;
+            duel.listenerHand = null;
+            duel.outcomeType = null;
+            duel.outcomeText = "";
+            document.getElementById("broadcastPopupOverlay").classList.remove("show");
+            renderBroadcast();
+          });
+        });
 
-        const histBody = document.getElementById("matchHistoryBody");
-        histBody.innerHTML = store.history.length
-          ? store.history.map((h) => `
-              <tr>
-                <td>${h.time}</td>
-                <td>${h.listenerName}</td>
-                <td>${h.usageLabel}</td>
-                <td>${h.dealerHand}</td>
-                <td>${h.listenerHand}</td>
-                <td style="color: var(--gold-bright); font-weight: 700;">${h.outcome}</td>
-              </tr>
+        qBox.querySelectorAll("[data-q-move]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const idx = Number(b.dataset.qMove);
+            const target = idx + Number(b.dataset.qDir);
+            if (target < 0 || target >= data.queue.length) return;
+            const arr = [...data.queue];
+            const [m] = arr.splice(idx, 1);
+            arr.splice(target, 0, m);
+            data.queue = arr;
+            saveState();
+            renderAll();
+          });
+        });
+
+        qBox.querySelectorAll("[data-q-cancel]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const idx = data.queue.findIndex((x) => x.id === b.dataset.qCancel);
+            if (idx < 0) return;
+            const item = data.queue[idx];
+            if (data.listeners[item.listenerName]) {
+              data.listeners[item.listenerName].balance += item.coins;
+              data.listeners[item.listenerName].used = Math.max(0, data.listeners[item.listenerName].used - item.coins);
+            }
+            if (duel.queueId === item.id) {
+              duel.queueId = null;
+              duel.listenerName = "未選択リスナー";
+            }
+            data.queue.splice(idx, 1);
+            saveState();
+            renderAll();
+          });
+        });
+
+        const hTbody = document.getElementById("historyTbody");
+        hTbody.innerHTML = data.history.length
+          ? data.history.map((h) => `
+              <tr><td>${h.time}</td><td>${h.listenerName}</td><td>${h.usageLabel}</td><td>${h.dealerHand}</td><td>${h.listenerHand}</td><td style="color:var(--gold-bright);font-weight:700;">${h.outcome}</td></tr>
             `).join("")
-          : `<tr><td colspan="6" class="note">履歴はまだありません</td></tr>`;
+          : `<tr><td colspan="6" class="helper-note">履歴はまだありません</td></tr>`;
 
-        document.getElementById("minEntryCoinInput").value = store.settings.minEntryCoin;
-        document.getElementById("maxRerollInput").value = store.settings.maxReroll;
-        document.getElementById("finalIntakeStatusSelect").value = store.settings.finalIntakeStatus;
+        document.getElementById("minCoinInput").value = data.settings.minCoin;
+        document.getElementById("maxRollInput").value = data.settings.maxRoll;
+        document.getElementById("finalCallSel").value = data.settings.finalCall;
       }
+
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+        data.history = [];
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("applySettingsBtn").addEventListener("click", () => {
+        data.settings.minCoin = Math.max(0, Math.floor(Number(document.getElementById("minCoinInput").value) || 300));
+        data.settings.maxRoll = Math.max(1, Math.floor(Number(document.getElementById("maxRollInput").value) || 3));
+        data.settings.finalCall = document.getElementById("finalCallSel").value;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        data = createDefaultState();
+        duel.queueId = null;
+        duel.listenerName = "未選択リスナー";
+        saveState();
+        renderAll();
+      });
+
+      // モードタブ＆管理画面6タブ切替（状態・WS維持）
+      document.querySelectorAll("[data-mode-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const m = btn.dataset.modeTab;
+          document.querySelectorAll("[data-mode-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `mode-${m}`));
+          if (m !== "live") pauseMovie();
+        });
+      });
+
+      document.querySelectorAll("[data-admin]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.admin;
+          document.querySelectorAll("[data-admin]").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".admin-pane").forEach((p) => p.classList.toggle("active", p.id === `pane-${t}`));
+        });
+      });
+
+      // ゲーム説明ムービー＆音声案内
+      const CHAPTERS = [
+        { title: "第1章：企画概要・1VS1対戦", start: 0, text: "2026年12月25日20時開始。300C以上でリスナー1名と神座零生が対戦します。", speech: "2026年12月25日20時開始の2周年チンチロ企画です。300コイン以上で参加でき、リスナー1名と神座零生が対戦します。" },
+        { title: "第2章：役目と勝敗判定", start: 8, text: "サイコロ3個の役で勝敗を判定します。引き分けは決着がつくまで振り直します。", speech: "サイコロ3個の役の強さで勝敗を判定します。引き分けの場合は決着がつくまで振り直します。" },
+        { title: "第3章：受付・使い道・進行", start: 16, text: "ギフト受付から残高・使い道確定、対戦実施待ち、結果・履歴まで一元管理します。", speech: "ギフト受付から残高管理、使い道確定、対戦実施待ち、結果や履歴まで管理画面で一元管理できます。" }
+      ];
+      const TOTAL_SEC = 24;
+      const movie = { playing: false, voice: true, elapsed: 0, lastTs: null, spokenIdx: -1 };
+      const canvas = document.getElementById("ruleVideoCanvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+
+      function speak(txt) {
+        if (!("speechSynthesis" in window) || !movie.voice) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(txt);
+          u.lang = "ja-JP";
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+
+      function drawMovie(t) {
+        if (!ctx || !canvas) return;
+        const w = canvas.width, h = canvas.height;
+        const g = ctx.createRadialGradient(w * 0.5, h * 0.45, 50, w * 0.5, h * 0.5, w * 0.65);
+        g.addColorStop(0, "#1c5e40"); g.addColorStop(0.65, "#0e3b27"); g.addColorStop(1, "#061b12");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "rgba(255, 240, 173, 0.45)"; ctx.lineWidth = 3; ctx.strokeRect(20, 20, w - 40, h - 40);
+
+        const idx = t < 8 ? 0 : t < 16 ? 1 : 2;
+        const ch = CHAPTERS[idx];
+        ctx.fillStyle = "#fff0ad"; ctx.font = "bold 20px 'Cinzel', serif"; ctx.textAlign = "center";
+        ctx.fillText("CHINCHIRO ROYALE — RULES GUIDE", w / 2, 60);
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px 'Noto Serif JP', serif";
+        ctx.fillText(ch.title, w / 2, 115);
+        ctx.fillStyle = "#f8f5ec"; ctx.font = "21px 'Noto Serif JP', serif";
+        ctx.fillText(ch.text, w / 2, 265, w - 100);
+
+        document.getElementById("videoProgressFill").style.width = `${Math.min(100, (t / TOTAL_SEC) * 100)}%`;
+        document.getElementById("videoChapterText").textContent = `${ch.title}（${idx + 1}/3）`;
+        const s = Math.floor(t);
+        document.getElementById("videoTimeText").textContent = `00:${String(s).padStart(2, "0")} / 00:24`;
+        document.querySelectorAll(".chapter-pill").forEach((p, i) => p.classList.toggle("active", i === idx));
+      }
+
+      function stepMovie(ts) {
+        if (!movie.playing) return;
+        if (movie.lastTs === null) movie.lastTs = ts;
+        movie.elapsed += (ts - movie.lastTs) / 1000;
+        movie.lastTs = ts;
+
+        const idx = movie.elapsed < 8 ? 0 : movie.elapsed < 16 ? 1 : 2;
+        if (idx !== movie.spokenIdx) { movie.spokenIdx = idx; speak(CHAPTERS[idx].speech); }
+        if (movie.elapsed >= TOTAL_SEC) { movie.elapsed = TOTAL_SEC; drawMovie(movie.elapsed); pauseMovie(); return; }
+        drawMovie(movie.elapsed);
+        requestAnimationFrame(stepMovie);
+      }
+
+      function playMovie() {
+        if (movie.elapsed >= TOTAL_SEC) { movie.elapsed = 0; movie.spokenIdx = -1; }
+        movie.playing = true; movie.lastTs = null;
+        document.getElementById("playVideoBtn").disabled = true;
+        document.getElementById("pauseVideoBtn").disabled = false;
+        const idx = movie.elapsed < 8 ? 0 : movie.elapsed < 16 ? 1 : 2;
+        if (idx !== movie.spokenIdx) { movie.spokenIdx = idx; speak(CHAPTERS[idx].speech); }
+        requestAnimationFrame(stepMovie);
+      }
+
+      function pauseMovie() {
+        movie.playing = false; movie.lastTs = null;
+        document.getElementById("playVideoBtn").disabled = false;
+        document.getElementById("pauseVideoBtn").disabled = true;
+        if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      }
+
+      document.getElementById("playVideoBtn").addEventListener("click", playMovie);
+      document.getElementById("pauseVideoBtn").addEventListener("click", pauseMovie);
+      document.getElementById("replayVideoBtn").addEventListener("click", () => { pauseMovie(); movie.elapsed = 0; movie.spokenIdx = -1; drawMovie(0); playMovie(); });
+      document.getElementById("toggleVoiceBtn").addEventListener("click", () => {
+        movie.voice = !movie.voice;
+        document.getElementById("toggleVoiceBtn").textContent = movie.voice ? "🔊 音声案内：ON" : "🔇 音声案内：OFF";
+        if (!movie.voice && "speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      });
+      document.querySelectorAll(".chapter-pill").forEach((p) => {
+        p.addEventListener("click", () => {
+          const i = Number(p.dataset.ch);
+          pauseMovie(); movie.elapsed = CHAPTERS[i].start; movie.spokenIdx = i;
+          drawMovie(movie.elapsed); speak(CHAPTERS[i].speech);
+        });
+      });
+      document.getElementById("videoProgressBar").addEventListener("click", (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        const was = movie.playing; pauseMovie(); movie.elapsed = ratio * TOTAL_SEC;
+        movie.spokenIdx = movie.elapsed < 8 ? 0 : movie.elapsed < 16 ? 1 : 2;
+        drawMovie(movie.elapsed); if (was) playMovie();
+      });
 
       function renderAll() {
         renderBroadcast();
         renderAdmin();
-        updateWsStatusUI();
+        updateWsBadge();
       }
 
       buildDiceRow(document.getElementById("dealerDiceRow"), "dealer");
       buildDiceRow(document.getElementById("listenerDiceRow"), "listener");
-      setDiceVisual("dealer", [4, 5, 6], false);
-      setDiceVisual("listener", [1, 2, 3], false);
+      rollVisual("dealer", [4, 5, 6]);
+      rollVisual("listener", [1, 2, 3]);
       renderAll();
+      drawMovie(0);
     })();
   </script>
 </body>
