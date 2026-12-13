@@ -18,8 +18,8 @@
       --gold-border: rgba(212, 175, 55, 0.45);
       --text-main: #f8f5ec;
       --text-muted: #b0a89a;
-      --die-size: 46px;
-      --die-half: 23px;
+      --die-size: 52px;
+      --die-half: 26px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,10 +31,10 @@
       color: var(--text-main);
       font-family: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
       min-height: 100vh;
-      padding: 14px 16px 44px;
+      padding: 12px 14px 40px;
     }
 
-    .app-container { max-width: 1640px; margin: 0 auto; }
+    .app-container { max-width: 1720px; margin: 0 auto; }
 
     /* Header */
     .header {
@@ -80,7 +80,7 @@
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
@@ -114,20 +114,24 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Split Workspace: 左＝配信画面（150%基準・枠いっぱい拡張）、右＝管理画面（100%基準） */
+    /* Split Workspace: 左＝配信画面（150%基準・最大引き延ばし）、右＝管理画面（100%基準） */
     .split-workspace {
       display: grid;
-      grid-template-columns: minmax(580px, 1.15fr) minmax(460px, 0.85fr);
-      gap: 16px;
+      grid-template-columns: minmax(640px, 1.24fr) minmax(440px, 0.76fr);
+      gap: 14px;
       align-items: start;
       margin-bottom: 16px;
     }
 
-    @media (max-width: 1180px) {
+    @media (max-width: 1200px) {
       .split-workspace { grid-template-columns: 1fr; }
     }
 
-    .broadcast-column { position: sticky; top: 12px; }
+    .broadcast-column {
+      position: sticky;
+      top: 12px;
+      width: 100%;
+    }
 
     .broadcast-150-outer {
       width: 100%;
@@ -142,12 +146,12 @@
           rgba(0, 0, 0, 0.18) 8px
         ),
         linear-gradient(145deg, #4a2b18 0%, #2c170c 48%, #180c05 100%);
-      padding: 7px;
+      padding: 5px;
       overflow: hidden;
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.8);
     }
 
-    /* 150%表示を基準としつつ外枠いっぱいへ広がるよう設計 */
+    /* 150%表示を維持しつつ外枠の幅・高さに最大フィット */
     .broadcast-150-inner {
       zoom: 1.5;
       transform-origin: top left;
@@ -164,13 +168,13 @@
       position: relative;
       width: 100%;
       border-radius: 9px;
-      padding: 10px 10px 12px;
+      padding: 8px 8px 10px;
       text-align: center;
       overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, 0.36);
+      border: 1px solid rgba(212, 175, 55, 0.38);
       background:
-        radial-gradient(circle at 88% 14%, rgba(255, 240, 173, 0.14) 0%, transparent 26%),
-        radial-gradient(ellipse 82% 72% at 50% 50%, #1d6342 0%, #103e28 58%, #071e13 100%);
+        radial-gradient(circle at 88% 12%, rgba(255, 240, 173, 0.15) 0%, transparent 28%),
+        radial-gradient(ellipse 86% 76% at 50% 50%, #1e6644 0%, #103f29 58%, #071e13 100%);
       box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.84);
     }
 
@@ -181,6 +185,7 @@
       font-size: 0.68rem;
       color: var(--gold-bright);
       margin-bottom: 4px;
+      padding: 0 4px;
       gap: 6px;
     }
 
@@ -210,14 +215,15 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 8px;
-      margin: 8px 0 10px;
+      margin: 7px 0 9px;
       width: 100%;
     }
 
     .duel-box {
       min-width: 0;
-      background: linear-gradient(180deg, rgba(10, 26, 18, 0.84), rgba(5, 13, 9, 0.9));
-      border: 1px solid rgba(212, 175, 55, 0.36);
+      width: 100%;
+      background: linear-gradient(180deg, rgba(10, 26, 18, 0.86), rgba(5, 13, 9, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.38);
       border-radius: 9px;
       padding: 8px 6px;
     }
@@ -228,18 +234,18 @@
     }
 
     .duel-box-title {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--gold-bright);
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .duel-box-hand {
-      margin-top: 5px;
-      font-size: 0.74rem;
+      margin-top: 6px;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #ffffff;
       min-height: 1.2em;
@@ -253,9 +259,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 6px;
-      perspective: 650px;
-      height: 52px;
+      gap: 7px;
+      perspective: 680px;
+      height: 58px;
     }
 
     .die-slot {
@@ -297,20 +303,21 @@
     .face-5 { transform: rotateX(90deg) translateZ(var(--die-half)); }
     .face-2 { transform: rotateX(-90deg) translateZ(var(--die-half)); }
 
-    .pip { width: 7px; height: 7px; border-radius: 50%; background: #181512; align-self: center; justify-self: center; opacity: 0; }
+    .pip { width: 8px; height: 8px; border-radius: 50%; background: #181512; align-self: center; justify-self: center; opacity: 0; }
     .pip.active { opacity: 1; }
-    .pip.red { width: 10px; height: 10px; background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b); }
+    .pip.red { width: 11px; height: 11px; background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b); }
 
     .outcome-ribbon {
+      width: 100%;
       padding: 7px 10px;
       margin-bottom: 8px;
       background: linear-gradient(90deg, rgba(8, 14, 11, 0.78), rgba(24, 20, 12, 0.88), rgba(8, 14, 11, 0.78));
       border-radius: 8px;
-      border: 1px solid rgba(212, 175, 55, 0.34);
+      border: 1px solid rgba(212, 175, 55, 0.36);
     }
 
-    .outcome-title { font-size: 0.94rem; font-weight: 700; color: var(--gold-bright); }
-    .outcome-sub { font-size: 0.7rem; color: var(--text-main); margin-top: 2px; }
+    .outcome-title { font-size: 0.96rem; font-weight: 700; color: var(--gold-bright); }
+    .outcome-sub { font-size: 0.72rem; color: var(--text-main); margin-top: 2px; }
 
     .broadcast-popup-overlay {
       position: absolute;
@@ -328,17 +335,17 @@
 
     .broadcast-popup-card {
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
       background: linear-gradient(175deg, #241e14 0%, #100e0b 100%);
       border: 2px solid var(--gold-bright);
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
       text-align: center;
       box-shadow: 0 0 24px rgba(212, 175, 55, 0.38);
     }
 
     /* Panels & Admin Tabs (100% scale) */
-    .admin-column { font-size: 100%; }
+    .admin-column { font-size: 100%; width: 100%; }
 
     .admin-tab-bar {
       display: grid;
@@ -440,7 +447,7 @@
     button {
       border: 1px solid transparent;
       border-radius: 7px;
-      padding: 7px 12px;
+      padding: 7px 13px;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 700;
@@ -562,7 +569,7 @@
 
     <div id="mode-live" class="tab-panel active">
       <div class="split-workspace">
-        <!-- 左側：配信画面（150%基準・枠いっぱい拡張＆月モチーフ） -->
+        <!-- 左側：配信画面（150%基準・最大引き延ばし＆月モチーフ） -->
         <section class="broadcast-column" aria-label="配信画面">
           <div class="broadcast-150-outer">
             <div class="broadcast-150-inner">
@@ -577,12 +584,12 @@
                     </div>
                   </div>
 
-                  <div style="font-size:0.94rem; font-weight:700; color:#ffffff; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  <div style="font-size:0.96rem; font-weight:700; color:#ffffff; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                     <span id="obsListenerName">未選択リスナー</span>
                     <span style="color:var(--gold-bright); margin:0 6px;">VS</span>
                     <span>神座零生</span>
                   </div>
-                  <div id="obsDuelSub" style="font-size:0.7rem; color:var(--gold-bright); margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  <div id="obsDuelSub" style="font-size:0.72rem; color:var(--gold-bright); margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                     300C以上参加／引き分け時は決着まで振り直し
                   </div>
 
@@ -613,8 +620,8 @@
                   <div class="broadcast-popup-overlay" id="broadcastPopupOverlay">
                     <div class="broadcast-popup-card">
                       <div style="font-size:0.7rem; color:var(--gold-bright); margin-bottom:4px;" id="bPopupTag">☾ RESULT</div>
-                      <div style="font-size:0.96rem; font-weight:700; color:#ffffff; margin-bottom:5px;" id="bPopupTitle">勝敗確定</div>
-                      <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:10px;" id="bPopupBody">---</div>
+                      <div style="font-size:0.98rem; font-weight:700; color:#ffffff; margin-bottom:5px;" id="bPopupTitle">勝敗確定</div>
+                      <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;" id="bPopupBody">---</div>
                       <button class="btn-gold" id="closeBPopupBtn">閉じる</button>
                     </div>
                   </div>
@@ -925,7 +932,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v3";
+      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v4";
 
       const PIP_PATTERNS = {
         1: [4], 2: [2, 6], 3: [2, 4, 6],
