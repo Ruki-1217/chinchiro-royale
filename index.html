@@ -787,7 +787,7 @@
                 <select id="usageKindSel">
                   <option value="duel_300">チンチロ対戦参加（300C）</option>
                   <option value="duel_custom">チンチロ対戦参加（指定C）</option>
-                  <option value="relief">救済対応（チンチロ実施換算）</option>
+                  <option value="relief">救済対応（未使用救済ストックへ反映）</option>
                 </select>
               </div>
               <div class="field">
@@ -797,10 +797,10 @@
             </div>
             <div class="field">
               <label for="usageDetailInput">参加内容・メモ</label>
-              <input id="usageDetailInput" type="text" placeholder="例：1on1対戦 / 救済対応" />
+              <input id="usageDetailInput" type="text" placeholder="例：1on1対戦 / 救済ストック反映メモ" />
             </div>
             <div class="action-row">
-              <button class="btn-emerald" id="confirmUsageBtn">✓ 使い道を確定して実施待ちへ</button>
+              <button class="btn-emerald" id="confirmUsageBtn">✓ 使い道を確定</button>
             </div>
           </section>
         </div>
@@ -1012,7 +1012,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v12";
+      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v13";
 
       const PIP_PATTERNS = {
         1: [4], 2: [2, 6], 3: [2, 4, 6],
@@ -1359,7 +1359,7 @@
         renderAll();
       });
 
-      // 2. 使い道確定：救済対応もチンチロ（ゲーム実施換算）として実施待ちへ登録し結果連動
+      // 2. 使い道確定：救済対応は対戦実施待ちに入れず、結果の未使用救済ストックへ反映し履歴へ登録
       document.getElementById("confirmUsageBtn").addEventListener("click", () => {
         const name = document.getElementById("usageListenerSel").value;
         const kind = document.getElementById("usageKindSel").value;
@@ -1380,20 +1380,30 @@
         data.listeners[name].used += cost;
 
         const sips = calcStakeSips(cost);
-        const isRelief = kind === "relief";
-        const label = isRelief ? "救済対応（チンチロ実施換算）" : "チンチロ対戦参加";
 
-        data.queue.push({
-          id: `q-${Date.now()}-${Math.floor(Math.random() * 100)}`,
-          listenerName: name,
-          usageKind: kind,
-          usageLabel: label,
-          coins: cost,
-          stakeSips: sips,
-          detail: detail || "-",
-          createdAt: nowLabel(),
-          status: "実施待ち"
-        });
+        if (kind === "relief") {
+          data.resultStats.reliefStock += sips;
+          data.history.unshift({
+            time: nowLabel(),
+            listenerName: name,
+            usageLabel: `救済対応 / ${cost}C`,
+            dealerHand: "-",
+            listenerHand: "-",
+            outcome: `未使用救済ストック +${sips}（ゲーム未実施${detail ? `・${detail}` : ""}）`
+          });
+        } else {
+          data.queue.push({
+            id: `q-${Date.now()}-${Math.floor(Math.random() * 100)}`,
+            listenerName: name,
+            usageKind: kind,
+            usageLabel: "チンチロ対戦参加",
+            coins: cost,
+            stakeSips: sips,
+            detail: detail || "-",
+            createdAt: nowLabel(),
+            status: "実施待ち"
+          });
+        }
 
         document.getElementById("usageDetailInput").value = "";
         saveState();
@@ -1741,26 +1751,14 @@
         document.getElementById("broadcastPopupOverlay").classList.remove("show");
       });
 
-      function applyOutcomeToResultStats(effectiveType, sips, isReliefDuel) {
-        if (effectiveType === "listener_win") {
-          data.resultStats.remainingSips += sips;
-          if (isReliefDuel) {
-            data.resultStats.reliefUsed += 1;
-            data.resultStats.reliefBreakdown.normal = (data.resultStats.reliefBreakdown.normal || 0) + 1;
-          }
-        } else if (isReliefDuel && effectiveType === "dealer_win") {
-          data.resultStats.reliefUsed += 1;
-          data.resultStats.reliefBreakdown.normal = (data.resultStats.reliefBreakdown.normal || 0) + 1;
-        }
-      }
-
       function finishMatch(overrideText, overrideOutcomeType) {
         if (!duel.queueId) return;
         const idx = data.queue.findIndex((q) => q.id === duel.queueId);
         const effectiveType = overrideOutcomeType || duel.outcomeType;
-        const isReliefDuel = duel.usageKind === "relief";
 
-        applyOutcomeToResultStats(effectiveType, duel.stakeSips, isReliefDuel);
+        if (effectiveType === "listener_win") {
+          data.resultStats.remainingSips += duel.stakeSips;
+        }
 
         const finalOutcome = overrideText || duel.outcomeText || "完了";
         const snapshot = {
@@ -1796,7 +1794,6 @@
         const memo = document.getElementById("resultMemoInput").value.trim();
         const sips = duel.queueId ? duel.stakeSips : (duel.lastResolvedSnapshot ? duel.lastResolvedSnapshot.stakeSips : 3);
         const coins = duel.queueId ? duel.coins : (duel.lastResolvedSnapshot ? duel.lastResolvedSnapshot.coins : 300);
-        const isReliefDuel = duel.usageKind === "relief";
         const base =
           mode === "listener_win" ? `かむくらぶ勝利｜神座が ${sips}口 飲む` :
           mode === "dealer_win" ? "神座勝利｜神座は飲まずに終了" : "引き分け｜決着がつくまで振り直し";
@@ -1805,7 +1802,9 @@
         if (duel.queueId) {
           finishMatch(text, mode);
         } else {
-          applyOutcomeToResultStats(mode, sips, false);
+          if (mode === "listener_win") {
+            data.resultStats.remainingSips += sips;
+          }
           const snap = {
             time: nowLabel(),
             listenerName: duel.listenerName !== "未選択リスナー" ? duel.listenerName : (duel.lastResolvedSnapshot ? duel.lastResolvedSnapshot.listenerName : "未指定"),
