@@ -39,7 +39,6 @@
       margin: 0 auto;
     }
 
-    /* コンパクトヘッダー */
     .header {
       display: flex;
       justify-content: space-between;
@@ -84,7 +83,6 @@
       letter-spacing: 0.12em;
     }
 
-    /* Split Workspace: 左＝配信画面（150%基準・余白解消）、右＝管理画面（100%基準） */
     .split-workspace {
       display: grid;
       grid-template-columns: minmax(640px, 1.24fr) minmax(450px, 0.76fr);
@@ -211,7 +209,6 @@
       text-overflow: ellipsis;
     }
 
-    /* 3D Dice */
     .dice-row {
       display: flex;
       justify-content: center;
@@ -299,7 +296,6 @@
       text-align: center;
     }
 
-    /* Admin Column (100% scale, compact) */
     .admin-column { font-size: 100%; width: 100%; }
 
     .admin-tab-bar {
@@ -475,7 +471,6 @@
       font-size: 0.74rem;
     }
 
-    /* 1. 結果管理：企画全体の集計表示＆救済内訳 */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -558,7 +553,6 @@
       color: var(--gold-bright);
     }
 
-    /* 下部：コンパクト役目一覧 */
     .yaku-panel {
       padding: 6px 10px;
       margin-bottom: 0;
@@ -597,7 +591,6 @@
       font-family: "Cinzel", serif; font-size: 0.62rem; font-weight: 700; padding: 1px 5px; border-radius: 999px;
       background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-bright);
     }
-    .yaku-mult.penalty { background: rgba(220, 38, 38, 0.2); border-color: rgba(248, 113, 113, 0.5); color: #fca5a5; }
     .yaku-ex { font-size: 0.64rem; color: #e7e5e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   </style>
 </head>
@@ -606,13 +599,13 @@
     <header class="header">
       <div class="header-left">
         <h1>CHINCHIRO ROYALE</h1>
-        <span class="subtitle">2ND ANNIVERSARY LUNAR EDITION — KAMUKURA REI STREAM CONTROL</span>
+        <span class="subtitle">12/25 飲酒気絶部・チンチロ — KAMUKURA REI 2ND ANNIVERSARY</span>
       </div>
       <div class="header-right">☾ ✦ ♔ ✦ ☾</div>
     </header>
 
     <div class="split-workspace">
-      <!-- 左側：配信画面（150%基準・余白解消＆月モチーフ） -->
+      <!-- 左側：配信画面（150%基準） -->
       <section class="broadcast-column" aria-label="配信画面">
         <div class="broadcast-150-outer" id="broadcastOuter">
           <div class="broadcast-150-inner" id="broadcastInner">
@@ -632,19 +625,19 @@
                 <span>神座零生</span>
               </div>
               <div id="obsDuelSub" style="font-size:0.64rem; color:var(--gold-bright); margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                300C以上参加／役なし同士は合計値決着・同合計のみ振り直し
+                300C以上参加／かける口数＝コイン÷100／役・倍率・ヒフミ救済なし
               </div>
 
               <div class="duel-grid">
                 <div class="duel-box" id="boxDealer">
-                  <div class="duel-box-title">☾ 神座零生（親）</div>
+                  <div class="duel-box-title">☾ 神座零生</div>
                   <div class="dice-row" id="dealerDiceRow"></div>
-                  <div class="duel-box-hand" id="dealerHandLabel">役：未確定</div>
+                  <div class="duel-box-hand" id="dealerHandLabel">合計：未確定</div>
                 </div>
                 <div class="duel-box" id="boxListener">
-                  <div class="duel-box-title" id="listenerBoxTitle">✦ 未選択リスナー</div>
+                  <div class="duel-box-title" id="listenerBoxTitle">✦ かむくらぶ</div>
                   <div class="dice-row" id="listenerDiceRow"></div>
-                  <div class="duel-box-hand" id="listenerHandLabel">役：未確定</div>
+                  <div class="duel-box-hand" id="listenerHandLabel">合計：未確定</div>
                 </div>
               </div>
 
@@ -784,8 +777,8 @@
               <div class="field">
                 <label for="usageKindSel">使い道</label>
                 <select id="usageKindSel">
-                  <option value="duel_300">チンチロ対戦参加（300C）</option>
-                  <option value="duel_custom">チンチロ対戦参加（指定C・300C以上）</option>
+                  <option value="duel_300">チンチロ対戦参加（300C＝3口）</option>
+                  <option value="duel_custom">チンチロ対戦参加（指定C＝C÷100口）</option>
                   <option value="relief">救済対応</option>
                 </select>
               </div>
@@ -905,14 +898,14 @@
               <div class="field">
                 <label for="resultOutcomeSel">勝敗ステータス</label>
                 <select id="resultOutcomeSel">
-                  <option value="listener_win">リスナー勝利（乾杯演出）</option>
-                  <option value="dealer_win">神座勝利（対戦終了）</option>
-                  <option value="draw">引き分け（決着まで振り直し）</option>
+                  <option value="listener_win">かむくらぶ勝利（神座がかけた口数を飲む）</option>
+                  <option value="dealer_win">神座勝利（神座は飲まずに終了）</option>
+                  <option value="draw">引き分け（決着がつくまで振り直し）</option>
                 </select>
               </div>
               <div class="field">
                 <label for="resultMemoInput">メモ</label>
-                <input id="resultMemoInput" type="text" placeholder="例：乾杯完了" />
+                <input id="resultMemoInput" type="text" placeholder="例：口数反映済み" />
               </div>
             </div>
             <div class="action-row">
@@ -933,9 +926,9 @@
                   <tr>
                     <th>日時</th>
                     <th>リスナー</th>
-                    <th>参加内容</th>
-                    <th>神座役</th>
-                    <th>リスナー役</th>
+                    <th>参加・口数</th>
+                    <th>神座出目</th>
+                    <th>かむくらぶ出目</th>
                     <th>勝敗・処理</th>
                   </tr>
                 </thead>
@@ -975,36 +968,36 @@
       </aside>
     </div>
 
-    <!-- 下部：コンパクト役目一覧 -->
+    <!-- 下部：12/25ルール概要バー -->
     <section class="panel yaku-panel">
       <div class="panel-title">
-        <span>☾ HAND RANKINGS / 役目一覧</span>
-        <span class="helper-note">※ 役なし同士は出目合計値で勝敗判定（同合計のみ振り直し）</span>
+        <span>☾ 12/25 飲酒気絶部・チンチロ ルール概要</span>
+        <span class="helper-note">※ 役・倍率・ヒフミ救済は廃止／お酒は神座が選択（度数変更なし）</span>
       </div>
       <div class="yaku-grid">
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">1. ピンゾロ</span><span class="yaku-mult">上位役</span></div>
-          <div class="yaku-ex">【 1 ・ 1 ・ 1 】</div>
+          <div class="yaku-top"><span class="yaku-name">参加条件</span><span class="yaku-mult">300C以上</span></div>
+          <div class="yaku-ex">神座 VS かむくらぶ</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">2. ゾロ目</span><span class="yaku-mult">上位役</span></div>
-          <div class="yaku-ex">【 2〜6 三つ揃い 】</div>
+          <div class="yaku-top"><span class="yaku-name">かける口数</span><span class="yaku-mult">C ÷ 100</span></div>
+          <div class="yaku-ex">300C→3口 / 1000C→10口</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">3. シゴロ</span><span class="yaku-mult">上位役</span></div>
-          <div class="yaku-ex">【 4 ・ 5 ・ 6 】</div>
+          <div class="yaku-top"><span class="yaku-name">かむくらぶ勝</span><span class="yaku-mult">神座が飲む</span></div>
+          <div class="yaku-ex">かけた口数を神座が飲む</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">4. 通常の目</span><span class="yaku-mult">通常役</span></div>
-          <div class="yaku-ex">【 ペア＋残り1個 】</div>
+          <div class="yaku-top"><span class="yaku-name">神座勝利</span><span class="yaku-mult">飲まず終了</span></div>
+          <div class="yaku-ex">神座は飲まずに終了</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">5. 役なし</span><span class="yaku-mult">合計勝負</span></div>
-          <div class="yaku-ex">【 出目合計で判定 】</div>
+          <div class="yaku-top"><span class="yaku-name">引き分け</span><span class="yaku-mult">振り直し</span></div>
+          <div class="yaku-ex">決着まで振り直す</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">6. ヒフミ</span><span class="yaku-mult penalty">救済</span></div>
-          <div class="yaku-ex">【 1 ・ 2 ・ 3 】</div>
+          <div class="yaku-top"><span class="yaku-name">判定・お酒</span><span class="yaku-mult">勝敗のみ</span></div>
+          <div class="yaku-ex">倍率・救済廃止／度数変更なし</div>
         </div>
       </div>
     </section>
@@ -1012,7 +1005,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v9";
+      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v10";
 
       const PIP_PATTERNS = {
         1: [4], 2: [2, 6], 3: [2, 4, 6],
@@ -1040,32 +1033,20 @@
       }
       window.addEventListener("resize", syncBroadcastFill);
 
-      // パターンB：役評価＋3個の出目合計値（sum）を算出
-      function evaluateHand(dice) {
+      // 役・倍率・ヒフミ救済は廃止し、サイコロ3個の合計値のみで判定
+      function evaluateRoll(dice) {
         const sum = dice[0] + dice[1] + dice[2];
-        const sorted = [...dice].sort((a, b) => a - b);
-        const [a, b, c] = sorted;
-        const key = sorted.join("-");
+        return {
+          dice,
+          sum,
+          label: `出目【${dice.join("・")}】合計 ${sum}`
+        };
+      }
 
-        if (a === 1 && b === 1 && c === 1) {
-          return { type: "pinzoro", isNoRole: false, power: 1000, sum, label: `ピンゾロ（1・1・1 / 合計${sum}）` };
-        }
-        if (a === b && b === c) {
-          return { type: "zorome", isNoRole: false, power: 800 + a * 10, sum, label: `${a}のゾロ目（合計${sum}）` };
-        }
-        if (key === "4-5-6") {
-          return { type: "shigoro", isNoRole: false, power: 700, sum, label: `シゴロ（4・5・6 / 合計${sum}）` };
-        }
-        if (a === b) {
-          return { type: "point", isNoRole: false, power: 500 + c * 10, sum, label: `${c}の目（合計${sum}）` };
-        }
-        if (b === c) {
-          return { type: "point", isNoRole: false, power: 500 + a * 10, sum, label: `${a}の目（合計${sum}）` };
-        }
-        if (key === "1-2-3") {
-          return { type: "hifumi", isNoRole: false, power: 100, sum, label: `ヒフミ（1・2・3 / 合計${sum}）` };
-        }
-        return { type: "none", isNoRole: true, power: 0, sum, label: `役なし（合計${sum}）` };
+      // かける口数＝コイン数 ÷ 100（例：300Cなら3口、1,000Cなら10口）[cite: 10]
+      function calcStakeSips(coins) {
+        const c = Math.max(0, Math.floor(Number(coins) || 0));
+        return Math.max(1, Math.floor(c / 100));
       }
 
       function nowLabel() {
@@ -1138,15 +1119,17 @@
         queueId: null,
         listenerName: "未選択リスナー",
         usageLabel: "チンチロ対戦参加",
-        coins: 0,
+        coins: 300,
+        stakeSips: 3,
         turn: "dealer",
         dealerRolls: 0,
         listenerRolls: 0,
-        dealerHand: null,
-        listenerHand: null,
-        outcomeType: null,
+        dealerRoll: null,
+        listenerRoll: null,
+        outcomeType: null, // listener_win | dealer_win | draw
         outcomeText: "",
-        rolling: false
+        rolling: false,
+        lastResolvedSnapshot: null
       };
 
       function ensureListener(name) {
@@ -1389,15 +1372,15 @@
         data.listeners[name].balance -= cost;
         data.listeners[name].used += cost;
 
-        const label =
-          kind === "duel_300" ? "チンチロ対戦参加" :
-          kind === "duel_custom" ? "チンチロ対戦参加" : "救済対応";
+        const sips = calcStakeSips(cost);
+        const label = kind === "relief" ? "救済対応" : `チンチロ対戦参加（${sips}口）`;
 
         data.queue.push({
           id: `q-${Date.now()}-${Math.floor(Math.random() * 100)}`,
           listenerName: name,
           usageLabel: label,
           coins: cost,
+          stakeSips: sips,
           detail: detail || "-",
           createdAt: nowLabel(),
           status: "実施待ち"
@@ -1602,59 +1585,54 @@
         const title = document.getElementById("bPopupTitle");
         const body = document.getElementById("bPopupBody");
         if (type === "listener_win") {
-          tag.textContent = "☾ LISTENER WIN • 乾杯演出";
-          title.textContent = `🥂 ${duel.listenerName} 勝利！乾杯！`;
-          body.textContent = `${duel.listenerHand.label} VS 神座 ${duel.dealerHand.label}`;
+          tag.textContent = "☾ かむくらぶ勝利 • 神座が飲む";
+          title.textContent = `神座が ${duel.stakeSips}口 飲む！`;
+          body.textContent = `${duel.listenerName}（${duel.listenerRoll.sum}） VS 神座（${duel.dealerRoll.sum}）`;
         } else if (type === "dealer_win") {
-          tag.textContent = "☾ KAMUKURA WIN • 対戦終了";
-          title.textContent = "♛ 神座零生 勝利！対戦終了";
-          body.textContent = `神座 ${duel.dealerHand.label} VS ${duel.listenerName} ${duel.listenerHand.label}`;
+          tag.textContent = "☾ 神座勝利 • 飲まずに終了";
+          title.textContent = "神座勝利（飲まずに終了）";
+          body.textContent = `神座（${duel.dealerRoll.sum}） VS ${duel.listenerName}（${duel.listenerRoll.sum}）`;
         } else {
-          tag.textContent = "☾ DRAW • 合計同値のため振り直し";
-          title.textContent = "⚖ 引き分け！振り直し";
-          body.textContent = `合計値（神座${duel.dealerHand.sum} / ${duel.listenerName}${duel.listenerHand.sum}）が同値のため振り直します。`;
+          tag.textContent = "☾ DRAW • 決着まで振り直し";
+          title.textContent = "引き分け！振り直し";
+          body.textContent = `合計 ${duel.dealerRoll.sum} 同値のため振り直します。`;
         }
         ov.classList.add("show");
       }
 
-      // パターンB：役なし同士のときは出目合計値で勝敗判定、合計まで同じ場合のみ引き分け
-      function resolveDuelOutcome(dealerHand, listenerHand) {
-        if (dealerHand.isNoRole && listenerHand.isNoRole) {
-          if (listenerHand.sum > dealerHand.sum) {
-            return {
-              type: "listener_win",
-              text: `${duel.listenerName} 勝利（役なし合計 ${listenerHand.sum} > ${dealerHand.sum}・乾杯）`
-            };
-          }
-          if (dealerHand.sum > listenerHand.sum) {
-            return {
-              type: "dealer_win",
-              text: `神座零生 勝利（役なし合計 ${dealerHand.sum} > ${listenerHand.sum}・終了）`
-            };
-          }
+      // 12/25ルール勝敗判定（役・倍率・ヒフミ救済は廃止、合計値で比較・同値は振り直し）[cite: 10]
+      function judge1225Duel(dealerRoll, listenerRoll, stakeSips) {
+        if (listenerRoll.sum > dealerRoll.sum) {
           return {
-            type: "draw",
-            text: `引き分け（役なし合計 ${dealerHand.sum} 同値・決着まで振り直し）`
+            type: "listener_win",
+            text: `かむくらぶ勝利｜神座が ${stakeSips}口 飲む`,
+            addedRemainingSips: stakeSips
           };
         }
-
-        if (listenerHand.power > dealerHand.power) {
-          return { type: "listener_win", text: `${duel.listenerName} 勝利（乾杯演出）` };
+        if (dealerRoll.sum > listenerRoll.sum) {
+          return {
+            type: "dealer_win",
+            text: "神座勝利｜神座は飲まずに終了",
+            addedRemainingSips: 0
+          };
         }
-        if (dealerHand.power > listenerHand.power) {
-          return { type: "dealer_win", text: "神座零生 勝利（対戦終了）" };
-        }
-        return { type: "draw", text: "引き分け（決着まで振り直し）" };
+        return {
+          type: "draw",
+          text: "引き分け｜決着がつくまで振り直し",
+          addedRemainingSips: 0
+        };
       }
 
       function renderBroadcast() {
         document.getElementById("obsListenerName").textContent = duel.listenerName;
         document.getElementById("listenerBoxTitle").textContent = `✦ ${duel.listenerName}`;
         document.getElementById("obsDuelSub").textContent =
-          duel.queueId ? `${duel.usageLabel}（${duel.coins}C）` : `300C以上参加／役なし同士は合計値決着・同合計のみ振り直し`;
+          duel.queueId
+            ? `${duel.coins}C（かける口数：${duel.stakeSips}口）`
+            : `300C以上参加／かける口数＝コイン÷100／役・倍率・ヒフミ救済なし`;
 
-        document.getElementById("dealerHandLabel").textContent = duel.dealerHand ? `役：${duel.dealerHand.label}` : "役：未確定";
-        document.getElementById("listenerHandLabel").textContent = duel.listenerHand ? `役：${duel.listenerHand.label}` : "役：未確定";
+        document.getElementById("dealerHandLabel").textContent = duel.dealerRoll ? duel.dealerRoll.label : "合計：未確定";
+        document.getElementById("listenerHandLabel").textContent = duel.listenerRoll ? duel.listenerRoll.label : "合計：未確定";
 
         document.getElementById("boxDealer").classList.toggle("active-turn", duel.turn === "dealer");
         document.getElementById("boxListener").classList.toggle("active-turn", duel.turn === "listener");
@@ -1673,30 +1651,37 @@
         } else if (duel.turn === "dealer") {
           document.getElementById("obsDuelBadge").textContent = `神座 (${duel.dealerRolls}/${data.settings.maxRoll})`;
           document.getElementById("obsOutcomeTitle").textContent = "神座零生のターン";
-          document.getElementById("obsOutcomeSub").textContent = "「ダイスを振る」を押してください";
+          document.getElementById("obsOutcomeSub").textContent = `かける口数：${duel.stakeSips}口（${duel.coins}C）`;
           rollBtn.disabled = duel.rolling;
           rerollBtn.style.display = "none";
           commitBtn.disabled = true;
         } else if (duel.turn === "listener") {
           document.getElementById("obsDuelBadge").textContent = `${duel.listenerName} (${duel.listenerRolls}/${data.settings.maxRoll})`;
           document.getElementById("obsOutcomeTitle").textContent = `${duel.listenerName} のターン`;
-          document.getElementById("obsOutcomeSub").textContent = "「ダイスを振る」を押してください";
+          document.getElementById("obsOutcomeSub").textContent = `かける口数：${duel.stakeSips}口（${duel.coins}C）`;
           rollBtn.disabled = duel.rolling;
           rerollBtn.style.display = "none";
           commitBtn.disabled = true;
         } else {
           document.getElementById("obsDuelBadge").textContent = "DECIDED";
           document.getElementById("obsOutcomeTitle").textContent = duel.outcomeText;
-          document.getElementById("obsOutcomeSub").textContent = "結果を確認し、履歴へ確定登録してください";
+          document.getElementById("obsOutcomeSub").textContent = "「結果を確定・履歴へ」または「4. 結果」から登録できます";
           rollBtn.disabled = true;
           rerollBtn.style.display = duel.outcomeType === "draw" ? "inline-block" : "none";
           commitBtn.disabled = duel.outcomeType === "draw";
         }
 
-        document.getElementById("resultPreviewInput").value =
-          duel.queueId
-            ? `${duel.listenerName} VS 神座零生｜神座:${duel.dealerHand ? duel.dealerHand.label : "-"} / リスナー:${duel.listenerHand ? duel.listenerHand.label : "-"}｜${duel.outcomeText || "進行中"}`
-            : "進行中の対戦はありません";
+        // 直近の対戦結果プレビューを確実に同期
+        const snap = duel.lastResolvedSnapshot;
+        if (duel.queueId) {
+          document.getElementById("resultPreviewInput").value =
+            `${duel.listenerName} VS 神座零生（${duel.coins}C / ${duel.stakeSips}口）｜神座:${duel.dealerRoll ? duel.dealerRoll.label : "-"} / ${duel.listenerName}:${duel.listenerRoll ? duel.listenerRoll.label : "-"}｜${duel.outcomeText || "進行中"}`;
+        } else if (snap) {
+          document.getElementById("resultPreviewInput").value =
+            `直近確定：${snap.listenerName} VS 神座零生（${snap.stakeSips}口）｜${snap.outcome}`;
+        } else {
+          document.getElementById("resultPreviewInput").value = "進行中または直近確定の対戦はありません";
+        }
       }
 
       document.getElementById("obsRollBtn").addEventListener("click", () => {
@@ -1709,7 +1694,7 @@
           Math.floor(Math.random() * 6) + 1,
           Math.floor(Math.random() * 6) + 1
         ];
-        const hand = evaluateHand(dice);
+        const evaluated = evaluateRoll(dice);
 
         if (duel.turn === "dealer") {
           duel.dealerRolls += 1;
@@ -1722,12 +1707,12 @@
         setTimeout(() => {
           duel.rolling = false;
           if (duel.turn === "dealer") {
-            duel.dealerHand = hand;
+            duel.dealerRoll = evaluated;
             duel.turn = "listener";
           } else {
-            duel.listenerHand = hand;
+            duel.listenerRoll = evaluated;
             duel.turn = "resolved";
-            const judged = resolveDuelOutcome(duel.dealerHand, duel.listenerHand);
+            const judged = judge1225Duel(duel.dealerRoll, duel.listenerRoll, duel.stakeSips);
             duel.outcomeType = judged.type;
             duel.outcomeText = judged.text;
             showBroadcastPopup(duel.outcomeType);
@@ -1741,8 +1726,8 @@
         duel.turn = "dealer";
         duel.dealerRolls = 0;
         duel.listenerRolls = 0;
-        duel.dealerHand = null;
-        duel.listenerHand = null;
+        duel.dealerRoll = null;
+        duel.listenerRoll = null;
         duel.outcomeType = null;
         duel.outcomeText = "";
         renderBroadcast();
@@ -1752,23 +1737,35 @@
         document.getElementById("broadcastPopupOverlay").classList.remove("show");
       });
 
-      function finishMatch(overrideText) {
+      function finishMatch(overrideText, overrideOutcomeType) {
         if (!duel.queueId) return;
         const idx = data.queue.findIndex((q) => q.id === duel.queueId);
-        data.history.unshift({
+        const effectiveType = overrideOutcomeType || duel.outcomeType;
+        const addedSips = effectiveType === "listener_win" ? duel.stakeSips : 0;
+
+        if (addedSips > 0) {
+          data.resultStats.remainingSips += addedSips;
+        }
+
+        const finalOutcome = overrideText || duel.outcomeText || "完了";
+        const snapshot = {
           time: nowLabel(),
           listenerName: duel.listenerName,
-          usageLabel: `${duel.usageLabel}（${duel.coins}C）`,
-          dealerHand: duel.dealerHand ? duel.dealerHand.label : "-",
-          listenerHand: duel.listenerHand ? duel.listenerHand.label : "-",
-          outcome: overrideText || duel.outcomeText || "完了"
-        });
+          usageLabel: `${duel.usageLabel} / ${duel.coins}C（${duel.stakeSips}口）`,
+          dealerHand: duel.dealerRoll ? duel.dealerRoll.label : "-",
+          listenerHand: duel.listenerRoll ? duel.listenerRoll.label : "-",
+          outcome: finalOutcome,
+          stakeSips: duel.stakeSips
+        };
+
+        duel.lastResolvedSnapshot = snapshot;
+        data.history.unshift(snapshot);
         if (idx >= 0) data.queue.splice(idx, 1);
 
         duel.queueId = null;
         duel.turn = "dealer";
-        duel.dealerHand = null;
-        duel.listenerHand = null;
+        duel.dealerRoll = null;
+        duel.listenerRoll = null;
         duel.outcomeType = null;
         duel.outcomeText = "";
         document.getElementById("broadcastPopupOverlay").classList.remove("show");
@@ -1781,22 +1778,29 @@
       document.getElementById("commitResultBtn").addEventListener("click", () => {
         const mode = document.getElementById("resultOutcomeSel").value;
         const memo = document.getElementById("resultMemoInput").value.trim();
+        const sips = duel.queueId ? duel.stakeSips : (duel.lastResolvedSnapshot ? duel.lastResolvedSnapshot.stakeSips : 3);
         const base =
-          mode === "listener_win" ? "リスナー勝利（乾杯演出）" :
-          mode === "dealer_win" ? "神座勝利（対戦終了）" : "引き分け（決着まで振り直し）";
+          mode === "listener_win" ? `かむくらぶ勝利｜神座が ${sips}口 飲む` :
+          mode === "dealer_win" ? "神座勝利｜神座は飲まずに終了" : "引き分け｜決着がつくまで振り直し";
         const text = memo ? `${base}｜${memo}` : base;
 
         if (duel.queueId) {
-          finishMatch(text);
+          finishMatch(text, mode);
         } else {
-          data.history.unshift({
+          if (mode === "listener_win") {
+            data.resultStats.remainingSips += sips;
+          }
+          const snap = {
             time: nowLabel(),
-            listenerName: duel.listenerName || "未指定",
-            usageLabel: "結果登録",
-            dealerHand: duel.dealerHand ? duel.dealerHand.label : "-",
-            listenerHand: duel.listenerHand ? duel.listenerHand.label : "-",
-            outcome: text
-          });
+            listenerName: duel.listenerName !== "未選択リスナー" ? duel.listenerName : (duel.lastResolvedSnapshot ? duel.lastResolvedSnapshot.listenerName : "未指定"),
+            usageLabel: `結果登録（${sips}口）`,
+            dealerHand: duel.dealerRoll ? duel.dealerRoll.label : "-",
+            listenerHand: duel.listenerRoll ? duel.listenerRoll.label : "-",
+            outcome: text,
+            stakeSips: sips
+          };
+          duel.lastResolvedSnapshot = snap;
+          data.history.unshift(snap);
           saveState();
           renderAll();
         }
@@ -1856,20 +1860,23 @@
         document.getElementById("queueCountText").textContent = `${data.queue.length}件`;
         const qBox = document.getElementById("queueListBox");
         qBox.innerHTML = data.queue.length
-          ? data.queue.map((q, i) => `
-              <div class="queue-row">
-                <div>
-                  <div><strong>#${i + 1} ${q.listenerName}</strong> — <span style="color:var(--gold-bright);">${q.usageLabel}（${q.coins}C）</span></div>
-                  <div class="helper-note">受付: ${q.createdAt} ／ メモ: ${q.detail} ／ ${q.status}</div>
+          ? data.queue.map((q, i) => {
+              const sips = q.stakeSips || calcStakeSips(q.coins);
+              return `
+                <div class="queue-row">
+                  <div>
+                    <div><strong>#${i + 1} ${q.listenerName}</strong> — <span style="color:var(--gold-bright);">${q.usageLabel}（${q.coins}C / ${sips}口）</span></div>
+                    <div class="helper-note">受付: ${q.createdAt} ／ メモ: ${q.detail} ／ ${q.status}</div>
+                  </div>
+                  <div class="action-row" style="margin-top:0;">
+                    <button class="btn-gold" data-q-start="${q.id}">対戦開始</button>
+                    <button class="btn-dark" data-q-move="${i}" data-q-dir="-1">↑</button>
+                    <button class="btn-dark" data-q-move="${i}" data-q-dir="1">↓</button>
+                    <button class="btn-danger" data-q-cancel="${q.id}">取消</button>
+                  </div>
                 </div>
-                <div class="action-row" style="margin-top:0;">
-                  <button class="btn-gold" data-q-start="${q.id}">対戦開始</button>
-                  <button class="btn-dark" data-q-move="${i}" data-q-dir="-1">↑</button>
-                  <button class="btn-dark" data-q-move="${i}" data-q-dir="1">↓</button>
-                  <button class="btn-danger" data-q-cancel="${q.id}">取消</button>
-                </div>
-              </div>
-            `).join("")
+              `;
+            }).join("")
           : `<p class="helper-note">対戦実施待ちはありません。</p>`;
 
         qBox.querySelectorAll("[data-q-start]").forEach((b) => {
@@ -1880,11 +1887,12 @@
             duel.listenerName = item.listenerName;
             duel.usageLabel = item.usageLabel;
             duel.coins = item.coins;
+            duel.stakeSips = item.stakeSips || calcStakeSips(item.coins);
             duel.turn = "dealer";
             duel.dealerRolls = 0;
             duel.listenerRolls = 0;
-            duel.dealerHand = null;
-            duel.listenerHand = null;
+            duel.dealerRoll = null;
+            duel.listenerRoll = null;
             duel.outcomeType = null;
             duel.outcomeText = "";
             document.getElementById("broadcastPopupOverlay").classList.remove("show");
@@ -1955,6 +1963,7 @@
         data = createDefaultState();
         duel.queueId = null;
         duel.listenerName = "未選択リスナー";
+        duel.lastResolvedSnapshot = null;
         saveState();
         renderAll();
       });
