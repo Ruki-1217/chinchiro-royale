@@ -18,8 +18,8 @@
       --gold-border: rgba(212, 175, 55, 0.45);
       --text-main: #f8f5ec;
       --text-muted: #b0a89a;
-      --die-size: 56px;
-      --die-half: 28px;
+      --die-size: 40px;
+      --die-half: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,14 +34,15 @@
       padding: 18px 16px 48px;
     }
 
-    .app-container { max-width: 1520px; margin: 0 auto; }
+    .app-container { max-width: 1560px; margin: 0 auto; }
 
     /* Header */
     .header {
+      position: relative;
       text-align: center;
       margin-bottom: 14px;
-      padding: 14px 14px 16px;
-      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.08), transparent);
+      padding: 14px 16px 16px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.09), transparent);
       border-top: 1px solid rgba(212, 175, 55, 0.35);
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     }
@@ -113,16 +114,16 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Split Workspace: 左＝配信画面（150%基準）、右＝管理画面（100%基準） */
+    /* Split Workspace: 左＝配信画面（150%基準・見切れ防止）、右＝管理画面（100%基準） */
     .split-workspace {
       display: grid;
-      grid-template-columns: minmax(470px, 1.04fr) minmax(520px, 1fr);
+      grid-template-columns: minmax(540px, 1.08fr) minmax(480px, 0.92fr);
       gap: 18px;
       align-items: start;
       margin-bottom: 18px;
     }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 1180px) {
       .split-workspace { grid-template-columns: 1fr; }
     }
 
@@ -131,11 +132,12 @@
     .broadcast-150-outer {
       border-radius: 14px;
       border: 1px solid var(--gold-border);
-      background: rgba(12, 10, 8, 0.95);
+      background: rgba(12, 10, 8, 0.96);
       overflow: hidden;
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.78);
     }
 
+    /* 150%表示を基準としつつ内部がはみ出さないようスケール計算 */
     .broadcast-150-inner {
       zoom: 1.5;
       transform-origin: top left;
@@ -152,53 +154,89 @@
           rgba(0, 0, 0, 0.18) 8px
         ),
         linear-gradient(145deg, #4a2b18 0%, #2c170c 48%, #180c05 100%);
-      padding: 10px;
+      padding: 8px;
       border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      border: 1px solid rgba(212, 175, 55, 0.48);
     }
 
     .felt-stage {
       position: relative;
       border-radius: 8px;
-      padding: 14px 14px 16px;
+      padding: 10px 10px 12px;
       text-align: center;
       overflow: hidden;
-      background: radial-gradient(ellipse 78% 68% at 50% 48%, #1b5a3c 0%, #103c27 56%, #071e13 100%);
-      box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.82);
+      background:
+        radial-gradient(circle at 86% 18%, rgba(255, 240, 173, 0.14) 0%, transparent 28%),
+        radial-gradient(ellipse 78% 68% at 50% 48%, #1b5a3c 0%, #103c27 56%, #071e13 100%);
+      box-shadow: inset 0 0 44px rgba(0, 0, 0, 0.84);
+    }
+
+    /* 月・星の装飾レイヤー */
+    .lunar-decor {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.72;
+    }
+
+    .crescent-moon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      box-shadow: -5px 2px 0 0 var(--gold-bright), 0 0 12px rgba(255, 240, 173, 0.45);
+      transform: rotate(-18deg);
+    }
+
+    .star-sparkle {
+      color: var(--gold-bright);
+      font-size: 0.65rem;
+      text-shadow: 0 0 8px rgba(255, 240, 173, 0.8);
     }
 
     .duel-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 10px 0 12px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      margin: 8px 0 10px;
+      width: 100%;
     }
 
     .duel-box {
-      background: rgba(6, 16, 11, 0.72);
-      border: 1px solid rgba(212, 175, 55, 0.32);
-      border-radius: 10px;
-      padding: 10px 8px;
+      min-width: 0;
+      background: linear-gradient(180deg, rgba(10, 24, 17, 0.82), rgba(5, 13, 9, 0.88));
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      border-radius: 9px;
+      padding: 8px 6px;
     }
 
     .duel-box.active-turn {
       border-color: var(--gold-bright);
-      box-shadow: 0 0 14px rgba(255, 240, 173, 0.28);
+      box-shadow: 0 0 12px rgba(255, 240, 173, 0.3);
     }
 
     .duel-box-title {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--gold-bright);
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .duel-box-hand {
-      margin-top: 6px;
-      font-size: 0.8rem;
+      margin-top: 5px;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #ffffff;
       min-height: 1.2em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* 3D Dice */
@@ -206,9 +244,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 8px;
-      perspective: 750px;
-      height: 62px;
+      gap: 5px;
+      perspective: 600px;
+      height: 46px;
     }
 
     .die-slot {
@@ -225,8 +263,8 @@
 
     @keyframes dieJump {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      35% { transform: translate3d(0, -20px, 22px) scale(1.12); }
-      70% { transform: translate3d(0, -6px, 8px) scale(1.03); }
+      35% { transform: translate3d(0, -14px, 16px) scale(1.1); }
+      70% { transform: translate3d(0, -4px, 6px) scale(1.02); }
       100% { transform: translate3d(0, 0, 0) scale(1); }
     }
 
@@ -236,11 +274,11 @@
     }
 
     .die-face {
-      position: absolute; width: var(--die-size); height: var(--die-size); border-radius: 9px;
+      position: absolute; width: var(--die-size); height: var(--die-size); border-radius: 7px;
       background: radial-gradient(circle at 28% 24%, #ffffff 0%, #f4ede0 56%, #d9ccb6 100%);
       border: 1px solid rgba(255, 255, 255, 0.92);
       display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-      padding: 6px; backface-visibility: hidden;
+      padding: 4px; backface-visibility: hidden;
     }
 
     .face-1 { transform: rotateY(0deg) translateZ(var(--die-half)); }
@@ -250,31 +288,30 @@
     .face-5 { transform: rotateX(90deg) translateZ(var(--die-half)); }
     .face-2 { transform: rotateX(-90deg) translateZ(var(--die-half)); }
 
-    .pip { width: 8px; height: 8px; border-radius: 50%; background: #181512; align-self: center; justify-self: center; opacity: 0; }
+    .pip { width: 6px; height: 6px; border-radius: 50%; background: #181512; align-self: center; justify-self: center; opacity: 0; }
     .pip.active { opacity: 1; }
-    .pip.red { width: 11px; height: 11px; background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b); }
+    .pip.red { width: 8.5px; height: 8.5px; background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b); }
 
     .outcome-ribbon {
-      padding: 8px 12px;
+      padding: 7px 10px;
       margin-bottom: 8px;
-      background: rgba(8, 14, 11, 0.82);
+      background: linear-gradient(90deg, rgba(8, 14, 11, 0.78), rgba(24, 20, 12, 0.88), rgba(8, 14, 11, 0.78));
       border-radius: 8px;
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      border: 1px solid rgba(212, 175, 55, 0.34);
     }
 
-    .outcome-title { font-size: 1rem; font-weight: 700; color: var(--gold-bright); }
-    .outcome-sub { font-size: 0.76rem; color: var(--text-main); margin-top: 2px; }
+    .outcome-title { font-size: 0.92rem; font-weight: 700; color: var(--gold-bright); }
+    .outcome-sub { font-size: 0.7rem; color: var(--text-main); margin-top: 2px; }
 
-    /* 配信画面内 結果ポップアップ */
     .broadcast-popup-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(7, 6, 5, 0.85);
+      background: rgba(7, 6, 5, 0.86);
       backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
       z-index: 25;
     }
 
@@ -282,13 +319,13 @@
 
     .broadcast-popup-card {
       width: 100%;
-      max-width: 340px;
+      max-width: 300px;
       background: linear-gradient(175deg, #241e14 0%, #100e0b 100%);
       border: 2px solid var(--gold-bright);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 12px;
       text-align: center;
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.38);
     }
 
     /* Panels & Admin Tabs (100% scale) */
@@ -394,9 +431,9 @@
     button {
       border: 1px solid transparent;
       border-radius: 7px;
-      padding: 8px 14px;
+      padding: 7px 12px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.1s ease, filter 0.2s ease;
@@ -464,7 +501,6 @@
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
 
-    /* 役目カード一覧（以前のデザイン復元） */
     .yaku-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -488,7 +524,6 @@
     .yaku-ex { font-size: 0.76rem; color: #e7e5e4; margin-bottom: 4px; }
     .yaku-desc { font-size: 0.71rem; color: var(--text-muted); line-height: 1.42; }
 
-    /* ゲーム説明ムービー（以前のデザイン復元） */
     .video-stage-box {
       background: #080706; border: 2px solid rgba(212, 175, 55, 0.45); border-radius: 12px;
       overflow: hidden; margin-bottom: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
@@ -506,47 +541,52 @@
 <body>
   <div class="app-container">
     <header class="header">
-      <div class="emblem-line">♔ ✦ ♔</div>
+      <div class="emblem-line">☾ ✦ ♔ ✦ ☾</div>
       <h1>CHINCHIRO ROYALE</h1>
-      <div class="subtitle">2ND ANNIVERSARY — KAMUKURA REI STREAM CONTROL</div>
+      <div class="subtitle">2ND ANNIVERSARY LUNAR EDITION — KAMUKURA REI STREAM CONTROL</div>
     </header>
 
     <nav class="tab-bar" aria-label="表示モード切替">
-      <button class="tab-btn active" data-mode-tab="live">🎲 配信・管理画面</button>
+      <button class="tab-btn active" data-mode-tab="live">☾ 配信・管理画面</button>
       <button class="tab-btn" data-mode-tab="rules">🎬 ゲーム説明</button>
     </nav>
 
-    <!-- モード1：配信・管理一体型（左：配信画面150% / 右：管理画面100%） -->
     <div id="mode-live" class="tab-panel active">
       <div class="split-workspace">
-        <!-- 左側：配信画面（150%基準） -->
+        <!-- 左側：配信画面（150%基準・見切れ防止＆月モチーフ） -->
         <section class="broadcast-column" aria-label="配信画面">
           <div class="broadcast-150-outer">
             <div class="broadcast-150-inner">
               <div class="mahogany-frame">
                 <div class="felt-stage">
-                  <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--gold-bright); margin-bottom:6px;">
-                    <span>OBS CAPTURE • 150% BASE</span>
+                  <div class="lunar-decor" aria-hidden="true">
+                    <span class="star-sparkle">✦</span>
+                    <span class="crescent-moon"></span>
+                    <span class="star-sparkle">✦</span>
+                  </div>
+
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.68rem; color:var(--gold-bright); margin-bottom:4px; padding-right:34px;">
+                    <span>☾ OBS 150%</span>
                     <span id="obsDuelBadge">STANDBY</span>
                   </div>
 
-                  <div style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:4px;">
+                  <div style="font-size:0.92rem; font-weight:700; color:#ffffff; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                     <span id="obsListenerName">未選択リスナー</span>
-                    <span style="color:var(--gold-bright); margin:0 6px;">VS</span>
+                    <span style="color:var(--gold-bright); margin:0 5px;">VS</span>
                     <span>神座零生</span>
                   </div>
-                  <div id="obsDuelSub" style="font-size:0.74rem; color:var(--gold-bright); margin-bottom:8px;">
+                  <div id="obsDuelSub" style="font-size:0.68rem; color:var(--gold-bright); margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                     300C以上参加／引き分け時は決着まで振り直し
                   </div>
 
                   <div class="duel-grid">
                     <div class="duel-box" id="boxDealer">
-                      <div class="duel-box-title">神座零生（親）</div>
+                      <div class="duel-box-title">☾ 神座零生（親）</div>
                       <div class="dice-row" id="dealerDiceRow"></div>
                       <div class="duel-box-hand" id="dealerHandLabel">役：未確定</div>
                     </div>
                     <div class="duel-box" id="boxListener">
-                      <div class="duel-box-title" id="listenerBoxTitle">リスナー</div>
+                      <div class="duel-box-title" id="listenerBoxTitle">✦ リスナー</div>
                       <div class="dice-row" id="listenerDiceRow"></div>
                       <div class="duel-box-hand" id="listenerHandLabel">役：未確定</div>
                     </div>
@@ -563,12 +603,11 @@
                     <button class="btn-gold" id="obsCommitBtn" disabled>結果を確定・履歴へ</button>
                   </div>
 
-                  <!-- 結果ポップアップ -->
                   <div class="broadcast-popup-overlay" id="broadcastPopupOverlay">
                     <div class="broadcast-popup-card">
-                      <div style="font-size:0.74rem; color:var(--gold-bright); margin-bottom:4px;" id="bPopupTag">RESULT</div>
-                      <div style="font-size:1.1rem; font-weight:700; color:#ffffff; margin-bottom:6px;" id="bPopupTitle">勝敗確定</div>
-                      <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;" id="bPopupBody">---</div>
+                      <div style="font-size:0.7rem; color:var(--gold-bright); margin-bottom:4px;" id="bPopupTag">☾ RESULT</div>
+                      <div style="font-size:0.96rem; font-weight:700; color:#ffffff; margin-bottom:5px;" id="bPopupTitle">勝敗確定</div>
+                      <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:10px;" id="bPopupBody">---</div>
                       <button class="btn-gold" id="closeBPopupBtn">閉じる</button>
                     </div>
                   </div>
@@ -589,11 +628,10 @@
             <button class="admin-tab-btn" data-admin="settings">6. 設定</button>
           </nav>
 
-          <!-- 1. 受付 -->
           <div class="admin-pane active" id="pane-intake">
             <section class="panel">
               <div class="panel-title">
-                <span>REALITY ギフト自動受付（WebSocket）</span>
+                <span>☾ REALITY ギフト自動受付（WebSocket）</span>
                 <span class="conn-pill conn-off" id="wsBadge">停止中</span>
               </div>
               <div class="field">
@@ -664,7 +702,6 @@
             </section>
           </div>
 
-          <!-- 2. 使い道 -->
           <div class="admin-pane" id="pane-usage">
             <section class="panel">
               <div class="panel-title"><span>リスナー残高・使い道確定</span></div>
@@ -712,7 +749,6 @@
             </section>
           </div>
 
-          <!-- 3. 対戦実施待ち -->
           <div class="admin-pane" id="pane-queue">
             <section class="panel">
               <div class="panel-title">
@@ -723,7 +759,6 @@
             </section>
           </div>
 
-          <!-- 4. 結果 -->
           <div class="admin-pane" id="pane-result">
             <section class="panel">
               <div class="panel-title"><span>対戦結果の確認・確定</span></div>
@@ -751,7 +786,6 @@
             </section>
           </div>
 
-          <!-- 5. 履歴 -->
           <div class="admin-pane" id="pane-history">
             <section class="panel">
               <div class="panel-title">
@@ -776,7 +810,6 @@
             </section>
           </div>
 
-          <!-- 6. 設定 -->
           <div class="admin-pane" id="pane-settings">
             <section class="panel">
               <div class="panel-title"><span>企画・進行設定</span></div>
@@ -807,10 +840,9 @@
         </aside>
       </div>
 
-      <!-- 下段：役目一覧（以前のデザイン復元） -->
       <section class="panel">
         <div class="panel-title">
-          <span>HAND RANKINGS / 役目一覧</span>
+          <span>☾ HAND RANKINGS / 役目一覧</span>
           <span class="helper-note">※ 役の順位・役なし・振り直し条件の詳細は既存仕様・企画書に合わせて運用</span>
         </div>
         <div class="yaku-grid">
@@ -848,11 +880,10 @@
       </section>
     </div>
 
-    <!-- モード2：ゲーム説明ムービー＆音声案内（以前のデザイン復元） -->
     <div id="mode-rules" class="tab-panel">
       <section class="panel">
         <div class="panel-title">
-          <span>RULES MOVIE / ゲーム説明ムービー</span>
+          <span>☾ RULES MOVIE / ゲーム説明ムービー</span>
           <span id="voiceBadge" class="helper-note">音声案内：対応ブラウザで再生</span>
         </div>
 
@@ -887,7 +918,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v1";
+      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v2";
 
       const PIP_PATTERNS = {
         1: [4], 2: [2, 6], 3: [2, 4, 6],
@@ -946,7 +977,6 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
       }
 
-      // WebSocket自動受付（URL非永続・過去通知取込初期OFF・通知ID重複防止・自動再接続）
       const wsState = {
         running: false,
         status: "stopped",
@@ -960,7 +990,6 @@
         fallbackItem: null
       };
 
-      // 対戦状態
       const duel = {
         queueId: null,
         listenerName: "未選択リスナー",
@@ -1145,7 +1174,7 @@
           notification_id: `sim-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
           timestamp: Date.now(),
           listener_name: n,
-          gift_name: "2周年スターギフト",
+          gift_name: "2周年ムーンギフト",
           unit_price: u,
           quantity: q
         });
@@ -1217,8 +1246,8 @@
         data.listeners[name].used += cost;
 
         const label =
-          kind === "duel_300" ? "チンチロ対戦参加（300C）" :
-          kind === "duel_custom" ? `チンチロ対戦参加（${cost}C）` : "救済対応";
+          kind === "duel_300" ? "チンチロ対戦参加" :
+          kind === "duel_custom" ? "チンチロ対戦参加" : "救済対応";
 
         data.queue.push({
           id: `q-${Date.now()}-${Math.floor(Math.random() * 100)}`,
@@ -1235,7 +1264,6 @@
         renderAll();
       });
 
-      // サイコロ＆対戦
       function buildDiceRow(el, prefix) {
         el.innerHTML = "";
         for (let i = 0; i < 3; i++) {
@@ -1289,15 +1317,15 @@
         const title = document.getElementById("bPopupTitle");
         const body = document.getElementById("bPopupBody");
         if (type === "listener_win") {
-          tag.textContent = "LISTENER WIN • 乾杯演出";
+          tag.textContent = "☾ LISTENER WIN • 乾杯演出";
           title.textContent = `🥂 ${duel.listenerName} 勝利！乾杯！`;
           body.textContent = `${duel.listenerHand.label} VS 神座 ${duel.dealerHand.label}`;
         } else if (type === "dealer_win") {
-          tag.textContent = "KAMUKURA WIN • 対戦終了";
+          tag.textContent = "☾ KAMUKURA WIN • 対戦終了";
           title.textContent = "♛ 神座零生 勝利！対戦終了";
           body.textContent = `神座 ${duel.dealerHand.label} VS ${duel.listenerName} ${duel.listenerHand.label}`;
         } else {
-          tag.textContent = "DRAW • 決着まで振り直し";
+          tag.textContent = "☾ DRAW • 決着まで振り直し";
           title.textContent = "⚖ 引き分け！振り直し";
           body.textContent = "同等の役のため、決着がつくまで振り直します。";
         }
@@ -1306,7 +1334,7 @@
 
       function renderBroadcast() {
         document.getElementById("obsListenerName").textContent = duel.listenerName;
-        document.getElementById("listenerBoxTitle").textContent = duel.listenerName;
+        document.getElementById("listenerBoxTitle").textContent = `✦ ${duel.listenerName}`;
         document.getElementById("obsDuelSub").textContent =
           duel.queueId ? `${duel.usageLabel}（${duel.coins}C）` : `300C以上参加／引き分け時は決着まで振り直し`;
 
@@ -1467,7 +1495,6 @@
         document.getElementById("resultMemoInput").value = "";
       });
 
-      // 管理画面描画
       function renderAdmin() {
         const fb = document.getElementById("fallbackBox");
         if (wsState.fallbackItem) {
@@ -1508,7 +1535,7 @@
           ? data.queue.map((q, i) => `
               <div class="queue-row">
                 <div>
-                  <div><strong>#${i + 1} ${q.listenerName}</strong> — <span style="color:var(--gold-bright);">${q.usageLabel}</span></div>
+                  <div><strong>#${i + 1} ${q.listenerName}</strong> — <span style="color:var(--gold-bright);">${q.usageLabel}（${q.coins}C）</span></div>
                   <div class="helper-note">受付: ${q.createdAt} ／ メモ: ${q.detail} ／ ${q.status}</div>
                 </div>
                 <div class="action-row" style="margin-top:0;">
@@ -1608,7 +1635,6 @@
         renderAll();
       });
 
-      // モードタブ＆管理画面6タブ切替（状態・WS維持）
       document.querySelectorAll("[data-mode-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const m = btn.dataset.modeTab;
@@ -1626,7 +1652,6 @@
         });
       });
 
-      // ゲーム説明ムービー＆音声案内
       const CHAPTERS = [
         { title: "第1章：企画概要・1VS1対戦", start: 0, text: "2026年12月25日20時開始。300C以上でリスナー1名と神座零生が対戦します。", speech: "2026年12月25日20時開始の2周年チンチロ企画です。300コイン以上で参加でき、リスナー1名と神座零生が対戦します。" },
         { title: "第2章：役目と勝敗判定", start: 8, text: "サイコロ3個の役で勝敗を判定します。引き分けは決着がつくまで振り直します。", speech: "サイコロ3個の役の強さで勝敗を判定します。引き分けの場合は決着がつくまで振り直します。" },
@@ -1655,10 +1680,22 @@
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
         ctx.strokeStyle = "rgba(255, 240, 173, 0.45)"; ctx.lineWidth = 3; ctx.strokeRect(20, 20, w - 40, h - 40);
 
+        // 月モチーフ描画
+        ctx.save();
+        ctx.fillStyle = "#fff0ad";
+        ctx.beginPath();
+        ctx.arc(w - 110, 95, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#0e3b27";
+        ctx.beginPath();
+        ctx.arc(w - 96, 86, 30, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
         const idx = t < 8 ? 0 : t < 16 ? 1 : 2;
         const ch = CHAPTERS[idx];
         ctx.fillStyle = "#fff0ad"; ctx.font = "bold 20px 'Cinzel', serif"; ctx.textAlign = "center";
-        ctx.fillText("CHINCHIRO ROYALE — RULES GUIDE", w / 2, 60);
+        ctx.fillText("CHINCHIRO ROYALE — LUNAR RULES GUIDE", w / 2, 60);
         ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px 'Noto Serif JP', serif";
         ctx.fillText(ch.title, w / 2, 115);
         ctx.fillStyle = "#f8f5ec"; ctx.font = "21px 'Noto Serif JP', serif";
