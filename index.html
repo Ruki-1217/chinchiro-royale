@@ -6,18 +6,25 @@
   <title>CHINCHIRO ROYALE — 2周年チンチロ配信管理ツール</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Noto+Serif+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #070605;
-      --panel-top: #1a1713;
-      --panel-bot: #100e0b;
-      --gold-bright: #fff0ad;
+      --bg-obsidian: #050403;
+      --bg-charcoal: #0e0b08;
+      --panel-top: rgba(28, 22, 16, 0.96);
+      --panel-bot: rgba(12, 10, 7, 0.98);
+      --gold-highlight: #fff6cf;
+      --gold-bright: #f5db87;
       --gold-main: #d4af37;
-      --gold-dark: #885d10;
-      --gold-border: rgba(212, 175, 55, 0.45);
-      --text-main: #f8f5ec;
-      --text-muted: #b0a89a;
+      --gold-deep: #9c7418;
+      --gold-dark: #5e4208;
+      --gold-border: rgba(212, 175, 55, 0.48);
+      --gold-border-soft: rgba(212, 175, 55, 0.22);
+      --emerald-bright: #1f6b47;
+      --emerald-mid: #0d3a25;
+      --emerald-dark: #04170e;
+      --text-main: #fbf7ec;
+      --text-muted: #b8ac96;
       --die-size: 42px;
       --die-half: 21px;
     }
@@ -31,70 +38,95 @@
 
     body {
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 58%),
-        radial-gradient(circle at 50% 100%, #17110a 0%, var(--bg-dark) 82%);
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 60%),
+        radial-gradient(circle at 12% 18%, rgba(245, 219, 135, 0.06) 0%, transparent 35%),
+        radial-gradient(circle at 88% 82%, rgba(212, 175, 55, 0.07) 0%, transparent 40%),
+        linear-gradient(180deg, #0d0a07 0%, var(--bg-obsidian) 55%, #0a0704 100%);
       color: var(--text-main);
       font-family: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
       min-height: 100vh;
-      padding: 4px 8px 6px;
+      padding: 6px 10px 10px;
+    }
+
+    /* Subtle luxury grain / ornament */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(245, 219, 135, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      opacity: 0.5;
+      z-index: 0;
     }
 
     .app-container {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 100%;
       margin: 0 auto;
     }
 
+    /* Header */
     .header {
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 4px;
-      padding: 4px 10px;
-      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.09), transparent);
-      border-top: 1px solid rgba(212, 175, 55, 0.35);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 7px 16px;
+      background:
+        linear-gradient(90deg, rgba(12, 10, 7, 0.85), rgba(38, 29, 16, 0.72), rgba(12, 10, 7, 0.85));
+      border-top: 1px solid rgba(245, 219, 135, 0.55);
+      border-bottom: 1px solid rgba(245, 219, 135, 0.55);
+      box-shadow:
+        0 6px 24px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 246, 207, 0.2),
+        inset 0 -1px 0 rgba(255, 246, 207, 0.12);
     }
 
     .header-left {
       display: flex;
       align-items: baseline;
-      gap: 8px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .header h1 {
       font-family: "Cinzel", serif;
-      font-size: 1.12rem;
+      font-size: 1.24rem;
       font-weight: 900;
-      letter-spacing: 0.12em;
-      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-main) 52%, var(--gold-dark) 100%);
+      letter-spacing: 0.18em;
+      background: linear-gradient(180deg, var(--gold-highlight) 0%, var(--gold-bright) 32%, var(--gold-main) 62%, var(--gold-deep) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.35));
     }
 
     .header .subtitle {
       font-family: "Cinzel", "Noto Serif JP", serif;
-      font-size: 0.62rem;
-      letter-spacing: 0.12em;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
       color: var(--gold-bright);
-      opacity: 0.88;
+      opacity: 0.9;
     }
 
     .header-right {
-      font-size: 0.66rem;
+      font-size: 0.72rem;
       color: var(--gold-bright);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.18em;
+      text-shadow: 0 0 10px rgba(245, 219, 135, 0.45);
     }
 
     .split-workspace {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 8px;
+      gap: 10px;
       align-items: start;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
       width: 100%;
     }
 
@@ -102,22 +134,21 @@
       .split-workspace { grid-template-columns: 1fr; }
     }
 
+    /* Luxury Broadcast Frame */
     .broadcast-150-outer {
+      position: relative;
       width: 100%;
-      border-radius: 10px;
-      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      border: 1.5px solid var(--gold-bright);
       background:
-        repeating-linear-gradient(
-          92deg,
-          rgba(255, 190, 130, 0.04) 0px,
-          rgba(255, 190, 130, 0.04) 3px,
-          rgba(0, 0, 0, 0.18) 3px,
-          rgba(0, 0, 0, 0.18) 8px
-        ),
-        linear-gradient(145deg, #4a2b18 0%, #2c170c 48%, #180c05 100%);
-      padding: 2px;
+        linear-gradient(135deg, #3c2612 0%, #1c1208 42%, #110a04 100%);
+      padding: 4px;
       overflow: hidden;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.78);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.9),
+        0 0 28px rgba(212, 175, 55, 0.14),
+        inset 0 1px 0 rgba(255, 246, 207, 0.45),
+        inset 0 0 12px rgba(0, 0, 0, 0.9);
     }
 
     .broadcast-150-inner {
@@ -130,32 +161,46 @@
     .felt-stage {
       position: relative;
       width: 100%;
-      border-radius: 7px;
-      padding: 5px 6px 6px;
+      border-radius: 9px;
+      padding: 6px 8px 8px;
       text-align: center;
       overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, 0.38);
+      border: 1px solid rgba(245, 219, 135, 0.5);
       background:
-        radial-gradient(circle at 88% 12%, rgba(255, 240, 173, 0.15) 0%, transparent 28%),
-        radial-gradient(ellipse 88% 78% at 50% 50%, #1e6644 0%, #103f29 58%, #071e13 100%);
-      box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.84);
+        radial-gradient(circle at 86% 12%, rgba(255, 246, 207, 0.18) 0%, transparent 32%),
+        radial-gradient(circle at 14% 88%, rgba(212, 175, 55, 0.1) 0%, transparent 34%),
+        radial-gradient(ellipse 92% 82% at 50% 48%, var(--emerald-bright) 0%, var(--emerald-mid) 56%, var(--emerald-dark) 100%);
+      box-shadow:
+        inset 0 0 42px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 2px rgba(212, 175, 55, 0.12);
+    }
+
+    .felt-stage::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 219, 135, 0.18);
+      pointer-events: none;
     }
 
     .obs-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.62rem;
+      font-family: "Cinzel", "Noto Serif JP", serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
       color: var(--gold-bright);
-      margin-bottom: 2px;
-      padding: 0 2px;
+      margin-bottom: 3px;
+      padding: 0 3px;
       gap: 4px;
     }
 
     .obs-top-right {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -163,42 +208,49 @@
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      box-shadow: -3px 1px 0 0 var(--gold-bright), 0 0 6px rgba(255, 240, 173, 0.45);
+      box-shadow: -3px 1px 0 0 var(--gold-bright), 0 0 8px rgba(255, 246, 207, 0.65);
       transform: rotate(-16deg);
       display: inline-block;
     }
 
     .star-sparkle {
-      color: var(--gold-bright);
+      color: var(--gold-highlight);
       font-size: 0.58rem;
+      text-shadow: 0 0 6px rgba(255, 246, 207, 0.8);
     }
 
     .duel-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 5px;
-      margin: 4px 0 5px;
+      gap: 6px;
+      margin: 5px 0 6px;
       width: 100%;
     }
 
     .duel-box {
+      position: relative;
       min-width: 0;
       width: 100%;
-      background: linear-gradient(180deg, rgba(10, 26, 18, 0.86), rgba(5, 13, 9, 0.92));
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      border-radius: 7px;
-      padding: 4px 3px;
+      background: linear-gradient(180deg, rgba(10, 22, 16, 0.9), rgba(4, 10, 7, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 8px;
+      padding: 5px 4px;
+      box-shadow: inset 0 1px 0 rgba(255, 246, 207, 0.14), 0 6px 14px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .duel-box.active-turn {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 8px rgba(255, 240, 173, 0.3);
+      border-color: var(--gold-highlight);
+      box-shadow:
+        0 0 14px rgba(245, 219, 135, 0.42),
+        inset 0 0 12px rgba(245, 219, 135, 0.12);
     }
 
     .duel-box-title {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--gold-bright);
       font-weight: 700;
+      letter-spacing: 0.04em;
       margin-bottom: 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -206,21 +258,22 @@
     }
 
     .duel-box-hand {
-      margin-top: 2px;
-      font-size: 0.66rem;
+      margin-top: 3px;
+      font-size: 0.64rem;
       font-weight: 700;
-      color: #ffffff;
-      min-height: 1.1em;
+      color: var(--gold-highlight);
+      min-height: 1.2em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
     }
 
     .dice-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       perspective: 600px;
       height: 44px;
     }
@@ -249,9 +302,10 @@
     }
 
     .die-face {
-      position: absolute; width: var(--die-size); height: var(--die-size); border-radius: 6px;
-      background: radial-gradient(circle at 28% 24%, #ffffff 0%, #f4ede0 56%, #d9ccb6 100%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      position: absolute; width: var(--die-size); height: var(--die-size); border-radius: 7px;
+      background: radial-gradient(circle at 26% 22%, #ffffff 0%, #f7f0df 52%, #d4c3a3 100%);
+      border: 1px solid rgba(255, 252, 240, 0.96);
+      box-shadow: inset 0 0 5px rgba(136, 93, 16, 0.2);
       display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
       padding: 3px; backface-visibility: hidden;
     }
@@ -263,27 +317,28 @@
     .face-5 { transform: rotateX(90deg) translateZ(var(--die-half)); }
     .face-2 { transform: rotateX(-90deg) translateZ(var(--die-half)); }
 
-    .pip { width: 6px; height: 6px; border-radius: 50%; background: #181512; align-self: center; justify-self: center; opacity: 0; }
+    .pip { width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2b251e, #0d0b09); align-self: center; justify-self: center; opacity: 0; }
     .pip.active { opacity: 1; }
-    .pip.red { width: 8px; height: 8px; background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b); }
+    .pip.red { width: 8px; height: 8px; background: radial-gradient(circle at 32% 32%, #ff5a5f, #9e0b0f); box-shadow: 0 0 4px rgba(239, 68, 68, 0.45); }
 
     .outcome-ribbon {
       width: 100%;
-      padding: 4px 6px;
-      margin-bottom: 4px;
-      background: linear-gradient(90deg, rgba(8, 14, 11, 0.78), rgba(24, 20, 12, 0.88), rgba(8, 14, 11, 0.78));
-      border-radius: 6px;
-      border: 1px solid rgba(212, 175, 55, 0.34);
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      background: linear-gradient(90deg, rgba(6, 10, 8, 0.88), rgba(38, 28, 12, 0.94), rgba(6, 10, 8, 0.88));
+      border-radius: 7px;
+      border: 1px solid rgba(245, 219, 135, 0.52);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 246, 207, 0.2);
     }
 
-    .outcome-title { font-size: 0.8rem; font-weight: 700; color: var(--gold-bright); }
-    .outcome-sub { font-size: 0.6rem; color: var(--text-main); margin-top: 1px; }
+    .outcome-title { font-size: 0.78rem; font-weight: 700; color: var(--gold-highlight); letter-spacing: 0.04em; }
+    .outcome-sub { font-size: 0.58rem; color: var(--text-main); opacity: 0.92; margin-top: 1px; }
 
     .broadcast-popup-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(7, 6, 5, 0.86);
-      backdrop-filter: blur(3px);
+      background: rgba(5, 4, 3, 0.88);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -295,21 +350,23 @@
 
     .broadcast-popup-card {
       width: 100%;
-      max-width: 300px;
-      background: linear-gradient(175deg, #241e14 0%, #100e0b 100%);
-      border: 2px solid var(--gold-bright);
-      border-radius: 10px;
-      padding: 10px;
+      max-width: 310px;
+      background: linear-gradient(170deg, #2b2113 0%, #100c07 100%);
+      border: 1.5px solid var(--gold-highlight);
+      border-radius: 12px;
+      padding: 12px 10px;
       text-align: center;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 246, 207, 0.35);
     }
 
+    /* Admin Column */
     .admin-column { font-size: 100%; width: 100%; min-width: 0; }
 
     .admin-tab-bar {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 4px;
-      margin-bottom: 4px;
+      gap: 5px;
+      margin-bottom: 6px;
     }
 
     @media (max-width: 680px) {
@@ -317,48 +374,61 @@
     }
 
     .admin-tab-btn {
-      padding: 5px 3px;
+      padding: 6px 4px;
       border-radius: 999px;
       font-size: 0.68rem;
       font-weight: 700;
-      background: rgba(24, 21, 17, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.32);
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, rgba(30, 24, 17, 0.96), rgba(14, 11, 8, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.35);
       color: var(--text-muted);
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    .admin-tab-btn:hover:not(.active) {
+      border-color: rgba(245, 219, 135, 0.65);
+      color: var(--gold-bright);
     }
 
     .admin-tab-btn.active {
-      background: linear-gradient(180deg, #f3d678 0%, #c89b2b 55%, #966b12 100%);
-      color: #181104;
-      border-color: var(--gold-bright);
+      background: linear-gradient(180deg, var(--gold-highlight) 0%, var(--gold-bright) 28%, var(--gold-main) 68%, var(--gold-deep) 100%);
+      color: #160e03;
+      border-color: var(--gold-highlight);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
 
     .admin-pane { display: none; }
     .admin-pane.active { display: block; }
 
     .panel {
-      background: linear-gradient(175deg, var(--panel-top) 0%, var(--panel-bot) 100%);
+      position: relative;
+      background: linear-gradient(168deg, var(--panel-top) 0%, var(--panel-bot) 100%);
       border: 1px solid var(--gold-border);
-      border-radius: 10px;
-      padding: 7px 9px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 240, 173, 0.14);
-      margin-bottom: 4px;
+      border-radius: 12px;
+      padding: 9px 11px;
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 246, 207, 0.18),
+        inset 0 0 18px rgba(212, 175, 55, 0.04);
+      margin-bottom: 6px;
     }
 
     .panel:last-child { margin-bottom: 0; }
 
     .panel-title {
       font-family: "Cinzel", "Noto Serif JP", serif;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--gold-bright);
-      margin-bottom: 5px;
-      padding-bottom: 3px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--gold-border-soft);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -366,31 +436,36 @@
       flex-wrap: wrap;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-    .field { margin-bottom: 4px; }
-    .field label { display: block; font-size: 0.64rem; color: var(--gold-bright); opacity: 0.9; margin-bottom: 2px; }
+    .field { margin-bottom: 5px; }
+    .field label { display: block; font-size: 0.64rem; color: var(--gold-bright); opacity: 0.92; margin-bottom: 2px; letter-spacing: 0.03em; }
 
     .field input, .field select {
       width: 100%;
-      background: rgba(9, 8, 7, 0.88);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 5px;
-      padding: 4px 7px;
+      background: rgba(7, 6, 4, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      border-radius: 6px;
+      padding: 5px 8px;
       color: var(--text-main);
       font-family: inherit;
       font-size: 0.74rem;
       outline: none;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .field input:focus, .field select:focus { border-color: var(--gold-bright); }
+    .field input:focus, .field select:focus {
+      border-color: var(--gold-highlight);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2), inset 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
 
     .checkbox-row {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 0.68rem;
       color: var(--gold-bright);
       cursor: pointer;
@@ -405,60 +480,63 @@
       flex-shrink: 0;
     }
 
-    .action-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
 
     button {
       border: 1px solid transparent;
-      border-radius: 5px;
-      padding: 4px 8px;
+      border-radius: 6px;
+      padding: 5px 10px;
       font-family: inherit;
       font-size: 0.68rem;
       font-weight: 700;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      transition: transform 0.1s ease, filter 0.2s ease;
+      transition: transform 0.12s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
 
-    button:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
-    button:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+    button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
     .btn-gold {
-      background: linear-gradient(180deg, #e6c667 0%, #bd8e24 55%, #8a6010 100%);
-      color: #181104;
-      border-color: rgba(255, 240, 173, 0.55);
+      background: linear-gradient(180deg, var(--gold-highlight) 0%, var(--gold-bright) 24%, var(--gold-main) 66%, var(--gold-deep) 100%);
+      color: #160e03;
+      border-color: rgba(255, 246, 207, 0.72);
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
     .btn-emerald {
-      background: linear-gradient(180deg, #15803d 0%, #0f5132 100%);
-      color: #ffffff;
-      border-color: rgba(167, 243, 208, 0.35);
+      background: linear-gradient(180deg, #1f8a57 0%, #105c38 60%, #093b24 100%);
+      color: #f4fff8;
+      border-color: rgba(167, 243, 208, 0.42);
+      box-shadow: 0 3px 10px rgba(16, 92, 56, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .btn-dark {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(212, 175, 55, 0.32);
+      background: linear-gradient(180deg, rgba(44, 35, 24, 0.92), rgba(20, 16, 11, 0.96));
+      border-color: rgba(212, 175, 55, 0.42);
       color: var(--gold-bright);
     }
 
     .btn-danger {
-      background: rgba(185, 28, 28, 0.22);
-      border-color: rgba(248, 113, 113, 0.45);
-      color: #fca5a5;
+      background: linear-gradient(180deg, rgba(153, 27, 27, 0.36), rgba(90, 16, 16, 0.48));
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fecaca;
     }
 
-    .helper-note { font-size: 0.62rem; color: var(--text-muted); line-height: 1.28; }
+    .helper-note { font-size: 0.62rem; color: var(--text-muted); line-height: 1.32; }
 
-    .conn-pill { padding: 2px 7px; border-radius: 999px; font-size: 0.62rem; font-weight: 700; }
-    .conn-off { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
-    .conn-on { background: rgba(21, 128, 61, 0.28); color: #86efac; border: 1px solid rgba(110, 231, 183, 0.5); }
-    .conn-reconn { background: rgba(212, 175, 55, 0.22); color: var(--gold-bright); border: 1px solid var(--gold-bright); }
+    .conn-pill { padding: 2px 8px; border-radius: 999px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; }
+    .conn-off { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .conn-on { background: rgba(21, 128, 61, 0.28); color: #86efac; border: 1px solid rgba(110, 231, 183, 0.55); box-shadow: 0 0 8px rgba(110, 231, 183, 0.2); }
+    .conn-reconn { background: rgba(212, 175, 55, 0.22); color: var(--gold-highlight); border: 1px solid var(--gold-bright); }
 
     .fallback-box {
-      padding: 4px 7px;
-      border-radius: 6px;
-      margin-bottom: 4px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      margin-bottom: 5px;
       background: rgba(212, 175, 55, 0.14);
       border: 1px solid var(--gold-border);
-      color: var(--gold-bright);
+      color: var(--gold-highlight);
       font-size: 0.66rem;
       display: none;
       justify-content: space-between;
@@ -467,16 +545,17 @@
       flex-wrap: wrap;
     }
 
-    .history-table-wrap { width: 100%; overflow-x: auto; max-height: 76px; overflow-y: auto; }
+    .history-table-wrap { width: 100%; overflow-x: auto; max-height: 92px; overflow-y: auto; border-radius: 6px; border: 1px solid rgba(212, 175, 55, 0.16); }
     table.history-table { width: 100%; border-collapse: collapse; font-size: 0.66rem; table-layout: auto; }
     table.history-table th, table.history-table td {
-      padding: 3px 5px; border-bottom: 1px solid rgba(212, 175, 55, 0.16); text-align: left; white-space: nowrap;
+      padding: 4px 6px; border-bottom: 1px solid rgba(212, 175, 55, 0.14); text-align: left; white-space: nowrap;
     }
-    table.history-table th { color: var(--gold-bright); background: rgba(0, 0, 0, 0.55); position: sticky; top: 0; }
+    table.history-table th { color: var(--gold-bright); background: rgba(14, 11, 7, 0.96); position: sticky; top: 0; font-weight: 700; }
 
     .queue-row {
-      padding: 5px 7px; border-radius: 6px; background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(212, 175, 55, 0.22); margin-bottom: 4px;
+      padding: 6px 8px; border-radius: 8px;
+      background: linear-gradient(180deg, rgba(22, 17, 12, 0.9), rgba(10, 8, 5, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.28); margin-bottom: 5px;
       display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
       font-size: 0.7rem;
     }
@@ -484,8 +563,8 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
-      margin-bottom: 5px;
+      gap: 5px;
+      margin-bottom: 6px;
     }
 
     @media (max-width: 900px) {
@@ -493,63 +572,41 @@
     }
 
     .kpi-card {
-      background: rgba(9, 8, 7, 0.78);
-      border: 1px solid rgba(212, 175, 55, 0.34);
-      border-radius: 7px;
-      padding: 4px 5px;
+      background: linear-gradient(180deg, rgba(22, 17, 11, 0.92), rgba(9, 7, 5, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      border-radius: 8px;
+      padding: 5px 5px;
       text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 246, 207, 0.12);
     }
 
     .kpi-card.highlight-rem {
-      border-color: var(--gold-bright);
-      background: linear-gradient(180deg, rgba(212, 175, 55, 0.18), rgba(9, 8, 7, 0.85));
+      border-color: var(--gold-highlight);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.24), rgba(16, 12, 7, 0.96));
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 246, 207, 0.3);
     }
 
-    .kpi-label {
-      font-size: 0.6rem;
-      color: var(--text-muted);
-      line-height: 1.2;
-      margin-bottom: 1px;
-    }
-
-    .kpi-value {
-      font-family: "Cinzel", "Noto Serif JP", serif;
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: var(--gold-bright);
-      line-height: 1.1;
-    }
+    .kpi-label { font-size: 0.59rem; color: var(--text-muted); line-height: 1.2; margin-bottom: 2px; }
+    .kpi-value { font-family: "Cinzel", "Noto Serif JP", serif; font-size: 1.08rem; font-weight: 900; color: var(--gold-highlight); line-height: 1.1; }
 
     .relief-breakdown-box {
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(212, 175, 55, 0.24);
-      border-radius: 7px;
-      padding: 5px 7px;
-      margin-bottom: 5px;
+      background: rgba(8, 6, 4, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
     }
 
-    .relief-breakdown-title {
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-bottom: 3px;
-    }
+    .relief-breakdown-title { font-size: 0.66rem; font-weight: 700; color: var(--gold-bright); margin-bottom: 4px; }
 
-    .relief-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5px;
-    }
-
-    @media (max-width: 720px) {
-      .relief-grid-3 { grid-template-columns: 1fr; }
-    }
+    .relief-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    @media (max-width: 720px) { .relief-grid-3 { grid-template-columns: 1fr; } }
 
     .relief-item {
-      background: rgba(16, 14, 11, 0.88);
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      border-radius: 5px;
-      padding: 3px 5px;
+      background: rgba(20, 16, 11, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 6px;
+      padding: 4px 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -557,51 +614,36 @@
       gap: 4px;
     }
 
-    .relief-item strong {
-      font-family: "Cinzel", serif;
-      font-size: 0.78rem;
-      color: var(--gold-bright);
-    }
+    .relief-item strong { font-family: "Cinzel", serif; font-size: 0.8rem; color: var(--gold-highlight); }
 
-    .yaku-panel {
-      padding: 5px 8px;
-      margin-bottom: 0;
-    }
-
-    .yaku-panel .panel-title {
-      margin-bottom: 3px;
-      padding-bottom: 2px;
-      font-size: 0.68rem;
-    }
+    /* Yaku Panel */
+    .yaku-panel { padding: 7px 10px; margin-bottom: 0; }
+    .yaku-panel .panel-title { margin-bottom: 5px; padding-bottom: 3px; font-size: 0.72rem; }
 
     .yaku-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 5px;
+      gap: 6px;
     }
 
-    @media (max-width: 1100px) {
-      .yaku-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 640px) {
-      .yaku-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 1100px) { .yaku-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .yaku-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .yaku-card {
-      background: linear-gradient(180deg, #1c1812 0%, #100e0b 100%);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      border-radius: 6px;
-      padding: 4px 6px;
+      background: linear-gradient(165deg, rgba(32, 25, 16, 0.94) 0%, rgba(14, 11, 7, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      border-radius: 8px;
+      padding: 5px 7px;
+      box-shadow: inset 0 1px 0 rgba(255, 246, 207, 0.14);
     }
 
-    .yaku-top { display: flex; justify-content: space-between; align-items: center; gap: 3px; margin-bottom: 1px; }
-    .yaku-name { font-weight: 700; font-size: 0.68rem; color: var(--gold-bright); }
+    .yaku-top { display: flex; justify-content: space-between; align-items: center; gap: 3px; margin-bottom: 2px; }
+    .yaku-name { font-weight: 700; font-size: 0.68rem; color: var(--gold-highlight); }
     .yaku-mult {
-      font-family: "Cinzel", serif; font-size: 0.58rem; font-weight: 700; padding: 1px 4px; border-radius: 999px;
-      background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-bright);
+      font-family: "Cinzel", serif; font-size: 0.56rem; font-weight: 700; padding: 1px 5px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18); border: 1px solid rgba(245, 219, 135, 0.48); color: var(--gold-bright);
     }
-    .yaku-ex { font-size: 0.6rem; color: #e7e5e4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .yaku-ex { font-size: 0.6rem; color: #e9e2d2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   </style>
 </head>
 <body>
@@ -628,25 +670,25 @@
                 </div>
               </div>
 
-              <div style="font-size:0.82rem; font-weight:700; color:#ffffff; margin-bottom:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              <div style="font-size:0.84rem; font-weight:700; color:#ffffff; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 2px 4px rgba(0,0,0,0.8);">
                 <span id="obsListenerName">未選択リスナー</span>
-                <span style="color:var(--gold-bright); margin:0 4px;">VS</span>
+                <span style="color:var(--gold-bright); margin:0 5px; font-family:'Cinzel',serif;">VS</span>
                 <span>神座零生</span>
               </div>
-              <div id="obsDuelSub" style="font-size:0.58rem; color:var(--gold-bright); margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                300C以上参加／かける口数＝コイン÷100／役・倍率・ヒフミ救済なし
+              <div id="obsDuelSub" style="font-size:0.57rem; color:var(--gold-bright); margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                役判定あり／互いに役なし（目なし）の場合は出目合計が多い方が勝利
               </div>
 
               <div class="duel-grid">
                 <div class="duel-box" id="boxDealer">
                   <div class="duel-box-title">☾ 神座零生</div>
                   <div class="dice-row" id="dealerDiceRow"></div>
-                  <div class="duel-box-hand" id="dealerHandLabel">合計：未確定</div>
+                  <div class="duel-box-hand" id="dealerHandLabel">役：未確定</div>
                 </div>
                 <div class="duel-box" id="boxListener">
                   <div class="duel-box-title" id="listenerBoxTitle">✦ かむくらぶ</div>
                   <div class="dice-row" id="listenerDiceRow"></div>
-                  <div class="duel-box-hand" id="listenerHandLabel">合計：未確定</div>
+                  <div class="duel-box-hand" id="listenerHandLabel">役：未確定</div>
                 </div>
               </div>
 
@@ -664,8 +706,8 @@
               <div class="broadcast-popup-overlay" id="broadcastPopupOverlay">
                 <div class="broadcast-popup-card">
                   <div style="font-size:0.64rem; color:var(--gold-bright); margin-bottom:2px;" id="bPopupTag">☾ RESULT</div>
-                  <div style="font-size:0.84rem; font-weight:700; color:#ffffff; margin-bottom:3px;" id="bPopupTitle">勝敗確定</div>
-                  <div style="font-size:0.64rem; color:var(--text-muted); margin-bottom:6px;" id="bPopupBody">---</div>
+                  <div style="font-size:0.86rem; font-weight:700; color:#ffffff; margin-bottom:3px;" id="bPopupTitle">勝敗確定</div>
+                  <div style="font-size:0.64rem; color:var(--text-muted); margin-bottom:7px;" id="bPopupBody">---</div>
                   <button class="btn-gold" id="closeBPopupBtn">閉じる</button>
                 </div>
               </div>
@@ -706,7 +748,7 @@
               <button class="btn-gold" id="simGiftBtn">模擬ギフト（単価×個数）</button>
               <button class="btn-dark" id="simUnknownGiftBtn">読取不能を模擬</button>
             </div>
-            <p class="helper-note" id="wsInfoText" style="margin-top:3px;">
+            <p class="helper-note" id="wsInfoText" style="margin-top:4px;">
               ※ コメントURLは永続保存しません。切断時は自動再接続し、通知IDで二重加算を防止。過去通知取込は初期OFF。
             </p>
           </section>
@@ -761,7 +803,7 @@
         <div class="admin-pane" id="pane-usage">
           <section class="panel">
             <div class="panel-title"><span>リスナー残高・使い道確定</span></div>
-            <div class="history-table-wrap" style="margin-bottom:5px;">
+            <div class="history-table-wrap" style="margin-bottom:6px;">
               <table class="history-table">
                 <thead>
                   <tr>
@@ -882,7 +924,7 @@
               </div>
             </div>
 
-            <div class="action-row" style="margin-bottom:4px;">
+            <div class="action-row" style="margin-bottom:5px;">
               <button class="btn-emerald" id="addRemainingSipsBtn">+ 残口追加</button>
               <button class="btn-gold" id="recordDoneManualBtn">済口として手動登録</button>
               <button class="btn-dark" id="cancelRemainingBtn">残口取消</button>
@@ -935,8 +977,8 @@
                     <th>日時</th>
                     <th>リスナー</th>
                     <th>参加・コイン数</th>
-                    <th>神座出目</th>
-                    <th>かむくらぶ出目</th>
+                    <th>神座出目・役</th>
+                    <th>かむくらぶ出目・役</th>
                     <th>勝敗・処理</th>
                   </tr>
                 </thead>
@@ -978,33 +1020,33 @@
 
     <section class="panel yaku-panel">
       <div class="panel-title">
-        <span>☾ 12/25 飲酒気絶部・チンチロ ルール概要</span>
-        <span class="helper-note">※ 役・倍率・ヒフミ救済は廃止／お酒は神座が選択（度数変更なし）</span>
+        <span>☾ 12/25 飲酒気絶部・チンチロ 役・判定ルール一覧</span>
+        <span class="helper-note">※ 役に応じて勝敗判定／互いに役なし（目なし）の場合のみ、3つの出目合計が多い方が勝利</span>
       </div>
       <div class="yaku-grid">
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">参加条件</span><span class="yaku-mult">300C以上</span></div>
-          <div class="yaku-ex">神座 VS かむくらぶ</div>
+          <div class="yaku-top"><span class="yaku-name">ピンゾロ</span><span class="yaku-mult">最強</span></div>
+          <div class="yaku-ex">【1・1・1】</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">かける口数</span><span class="yaku-mult">C ÷ 100</span></div>
-          <div class="yaku-ex">300C→3口 / 1000C→10口</div>
+          <div class="yaku-top"><span class="yaku-name">ゾロ目</span><span class="yaku-mult">強</span></div>
+          <div class="yaku-ex">【6・6・6】〜【2・2・2】</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">かむくらぶ勝</span><span class="yaku-mult">神座が飲む</span></div>
-          <div class="yaku-ex">かけた口数を神座が飲む</div>
+          <div class="yaku-top"><span class="yaku-name">シゴロ</span><span class="yaku-mult">中強</span></div>
+          <div class="yaku-ex">【4・5・6】</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">神座勝利</span><span class="yaku-mult">飲まず終了</span></div>
-          <div class="yaku-ex">神座は飲まずに終了</div>
+          <div class="yaku-top"><span class="yaku-name">通常の目</span><span class="yaku-mult">目あり</span></div>
+          <div class="yaku-ex">2つ同目＋残り1つの目(6〜1)</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">引き分け</span><span class="yaku-mult">振り直し</span></div>
-          <div class="yaku-ex">決着まで振り直す</div>
+          <div class="yaku-top"><span class="yaku-name">役なし同士</span><span class="yaku-mult">合計勝負</span></div>
+          <div class="yaku-ex">出目合計が多い方が勝利</div>
         </div>
         <div class="yaku-card">
-          <div class="yaku-top"><span class="yaku-name">判定・お酒</span><span class="yaku-mult">勝敗のみ</span></div>
-          <div class="yaku-ex">倍率・救済廃止／度数変更なし</div>
+          <div class="yaku-top"><span class="yaku-name">ヒフミ</span><span class="yaku-mult">最弱</span></div>
+          <div class="yaku-ex">【1・2・3】</div>
         </div>
       </div>
     </section>
@@ -1012,7 +1054,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v13";
+      const STORAGE_KEY = "chinchiro_2nd_anniv_royale_v14_luxury";
 
       const PIP_PATTERNS = {
         1: [4], 2: [2, 6], 3: [2, 4, 6],
@@ -1028,7 +1070,7 @@
         const outer = document.getElementById("broadcastOuter");
         const inner = document.getElementById("broadcastInner");
         if (!outer || !inner) return;
-        const availW = Math.max(200, outer.clientWidth - 4);
+        const availW = Math.max(200, outer.clientWidth - 8);
         inner.style.zoom = "1.5";
         inner.style.width = `${(availW / 1.5).toFixed(2)}px`;
       }
@@ -1040,12 +1082,109 @@
       }
       window.addEventListener("resize", syncBroadcastFill);
 
+      // チンチロの役判定（ピンゾロ > ゾロ目 > シゴロ > 通常の目 > 役なし > ヒフミ）
       function evaluateRoll(dice) {
-        const sum = dice[0] + dice[1] + dice[2];
+        const sorted = [...dice].sort((a, b) => a - b);
+        const [a, b, c] = sorted;
+        const sum = a + b + c;
+        const diceStr = `【${dice.join("・")}】`;
+
+        if (a === 1 && b === 1 && c === 1) {
+          return {
+            dice, sum, rank: 600, subRank: 1,
+            yakuKey: "pinzoro", yakuName: "ピンゾロ",
+            label: `${diceStr} ピンゾロ`
+          };
+        }
+        if (a === b && b === c) {
+          return {
+            dice, sum, rank: 500, subRank: a,
+            yakuKey: "zorome", yakuName: `${a}のゾロ目`,
+            label: `${diceStr} ${a}のゾロ目`
+          };
+        }
+        if (a === 4 && b === 5 && c === 6) {
+          return {
+            dice, sum, rank: 400, subRank: 0,
+            yakuKey: "shigoro", yakuName: "シゴロ",
+            label: `${diceStr} シゴロ`
+          };
+        }
+        if (a === b || b === c) {
+          const point = a === b ? c : a;
+          return {
+            dice, sum, rank: 300, subRank: point,
+            yakuKey: "point", yakuName: `${point}の目`,
+            label: `${diceStr} ${point}の目`
+          };
+        }
+        if (a === 1 && b === 2 && c === 3) {
+          return {
+            dice, sum, rank: 100, subRank: 0,
+            yakuKey: "hifumi", yakuName: "ヒフミ",
+            label: `${diceStr} ヒフミ`
+          };
+        }
         return {
-          dice,
-          sum,
-          label: `【${dice.join("・")}】合${sum}`
+          dice, sum, rank: 200, subRank: 0,
+          yakuKey: "none", yakuName: `役なし(合${sum})`,
+          label: `${diceStr} 役なし（合${sum}）`
+        };
+      }
+
+      // 勝敗判定：基本は役に応じて判定。互いに役なし（目なし）の場合のみ合計値で比較
+      function judgeDuel(dealerRoll, listenerRoll, stakeSips) {
+        // 1. 互いに役なしの場合 → 出目の合計値で比較
+        if (dealerRoll.yakuKey === "none" && listenerRoll.yakuKey === "none") {
+          if (listenerRoll.sum > dealerRoll.sum) {
+            return {
+              type: "listener_win",
+              text: `かむくらぶ勝利（役なし合計 ${listenerRoll.sum} vs ${dealerRoll.sum}）｜神座が ${stakeSips}口 飲む`
+            };
+          }
+          if (dealerRoll.sum > listenerRoll.sum) {
+            return {
+              type: "dealer_win",
+              text: `神座勝利（役なし合計 ${dealerRoll.sum} vs ${listenerRoll.sum}）｜神座は飲まずに終了`
+            };
+          }
+          return {
+            type: "draw",
+            text: `引き分け（役なし合計 ${dealerRoll.sum} 同値）｜振り直し`
+          };
+        }
+
+        // 2. 役の強さ（rank）で比較
+        if (listenerRoll.rank > dealerRoll.rank) {
+          return {
+            type: "listener_win",
+            text: `かむくらぶ勝利（${listenerRoll.yakuName} ＞ ${dealerRoll.yakuName}）｜神座が ${stakeSips}口 飲む`
+          };
+        }
+        if (dealerRoll.rank > listenerRoll.rank) {
+          return {
+            type: "dealer_win",
+            text: `神座勝利（${dealerRoll.yakuName} ＞ ${listenerRoll.yakuName}）｜神座は飲まずに終了`
+          };
+        }
+
+        // 3. 同じ役同士の場合（ゾロ目同士、通常の目同士）→ subRankで比較
+        if (listenerRoll.subRank > dealerRoll.subRank) {
+          return {
+            type: "listener_win",
+            text: `かむくらぶ勝利（${listenerRoll.yakuName} ＞ ${dealerRoll.yakuName}）｜神座が ${stakeSips}口 飲む`
+          };
+        }
+        if (dealerRoll.subRank > listenerRoll.subRank) {
+          return {
+            type: "dealer_win",
+            text: `神座勝利（${dealerRoll.yakuName} ＞ ${listenerRoll.yakuName}）｜神座は飲まずに終了`
+          };
+        }
+
+        return {
+          type: "draw",
+          text: `引き分け（${dealerRoll.yakuName} 同役）｜決着まで振り直し`
         };
       }
 
@@ -1073,11 +1212,7 @@
             reliefUsed: 0,
             reliefStock: 0,
             canceledOrAlt: 0,
-            reliefBreakdown: {
-              normal: 0,
-              hydration: 0,
-              other: 0
-            }
+            reliefBreakdown: { normal: 0, hydration: 0, other: 0 }
           }
         };
       }
@@ -1359,7 +1494,6 @@
         renderAll();
       });
 
-      // 2. 使い道確定：救済対応は対戦実施待ちに入れず、結果の未使用救済ストックへ反映し履歴へ登録
       document.getElementById("confirmUsageBtn").addEventListener("click", () => {
         const name = document.getElementById("usageListenerSel").value;
         const kind = document.getElementById("usageKindSel").value;
@@ -1606,36 +1740,17 @@
         if (type === "listener_win") {
           tag.textContent = "☾ かむくらぶ勝利 • 神座が飲む";
           title.textContent = `神座が ${duel.stakeSips}口 飲む！`;
-          body.textContent = `${duel.listenerName}（${duel.listenerRoll.sum}） VS 神座（${duel.dealerRoll.sum}）`;
+          body.textContent = `${duel.listenerName}：${duel.listenerRoll.yakuName} VS 神座：${duel.dealerRoll.yakuName}`;
         } else if (type === "dealer_win") {
           tag.textContent = "☾ 神座勝利 • 飲まずに終了";
           title.textContent = "神座勝利（飲まずに終了）";
-          body.textContent = `神座（${duel.dealerRoll.sum}） VS ${duel.listenerName}（${duel.listenerRoll.sum}）`;
+          body.textContent = `神座：${duel.dealerRoll.yakuName} VS ${duel.listenerName}：${duel.listenerRoll.yakuName}`;
         } else {
           tag.textContent = "☾ DRAW • 決着まで振り直し";
           title.textContent = "引き分け！振り直し";
-          body.textContent = `合計 ${duel.dealerRoll.sum} 同値のため振り直します。`;
+          body.textContent = `${duel.dealerRoll.yakuName} VS ${duel.listenerRoll.yakuName} のため再戦します。`;
         }
         ov.classList.add("show");
-      }
-
-      function judge1225Duel(dealerRoll, listenerRoll, stakeSips) {
-        if (listenerRoll.sum > dealerRoll.sum) {
-          return {
-            type: "listener_win",
-            text: `かむくらぶ勝利｜神座が ${stakeSips}口 飲む`
-          };
-        }
-        if (dealerRoll.sum > listenerRoll.sum) {
-          return {
-            type: "dealer_win",
-            text: "神座勝利｜神座は飲まずに終了"
-          };
-        }
-        return {
-          type: "draw",
-          text: "引き分け｜決着がつくまで振り直し"
-        };
       }
 
       function renderBroadcast() {
@@ -1643,11 +1758,11 @@
         document.getElementById("listenerBoxTitle").textContent = `✦ ${duel.listenerName}`;
         document.getElementById("obsDuelSub").textContent =
           duel.queueId
-            ? `${duel.usageLabel} / ${duel.coins}C（${duel.stakeSips}口）`
-            : `300C以上参加／かける口数＝コイン÷100／役・倍率・ヒフミ救済なし`;
+            ? `${duel.usageLabel} / ${duel.coins}C（${duel.stakeSips}口）｜役判定（役なし同士は合計）`
+            : `役判定あり／互いに役なし（目なし）の場合は出目合計が多い方が勝利`;
 
-        document.getElementById("dealerHandLabel").textContent = duel.dealerRoll ? duel.dealerRoll.label : "合計：未確定";
-        document.getElementById("listenerHandLabel").textContent = duel.listenerRoll ? duel.listenerRoll.label : "合計：未確定";
+        document.getElementById("dealerHandLabel").textContent = duel.dealerRoll ? duel.dealerRoll.label : "役：未確定";
+        document.getElementById("listenerHandLabel").textContent = duel.listenerRoll ? duel.listenerRoll.label : "役：未確定";
 
         document.getElementById("boxDealer").classList.toggle("active-turn", duel.turn === "dealer");
         document.getElementById("boxListener").classList.toggle("active-turn", duel.turn === "listener");
@@ -1726,7 +1841,7 @@
           } else {
             duel.listenerRoll = evaluated;
             duel.turn = "resolved";
-            const judged = judge1225Duel(duel.dealerRoll, duel.listenerRoll, duel.stakeSips);
+            const judged = judgeDuel(duel.dealerRoll, duel.listenerRoll, duel.stakeSips);
             duel.outcomeType = judged.type;
             duel.outcomeText = judged.text;
             showBroadcastPopup(duel.outcomeType);
